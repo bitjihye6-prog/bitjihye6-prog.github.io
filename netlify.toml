@@ -1,0 +1,4 @@
+# Plain static site: publish the files as they are, no build step.
+[build]
+  publish = "."
+  command = "echo 'Static site, nothing to build'"
