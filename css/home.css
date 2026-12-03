@@ -36,19 +36,19 @@ html.por .st{width:720px;height:1280px}
 .ln{display:block;overflow:hidden;padding:.06em 0 .2em;margin:-.06em 0 -.2em}.ln>span{display:inline-block}
 
 /* opening */
-#top{height:250vh}
+#top{height:170vh}
 .hname{position:absolute;left:60px;top:96px;margin:0;font:200 110px/.95 var(--d);letter-spacing:-4.5px;will-change:transform}
 .hname .ln{overflow:visible}.hname em{font-style:normal;opacity:.5}
 .glow{position:absolute;width:3px;margin-left:-1px;background:linear-gradient(180deg,transparent,#B9FFF2 30%,var(--teal) 70%,transparent);box-shadow:0 0 24px 6px rgba(127,227,208,.6);opacity:0;pointer-events:none}
-.hcap{position:absolute;left:60px;bottom:92px;width:340px;margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font:500 11.5px/1.5 var(--t);letter-spacing:.6px;text-transform:uppercase}
-.hside{position:absolute;right:60px;bottom:150px;width:220px;margin:0;font:400 12.5px/1.5 var(--t);opacity:.72}
-.htags{position:absolute;left:60px;bottom:32px;display:flex;gap:22px;font:500 10.5px var(--t);letter-spacing:1px;opacity:.55}
-.hcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font:500 10px var(--t);letter-spacing:2px;opacity:.5}
+.hcap{position:absolute;left:60px;bottom:calc(92px * var(--ts,1));width:calc(340px * var(--ts,1));margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font:500 calc(11.5px * var(--ts,1))/1.5 var(--t);letter-spacing:.6px;text-transform:uppercase}
+.hside{position:absolute;right:60px;bottom:150px;width:calc(220px * var(--ts,1));margin:0;font:400 calc(12.5px * var(--ts,1))/1.5 var(--t);opacity:.72}
+.htags{position:absolute;left:60px;bottom:32px;display:flex;gap:22px;font:500 calc(10.5px * var(--ts,1)) var(--t);letter-spacing:1px;opacity:.55}
+.hcue{position:absolute;right:60px;bottom:32px;font:500 calc(10px * var(--ts,1)) var(--t);letter-spacing:2px;opacity:.5}
 html.por .hname{left:56px;top:170px;font-size:124px;letter-spacing:-5px}
 html.por .hcap{left:56px;right:56px;bottom:170px;width:auto;font-size:21px}
 html.por .hside{left:56px;right:auto;bottom:300px;width:440px;font-size:23px}
 html.por .htags{left:56px;bottom:90px;gap:18px;font-size:17px;flex-wrap:wrap;width:600px}
-html.por .hcue{bottom:40px;font-size:17px}
+html.por .hcue{right:auto;left:50%;transform:translateX(-50%);bottom:40px;font-size:17px}
 html.por .hside{display:none}
 
 /* the apps story */
@@ -95,7 +95,7 @@ html.por .pn .nm{font-size:110px}html.por .pn .k{font-size:17px}
 .flw{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .flc{position:absolute;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);border:0;padding:0;cursor:pointer;background:#111}
 .flc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.final{position:absolute;overflow:hidden;z-index:50;opacity:0;visibility:hidden;background:radial-gradient(50% 60% at 78% 50%,rgba(70,140,230,.28),transparent 70%),radial-gradient(40% 50% at 10% 0%,rgba(80,210,190,.22),transparent 70%),var(--bg);border:1px solid var(--line)}
+.final{position:absolute;overflow:hidden;z-index:50;opacity:0;visibility:hidden;background-image:radial-gradient(45% 55% at 78% 50%,rgba(70,140,230,.26),transparent 70%),radial-gradient(35% 45% at 18% 35%,rgba(80,210,190,.16),transparent 70%);background-color:var(--bg);border:1px solid var(--line)}
 .fw2{position:absolute;left:7%;top:22%;font:200 80px/.95 var(--d);letter-spacing:-3px;white-space:nowrap}
 .fbt{position:absolute;left:7.2%;top:62%;padding:11px 16px;border-radius:7px;border:1px solid rgba(255,255,255,.45);font:500 12px var(--t);text-decoration:none}
 .fstar{position:absolute;right:6%;top:50%;width:300px;height:300px;transform:translateY(-50%);filter:drop-shadow(0 0 40px rgba(127,227,208,.45))}
@@ -162,8 +162,8 @@ html.por .fw2{top:16%;font-size:96px}html.por .fbt{top:34%;font-size:19px;paddin
 .ename em{font-style:normal;opacity:.5}
 .ecap{position:absolute;left:62px;bottom:46px;margin:0;font:500 11px/1.8 var(--t);letter-spacing:1.4px;text-transform:uppercase}
 .ecap span{opacity:.6}
-html.por .ename{left:56px;top:150px;transform:none;font-size:124px;letter-spacing:-5px}
-html.por .ecap{left:56px;right:56px;bottom:110px;font-size:19px}
+html.por .ename{left:56px;top:120px;transform:none;font-size:124px;letter-spacing:-5px}
+html.por .ecap{left:56px;right:56px;bottom:70px;font-size:19px}
 
 /* footer */
 .foot{position:relative;z-index:2;background:var(--bg);padding:60px clamp(20px,6vw,90px) 34px;border-top:1px solid var(--line)}

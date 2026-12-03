@@ -78,7 +78,7 @@ export function createStory(st, openApp) {
     if (dt > 0 && t < 10.1) { const fade = 1 - seg(t, 9.6, 10.1);
       for (const d of D) { const u = out3(clamp(dt / 2.2)), x = d[0] + d[2] * u + Math.sin(dt * 2 + d[4] * 9) * 8, y = d[1] + d[3] * u - (por ? 0 : u * u * 60) + Math.cos(dt * 1.6 + d[4] * 7) * 8;
         g.fillStyle = d[5] + ((.25 + .6 * d[4]) * fade * (1 - u * .4)) + ')'; g.fillRect(x, y, 1.6 + d[4], 1.6 + d[4]); } }
-    bw.querySelectorAll('.ln>span').forEach((l, i) => { const u = out3(seg(t, 7.8 + i * .1, 8.6 + i * .1)); l.style.transform = 'translateY(' + (1 - u) * 105 + '%)'; });
+    bw.querySelectorAll('.ln>span').forEach((l, i) => { const u = out3(seg(t, 7.8 + i * .1, 8.6 + i * .1)); l.style.transform = 'translateY(' + (1 - u) * 140 + '%)'; });
     bw.style.opacity = 1 - seg(t, 9.6, 10.0); bp.style.opacity = .75 * seg(t, 8.1, 8.6) * (1 - seg(t, 9.6, 10.0));
     // 3. the gallery slides past
     const tt = t + 1.3, PW = por ? 600 : 560, GAP = 14, span = APPS.length * (PW + GAP);
@@ -94,8 +94,8 @@ export function createStory(st, openApp) {
     const op = io(seg(tt, 17.0, 18.3)), w0 = por ? 200 : 220, h0 = por ? 260 : 140;
     fin.style.opacity = seg(tt, 16.0, 16.5); fin.style.visibility = tt > 15.9 ? 'visible' : 'hidden';
     fin.style.left = lerp(CX - w0 / 2, 0, op) + 'px'; fin.style.top = lerp(CY - h0 / 2, 0, op) + 'px'; fin.style.width = lerp(w0, VW, op) + 'px'; fin.style.height = lerp(h0, VH, op) + 'px';
-    fin.style.borderRadius = lerp(10, 0, op) + 'px'; fin.style.transform = 'translateY(' + (1 - seg(tt, 16.0, 16.8)) * 40 + 'px)';
-    fw2.querySelectorAll('.ln>span').forEach((l, i) => { const u = out3(seg(tt, 18.0 + i * .12, 19.0 + i * .12)); l.style.transform = 'translateY(' + (1 - u) * 105 + '%)'; });
+    fin.style.borderRadius = lerp(10, 0, op) + 'px'; fin.style.backgroundColor = 'rgba(5,7,13,' + (1 - op) + ')'; fin.style.borderColor = 'rgba(255,255,255,' + (.12 * (1 - op)) + ')'; fin.style.transform = 'translateY(' + (1 - seg(tt, 16.0, 16.8)) * 40 + 'px)';
+    fw2.querySelectorAll('.ln>span').forEach((l, i) => { const u = out3(seg(tt, 18.0 + i * .12, 19.0 + i * .12)); l.style.transform = 'translateY(' + (1 - u) * 140 + '%)'; });
     fbt.style.opacity = seg(tt, 18.5, 19); const fs = fin.querySelector('.fstar');
     fs.style.opacity = seg(tt, 18.0, 18.6); fs.style.transform = 'translateY(-50%) rotate(' + (tt - 18) * 12 + 'deg) scale(' + (.8 + .2 * out3(seg(tt, 18, 19))) + ')';
   }
