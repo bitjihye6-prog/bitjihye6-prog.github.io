@@ -82,13 +82,20 @@ function ending(q) {
 }
 
 const top = $('top'), apps = $('apps'), end = $('end'), gl = $('gl'), t0 = performance.now();
+// "Apps" in the menu jumps straight to the gallery of app panels, not the empty start of the story
+document.querySelectorAll('a[href="#apps"]').forEach(l => l.addEventListener('click', e => {
+  if (!story) return; e.preventDefault();
+  const len = apps.offsetHeight - tallest, at = apps.offsetTop + len * (11.35 / DURATION);
+  scrollTo(0, Math.round(at)); try { history.replaceState(null, '', '#apps'); } catch (x) {}
+}));
+if (location.hash === '#apps' && story) addEventListener('load', () => scrollTo(0, Math.round(apps.offsetTop + (apps.offsetHeight - tallest) * (11.35 / DURATION))));
 let lastStory = -1, lastEnd = -1, glOn = false;
 function frame(now) {
   const T = (now - t0) / 1000;
   const rt = top.getBoundingClientRect(), ra = apps.getBoundingClientRect(), re = end.getBoundingClientRect();
   const ph = progress(rt), pe = progress(re), inHero = vis(rt) && ph < .999, inEnd = vis(re);
   // only touch the page when something actually moved
-  if (inHero && (T < 3.2 || dirty)) hero(T, RM ? 0 : ph);
+  if (vis(rt) && (T < 3.2 || dirty)) hero(T, RM ? 0 : ph);
   if (story && vis(ra)) { const t = progress(ra) * DURATION; if (Math.abs(t - lastStory) > .001) { lastStory = t; story.render(t); } }
   if (inEnd && Math.abs(pe - lastEnd) > .0005) { lastEnd = pe; ending(RM ? 1 : pe); }
   const on = !!scene && (inHero || inEnd);
