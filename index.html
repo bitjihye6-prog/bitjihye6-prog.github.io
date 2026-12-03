@@ -1,865 +1,75 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="lan">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Drakiverse Studio is an independent app studio from Canada making small apps that each fix one everyday annoyance. Meet Renvo, Lastly and Folderoo. Android first, iOS on the way.">
-<meta name="theme-color" content="#0b0b0c">
+<title>Drakiverse Studio: private apps for everyday life</title>
+<meta name="description" content="Drakiverse Studio is an independent app studio from Canada. Lastly, Renvo, Folderoo, Drakio, Pluqo and Quadpace: calm, private apps where nothing leaves your phone. Android first, iOS on the way.">
+<meta name="theme-color" content="#05070d">
 <meta property="og:title" content="Drakiverse Studio">
-<meta property="og:description" content="Small apps. Big relief. Meet Renvo, Lastly and Folderoo.">
+<meta property="og:description" content="Private by design. Lastly, Renvo, Folderoo, Drakio, Pluqo and Quadpace.">
 <meta property="og:url" content="https://drakiverse.studio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drakiverse Studio">
 <meta property="og:image" content="https://drakiverse.studio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Drakiverse Studio: small apps, big relief. Renvo, Lastly and Folderoo app icons.">
+<meta property="og:image:alt" content="Drakiverse Studio app icons.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://drakiverse.studio/">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://drakiverse.studio/#org","name":"Drakiverse Studio","url":"https://drakiverse.studio/","logo":"https://drakiverse.studio/og.png","email":"hello@drakiverse.studio","address":{"@type":"PostalAddress","addressRegion":"ON","addressCountry":"CA"}},{"@type":"WebSite","name":"Drakiverse Studio","url":"https://drakiverse.studio/","publisher":{"@id":"https://drakiverse.studio/#org"}},{"@type":"SoftwareApplication","name":"Renvo","url":"https://drakiverse.studio/renvo/","description":"Renvo tracks your subscriptions, reminds you before every renewal and links you to the page where you cancel. No account, no bank login.","applicationCategory":"FinanceApplication","operatingSystem":"Android","image":"https://drakiverse.studio/renvo/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Lastly","url":"https://drakiverse.studio/lastly/","description":"Lastly reminds you before your passport, licence, insurance, food or bills expire or come due. No account, no bank login, pay once.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","image":"https://drakiverse.studio/lastly/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Folderoo","url":"https://drakiverse.studio/folderoo/","description":"Folderoo keeps every date, call, letter and document for your insurance claim in one place, and reminds you before anything is due. No account, no cloud, pay once.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","image":"https://drakiverse.studio/folderoo/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://drakiverse.studio/#org","name":"Drakiverse Studio","url":"https://drakiverse.studio/","logo":"https://drakiverse.studio/og.png","email":"hello@drakiverse.studio","address":{"@type":"PostalAddress","addressRegion":"ON","addressCountry":"CA"}},{"@type":"WebSite","name":"Drakiverse Studio","url":"https://drakiverse.studio/","publisher":{"@id":"https://drakiverse.studio/#org"}},{"@type":"SoftwareApplication","name":"Renvo","url":"https://drakiverse.studio/renvo/","description":"Renvo tracks your subscriptions, reminds you before every renewal and links you to the page where you cancel. No account, no bank login.","applicationCategory":"FinanceApplication","operatingSystem":"Android","image":"https://drakiverse.studio/renvo/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Lastly","url":"https://drakiverse.studio/lastly/","description":"Lastly reminds you before your passport, licence, insurance, food or bills expire or come due. No account, no bank login, pay once.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","image":"https://drakiverse.studio/lastly/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Folderoo","url":"https://drakiverse.studio/folderoo/","description":"Folderoo keeps every date, call, letter and document for your insurance claim in one place, and reminds you before anything is due. No account, no cloud, pay once.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","image":"https://drakiverse.studio/folderoo/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Drakio","url":"https://drakiverse.studio/drakio/","description":"Drakio fits your resume to a job ad using only what is already true, and shows every change before it reaches the PDF. No account.","applicationCategory":"BusinessApplication","operatingSystem":"Android","image":"https://drakiverse.studio/drakio/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Pluqo","url":"https://drakiverse.studio/pluqo/privacy.html","description":"Pluqo turns your hands into an instrument: pinch the air to pull a glowing string, then play it. The camera stays on your phone.","applicationCategory":"MultimediaApplication","operatingSystem":"Android","image":"https://drakiverse.studio/pluqo/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}},{"@type":"SoftwareApplication","name":"Quadpace","url":"https://drakiverse.studio/quadpace/privacy.html","description":"Quadpace is one free app for running, lifting, Hyrox and calisthenics, with live GPS runs and ghost races you share by QR code.","applicationCategory":"HealthApplication","operatingSystem":"Android","image":"https://drakiverse.studio/quadpace/icon.png","publisher":{"@id":"https://drakiverse.studio/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"}}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b0b0c'/%3E%3Crect x='22' y='22' width='14' height='56' rx='7' fill='%23c8ff2e'/%3E%3Crect x='42' y='22' width='14' height='56' rx='7' fill='%239d8cff'/%3E%3Crect x='62' y='22' width='14' height='56' rx='7' fill='%23ff8fc7'/%3E%3C/svg%3E">
-<style>body{margin:0}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Drakiverse Studio: Subscription, Bill &amp; Claim Tracker Apps</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-/* Layout: loader → kinetic hero with two app phones → velocity marquee → pinned horizontal app worlds that open full-screen → live Renvo demo (Flip) → pinned Lastly "time-lapse" where scroll is time → scroll-lit manifesto → elastic contact → fit-width DRAKIVERSE footer. Deliberately dark (Renvo + Lastly colours on black and cream). */
-:root{
-  --bg:#0b0b0c; --surface:#151517; --surface-2:#202023; --fg:#fff1dc; --muted:#b5ac9e; --line:rgba(255,241,220,.13);
-  --snip:#2EE6C8; --snip-ink:#0B1F1B;
-  --folderoo:#0F5E5A; --gold:#F6C453; --drakio:#5EC8FF; --coral:#FF6F61;
-  --purple:#9d8cff; --pink:#ff8fc7; --orange:#ffa03a; --cream:#fff1dc; --ink:#0b0b0c;
-  --spectrum:linear-gradient(90deg,var(--snip),var(--purple),var(--pink),var(--orange));
-  --f-display:"Syne","Arial Black",system-ui,sans-serif;
-  --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
-a{color:inherit}
-button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
-a:focus-visible,button:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:8px}
-.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1260px;margin:0 auto;width:100%}
-.mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
-.mask > span{display:inline-block}
-.label{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.fitword{display:inline-block;white-space:nowrap;font-family:var(--f-display);font-weight:700;line-height:.86;letter-spacing:-.04em}
-
-/* loader */
-.loader{position:fixed;inset:0;z-index:90;overflow:hidden;contain:paint;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding-block:calc(26px + env(safe-area-inset-top,0px)) calc(26px + env(safe-area-inset-bottom,0px))}
-.loader .top{display:flex;justify-content:space-between;gap:12px}
-.loader .wordbox{width:100%}
-.loader .bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:18px}
-.loader .bar i{display:block;height:100%;background:var(--spectrum);transform-origin:0 50%;transform:scaleX(0)}
-.loader .count{font-family:var(--f-display);font-weight:700;font-size:clamp(44px,9vw,110px);line-height:1;font-variant-numeric:tabular-nums;text-align:right}
-
-/* nav */
-.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;background:var(--spectrum);transform-origin:0 50%;transform:scaleX(0);z-index:55}
-.nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;padding-block:14px;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.nav.hide{transform:translateY(-130%)}
-.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.06em;white-space:nowrap}
-.brand .bw,.brand .bw2{position:relative;display:inline-block;padding-bottom:12px;margin-bottom:-12px}
-footer .brand{margin-bottom:30px}
-.bstudio{position:absolute;right:-4px;top:58%;font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;font-size:15px;letter-spacing:0;line-height:1.2;padding:0 .15em;transform:rotate(-6deg);font-size:.88em;background:linear-gradient(100deg,var(--purple) 0%,var(--pink) 30%,var(--orange) 55%,var(--pink) 78%,var(--purple) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sigflow 6s linear infinite}
-.bstudio svg{position:absolute;left:10%;bottom:-3px;width:86%;height:6px;overflow:visible}.bstudio path{fill:none;stroke:url(#siggrad);stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:bline 1s cubic-bezier(.65,0,.35,1) .6s forwards}@keyframes bline{to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.bstudio{animation:none}.bstudio path{animation:none;stroke-dashoffset:0}}
-.brand .dot{width:12px;height:12px;border-radius:4px;background:var(--spectrum);flex:none}
-.navlinks{position:relative;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(21,21,23,.78);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.navlinks a{position:relative;z-index:1;font-size:14px;font-weight:600;text-decoration:none;padding:9px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center;transition:color .25s}
-.navlinks a.hot{color:var(--ink)}
-.navpill{position:absolute;top:5px;bottom:5px;left:0;width:10px;border-radius:999px;background:var(--fg);opacity:0;pointer-events:none}
-
-/* hero */
-.hero{position:relative;min-height:94svh;display:flex;align-items:center;padding-block:120px 70px;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.hero-copy{min-width:0}
-.hero h1{font-family:var(--f-display);font-weight:700;font-size:clamp(54px,9.2vw,146px);line-height:.88;letter-spacing:-.04em;margin:18px 0 0}
-.hero h1 .line{display:block;white-space:nowrap}
-.cycler{display:inline-block;color:var(--snip)}
-.cycler .mask:nth-child(4n+2) > span{color:var(--purple)}
-.cycler .mask:nth-child(4n+3) > span{color:var(--pink)}
-.cycler .mask:nth-child(4n) > span{color:var(--orange)}
-.hero-sub{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:42ch;margin:28px 0 0}
-.hero-sub b{color:var(--fg);font-weight:600}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
-.btn.primary{background:var(--fg);color:var(--ink);border-color:transparent}
-.btn svg{width:18px;height:18px}
-.stage{position:relative;min-height:560px;display:grid;place-items:center;perspective:1200px}
-.phones{position:relative;width:min(300px,62vw);aspect-ratio:9/19;transform-style:preserve-3d}
-.phone{position:absolute;inset:0;border-radius:42px;padding:10px;background:#1c1c1f;box-shadow:0 0 0 1px #2c2c30,0 50px 100px -40px rgba(0,0,0,.8)}
-.phone.lastly{transform:translate(-50%,-6%) rotate(-9deg) scale(.88)}
-.phone.snip{transform:translate(2%,6%) rotate(2deg) scale(.88)}
-.scr{height:100%;border-radius:33px;overflow:hidden;padding:20px 14px;display:flex;flex-direction:column;gap:8px}
-.scr.s{background:var(--snip-ink);color:#f3f3ee}
-.scr.l{background:var(--cream);color:var(--ink)}
-.apph{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.apph b{font-family:var(--f-display);font-weight:700;font-size:20px}
-.scr.s .apph b{color:var(--snip)}
-.apph small{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.tot{border-radius:18px;padding:12px 14px;background:var(--snip);color:var(--snip-ink)}
-.tot small{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.tot strong{font-family:var(--f-display);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-radius:12px;padding:10px 11px;font-size:12.5px}
-.scr.s .row{background:#18181a}
-.scr.s .row b{font-family:var(--f-mono);font-weight:500;color:var(--snip)}
-.scr.l .row{background:rgba(11,11,12,.06);font-weight:600}
-.dpill{font-family:var(--f-mono);font-size:10.5px;font-weight:500;padding:3px 8px;border-radius:999px;color:var(--ink)}
-.lastly-logo{display:flex;align-items:center;gap:6px}
-.lastly-logo svg{width:22px;height:22px}
-.note{font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;text-align:center;margin-top:auto}
-.pillf{position:absolute;z-index:5;display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border-radius:14px;background:rgba(21,21,23,.94);border:1px solid var(--line);font-size:13px;font-weight:600;line-height:1.25;max-width:min(230px,46%);box-shadow:0 20px 40px -20px rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.pillf i{position:relative;width:8px;height:8px;margin-top:4px;border-radius:50%;flex:none}.pillf i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2.4s ease-out infinite}@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(3.2);opacity:0}}.pillf small{display:block;font-family:var(--f-mono);font-size:9.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:2px}
-.cutline{position:absolute;left:10px;right:10px;top:50%;height:2px;background:var(--snip);transform:scaleX(0);transform-origin:left}#sGym{position:relative}.fnew{display:none}.scr.f .row em.ok{background:#DDF3EC;color:#0F5E5A}
-@media (prefers-reduced-motion:reduce){.pillf i::after{animation:none;display:none}}
-.pf1{top:-2%;left:44%}.pf1 i{background:var(--snip)}
-.pf2{bottom:24%;left:0}.pf2 i{background:var(--purple)}
-.pf3{bottom:6%;right:0}.pf3 i{background:var(--gold)}
-.phone.folderoo{top:14%;bottom:-14%;transform:translateX(52%) rotate(8deg) scale(.88)}
-.scr.f{background:#F3F6F5;color:#17323A}
-.scr.f .apph b{font-family:var(--f-display);font-weight:700;font-size:20px;color:#0F5E5A}
-.scr.f .apph b em{font-style:normal;color:#E8A21F}
-.f-logo{display:flex;align-items:center;gap:6px}.f-logo svg{width:26px;height:26px}
-.f-card{border-radius:18px;padding:12px 14px;background:#0F5E5A;color:#fff}
-.f-card small{display:block;font-family:var(--f-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.f-card strong{font-family:var(--f-display);font-weight:700;font-size:20px}
-.scr.f .row{background:#fff;border:1px solid #DDE6E4;font-weight:600}
-.scr.f .row em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;padding:3px 8px;border-radius:999px;background:#FCF0D6;color:#8A5A00}
-
-
-/* marquee */
-.marquee{padding-block:14px;overflow:hidden}
-.mrow{display:flex;width:max-content;will-change:transform}
-.mrow span{font-family:var(--f-body,'Plus Jakarta Sans'),sans-serif;font-weight:600;font-size:clamp(18px,2.2vw,28px);letter-spacing:-.01em;line-height:1.5;display:inline-flex;align-items:center;gap:.7em;padding-right:.7em;white-space:nowrap}
-.mrow .o{font-family:Pacifico,cursive;font-weight:400;font-size:1.05em;color:var(--pink)}
-#m2 .o{color:var(--purple)}
-.mrow em{width:.3em;height:.3em;border-radius:50%;flex:none;display:inline-block}
-.mrow em.a{background:var(--snip)}.mrow em.b{background:var(--purple)}.mrow em.c{background:var(--pink)}.mrow em.d{background:var(--orange)}
-
-/* worlds */
-/* 3D app ring (fallback: a grid that wraps, so any number of apps fits) */
-.ring-stage{padding-inline:var(--gut,20px)}
-.ring-stage .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;width:auto;max-width:1200px;margin:0 auto}
-.ring-stage .world{width:auto;height:auto;min-height:440px}
-.ring-stage.is3d{position:relative;height:min(64svh,540px);min-height:460px;perspective:1300px;perspective-origin:50% 40%;padding:0;touch-action:pan-y;user-select:none;cursor:grab}
-.ring-stage.is3d.drag{cursor:grabbing}
-.ring-stage.is3d .track{display:block;pointer-events:none;position:absolute;inset:0;max-width:none;transform-style:preserve-3d}
-.ring-stage.is3d .world{position:absolute;left:50%;top:50%;width:min(68vw,360px);height:min(60svh,500px);min-height:0;margin:calc(min(60svh,500px)/-2) 0 0 calc(min(68vw,360px)/-2);will-change:transform;pointer-events:auto;contain:layout paint}
-.ring-stage .wdim{display:none}.ring-stage.is3d .wdim{display:block;position:absolute;inset:0;border-radius:inherit;background:#0b0b0c;opacity:0;pointer-events:none;will-change:opacity}
-.ring-stage .echo{display:none}.ring-stage.is3d .echo{display:flex}
-.ring-stage.is3d .world:not(.on){cursor:pointer}
-.ring-stage .orbit{display:none}
-.ring-stage.is3d{--sh:max(460px,min(64svh,540px))}
-.ring-stage.is3d .orbit{display:block;position:absolute;left:0;right:0;bottom:0;top:-220px;z-index:0;perspective:1300px;perspective-origin:50% calc(100% - var(--sh)*.6);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px,#000 calc(100% - var(--sh)*.62),transparent calc(100% - var(--sh)*.42));mask-image:linear-gradient(to bottom,transparent 0,#000 150px,#000 calc(100% - var(--sh)*.62),transparent calc(100% - var(--sh)*.42));pointer-events:none;opacity:0;transition:opacity .8s}
-.ring-stage.is3d .orbit.show{opacity:1}
-.orbit-turn{position:absolute;left:50%;top:calc(100% - var(--sh)*.5);transform-style:preserve-3d}
-.orbit-spin{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.orb{position:absolute;backface-visibility:hidden;width:210px;height:280px;margin:-140px 0 0 -105px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:700 20px/1 var(--f-display);letter-spacing:-.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
-.orb svg,.orb .q{width:96px;height:96px;border-radius:22px}
-.orb .q{display:grid;place-items:center;font-size:44px;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orb{font-size:28px}.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0b0b0c;opacity:.35}
-
-.ring-stage.is3d .wname{font-size:clamp(44px,4.6vw,64px)}
-.ring-stage.is3d .wline{font-size:15px}
-.ring-stage.is3d .art svg{height:min(160px,40vw,calc(100% - 20px))}
-.wnav{display:flex;align-items:center;gap:10px;position:relative;z-index:6}
-.wcount{min-width:9ch;text-align:right;margin:0}
-.wbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--fg);transition:background .2s,border-color .2s}
-.wbtn:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
-.wbtn svg{width:20px;height:20px}
-.whelp{margin:12px 0 0;opacity:.6}
-.no3d .wbtn,.no3d .wcount,.no3d .whelp,.no3d .wbar{display:none}
-.ring-stage .wname{font-size:clamp(44px,4.6vw,64px)}
-
-.worlds{position:relative;overflow:hidden}
-.worlds-in{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,34px);padding-block:90px 40px}
-.whead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;position:relative;z-index:5}
-.h2{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,6.4vw,94px);line-height:.92;letter-spacing:-.035em;margin:8px 0 0;text-wrap:balance}
-.track{display:flex;gap:clamp(16px,2vw,28px);width:max-content}
-.world{position:relative;width:min(84vw,540px);height:min(62svh,560px);min-height:410px;border-radius:30px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.world.snip{background:var(--snip);color:var(--snip-ink);border-color:transparent}
-.world.lastly{background:var(--cream);color:var(--ink);border-color:transparent}
-.world.folderoo{background:var(--folderoo);color:#fff;border-color:transparent}
-.world.folderoo .wname em{font-style:normal;color:var(--gold)}
-.world.drakio{background:var(--drakio);color:var(--ink);border-color:transparent}
-.roo-art{animation:roohop 2.6s cubic-bezier(.3,.1,.3,1) infinite;transform-origin:50% 100%}
-@keyframes roohop{0%,100%{transform:translateY(0) scale(1.04,.94)}12%{transform:translateY(0)}40%{transform:translateY(-14%) rotate(-4deg)}68%{transform:translateY(0)}76%{transform:translateY(0) scale(1.05,.93)}84%{transform:translateY(0)}}
-@media (prefers-reduced-motion:reduce){.roo-art{animation:none}}
-.wtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.idx{font-family:var(--f-mono);font-size:13px;letter-spacing:.1em}
-.chip{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1.5px solid currentColor;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.chip i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.art{flex:1;display:grid;place-items:center;min-height:0}
-.art{position:relative}
-.art svg{position:absolute;inset:0;margin:auto;aspect-ratio:1;width:auto;height:min(190px,44vw,calc(100% - 28px))}
-.wname{font-family:var(--f-display);font-weight:700;font-size:clamp(52px,6.4vw,92px);line-height:.88;letter-spacing:-.045em;margin:0}
-.wline{margin:10px 0 0;font-size:16px;max-width:38ch;opacity:.85}
-.wopen{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;background:var(--ink);color:var(--fg)}
-.world:not(.snip):not(.lastly):not(.folderoo):not(.drakio) .wopen{background:var(--fg);color:var(--ink)}
-.wopen svg{width:18px;height:18px}
-.wbar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.wbar i{display:block;height:100%;background:var(--spectrum);transform-origin:0 50%;transform:scaleX(0)}
-.art .lab-host{position:absolute;inset:0}
-.dlab{height:min(58svh,470px);margin:22px 0 6px}
-.qm{font-family:var(--f-display);font-weight:700;font-size:150px;line-height:.8;background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
-
-/* detail */
-.detail{position:fixed;inset:0;z-index:80;overflow-y:auto;background:var(--surface);color:var(--fg);overscroll-behavior:contain}
-.detail.snip{background:var(--snip);color:var(--snip-ink)}
-.detail.lastly{background:var(--cream);color:var(--ink)}
-.detail.folderoo{background:var(--folderoo);color:#fff}
-.detail.drakio{background:var(--drakio);color:var(--ink)}
-.dinner{max-width:1100px;margin:0 auto;padding-block:calc(26px + env(safe-area-inset-top,0px)) calc(48px + env(safe-area-inset-bottom,0px));display:grid;gap:22px}
-.dbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.close{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center}
-.close svg{width:20px;height:20px}
-.dtitle{display:flex;align-items:center;gap:clamp(14px,3vw,30px);flex-wrap:wrap}
-.dtitle svg{width:clamp(80px,12vw,150px);height:auto;flex:none}
-.detail h2{font-family:var(--f-display);font-weight:700;font-size:clamp(70px,15vw,220px);line-height:.85;letter-spacing:-.05em;margin:0}
-.kick{font-size:clamp(20px,2.4vw,30px);font-weight:700;max-width:30ch;margin:0;line-height:1.25}
-.dbody{font-size:18px;max-width:58ch;margin:0;opacity:.85}
-.feats{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.feats li{border:1.5px solid currentColor;border-radius:20px;padding:18px;font-weight:600;display:flex;gap:12px}
-.feats li span{font-family:var(--f-mono);font-size:12px;opacity:.6;padding-top:3px}
-.dctas{display:flex;gap:12px;flex-wrap:wrap}
-.dbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;font-weight:700;border:1.5px solid currentColor;text-decoration:none}
-.dbtn.solid{background:var(--ink);color:var(--fg);border-color:var(--ink)}
-.detail:not(.snip):not(.lastly):not(.folderoo) .dbtn.solid{background:var(--fg);color:var(--ink);border-color:var(--fg)}
-
-/* demo */
-.section{padding-block:clamp(80px,12vw,150px)}
-.demo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
-.demo-copy{min-width:0;align-self:center}
-.demo-show{min-width:0;align-self:center}.demo-show .snipshow{margin-bottom:0}
-.demo-tot{min-width:0;position:sticky;top:110px;margin-top:clamp(20px,4vw,60px)}.demo-list{min-width:0;margin-top:clamp(20px,4vw,60px)}
-.try-label{color:var(--snip)}.try-lead{color:var(--muted);font-size:17px;max-width:42ch;margin:8px 0 0}
-.snip-h{display:flex;align-items:center;gap:14px;font-size:clamp(40px,5.2vw,80px)}.snip-h span{white-space:nowrap}.snip-logo{width:.9em;height:.9em;flex:none;overflow:visible}
-.demo-copy .h2 em{font-style:normal;color:var(--snip)}
-.demo-copy > p.lead{color:var(--muted);font-size:18px;max-width:42ch}
-.totals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.total{border-radius:22px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);min-width:0}
-.total.hot{background:var(--snip);color:var(--snip-ink);border-color:transparent}
-.total small{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;display:block}
-.total strong{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,3.6vw,46px);font-variant-numeric:tabular-nums;line-height:1.1;display:block}
-.get-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.get-copy .h2 em{font-style:normal;background:linear-gradient(100deg,var(--snip),var(--purple) 45%,var(--pink) 70%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.get-copy .lead{color:var(--muted);font-size:18px;max-width:40ch;margin:16px 0 0}
-.get-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.get-tab{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:700 15px var(--f-body);cursor:pointer;transition:background .25s,color .25s,transform .25s}
-.get-tab i{width:10px;height:10px;border-radius:50%}
-.get-tab[aria-selected="true"]{background:var(--fg);color:var(--ink)}
-.get-tab:hover{transform:translateY(-2px)}
-.get-note{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);margin:18px 0 0}
-.get-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
-.qr-card.dark .qr-logo{background:#0b0b0c}
-.qr-hand{border-color:rgba(255,143,199,.45)}
-.hand-guide{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.hand-guide li{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font:500 14px var(--f-body);color:var(--muted);transition:background .25s,color .25s,border-color .25s}
-.hand-guide li span{font-size:18px;line-height:1}
-.hand-guide li b{font-weight:700;color:var(--fg)}
-.hand-guide li.on{background:rgba(255,143,199,.14);border-color:rgba(255,143,199,.6);color:var(--fg)}
-.hand-status{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--fg);margin:0;text-align:center}
-.hand-cam{position:absolute;right:0;top:0;width:clamp(96px,22%,150px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
-.hand-cam video,.hand-cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.hand-cam span{position:absolute;left:0;right:0;bottom:0;padding:5px 6px;font-family:var(--f-mono);font-size:9px;letter-spacing:.06em;text-align:center;color:var(--muted);background:rgba(11,11,12,.75)}
-.qr-card{position:relative;display:block;width:min(560px,92vw);aspect-ratio:1;outline-offset:6px;-webkit-tap-highlight-color:transparent}
-.qr-card canvas{width:100%;height:100%;display:block}
-.qr-flat{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
-.qr-tree{position:absolute;inset:0;transition:opacity .8s ease;pointer-events:none}
-.qr-card.code .qr-flat{opacity:1}.qr-card.code .qr-tree{opacity:0}
-.qr-logo{position:absolute;left:50%;top:50%;width:12.5%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .4s ease .3s,transform .7s cubic-bezier(.34,1.56,.64,1) .3s;border-radius:22%;background:#fff8ea;padding:1.4%;pointer-events:none}
-.qr-card.code .qr-logo{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.qr-logo svg{width:100%;height:100%;display:block}
-.qr-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.qr-again{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:9px 16px;font:600 13px var(--f-body);cursor:pointer}.qr-again:hover{background:var(--surface)}
-.qr-cap{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
-.qr-cap b{color:var(--fg);font-weight:600}
-@media (max-width:900px){.get-grid{grid-template-columns:1fr}.get-stage{order:2}}
-.snipfacts,.lastly-copy .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.snipfacts span{font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid var(--snip);color:var(--snip)}
-.snipshow{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:18px;margin-bottom:22px;padding:26px 0 8px}
-.rcpt{position:relative;width:min(320px,100%);color:#141416;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);font-family:var(--f-mono);font-size:12.5px;transform:rotate(-2deg)}
-.rc-top{background:#fbf8ef;border-radius:14px 14px 0 0;padding:18px 18px 0}
-.rc-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #b9b4a6;padding-bottom:10px;margin-bottom:6px}
-.rc-head b{font-family:var(--f-display);font-size:20px;color:#141416}
-.rc-head small{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
-.rc-line{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
-.rc-line em{display:block;font-style:normal;font-size:9.5px;color:#c2410c;letter-spacing:.04em}
-.rc-cut{position:relative;height:10px;margin:6px -18px 0;border-bottom:2px dashed #9a958a}
-.rc-sc{position:absolute;z-index:2;left:-14px;bottom:-15px;width:28px;height:28px;color:#141416;background:var(--snip);border-radius:50%;padding:4px;box-shadow:0 6px 14px -4px rgba(0,0,0,.5)}
-.rc-tail{background:#fbf8ef;padding:8px 18px 16px;border-radius:0 0 4px 4px;-webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x;mask:linear-gradient(#000,#000) top/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 8px repeat-x}
-.rc-saved{align-self:flex-end;background:var(--snip);color:var(--snip-ink);border-radius:18px;padding:12px 16px;transform:rotate(3deg);box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
-.rc-saved small{display:block;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.rc-saved b{font-family:var(--f-display);font-size:24px;font-variant-numeric:tabular-nums}
-@media (max-width:560px){.snipshow{flex-direction:column;align-items:center;gap:0}.rc-saved{align-self:center;margin-top:-10px;position:relative;z-index:2}}
-.snipctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn.snipplay{background:var(--snip);color:var(--snip-ink)}
-.subs{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0;position:relative}
-.sub{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 14px 14px 18px}
-.sico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;flex:none;background:var(--surface-2);color:var(--snip)}
-.smain{flex:1;min-width:0}
-.smain b{display:block;font-weight:700}
-.smain small{color:var(--muted);font-size:13px}
-.sprice{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.sprice small{color:var(--muted)}
-.cut{min-width:48px;min-height:48px;border-radius:14px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg);transition:background .2s,color .2s}
-.cut svg{width:20px;height:20px}
-.cut:hover{background:var(--snip);color:var(--snip-ink);border-color:transparent}
-.restore{margin-top:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:600}
-.empty{border:1.5px dashed var(--line);border-radius:20px;padding:26px;text-align:center;color:var(--muted);margin-top:10px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--fg);color:var(--ink);border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;font-weight:600;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);max-width:calc(100vw - 32px);transform:translate(-50%,160%);white-space:nowrap}
-.toast button{min-height:40px;padding:0 16px;border-radius:999px;background:var(--snip);color:var(--snip-ink);font-weight:700;flex:none}
-
-/* lastly time-lapse */
-.lastly-sec{--sbg:#0b0b0c;--sfg:#fff1dc;--smuted:#b5ac9e;background:var(--sbg);color:var(--sfg);position:relative;overflow:hidden}
-.lastly-in{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding-block:90px 50px}
-.lastly-copy{min-width:0}
-.lastly-copy .label{color:var(--smuted)}
-.lastly-copy .h2{display:flex;align-items:center;gap:14px}
-.lastly-copy .h2 svg{width:.9em;height:.9em;flex:none}
-.lastly-copy p.lead{color:var(--smuted);font-size:18px;max-width:42ch;margin:16px 0 0}
-.lastly-copy .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.lastly-copy .facts span{font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid currentColor}
-.clock{position:relative;display:grid;place-items:center;min-width:0}
-.ringwrap{position:relative;width:min(380px,78vw);aspect-ratio:1}
-.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ringwrap .track-c{stroke:currentColor;opacity:.12}
-.ringwrap .arc-c{stroke-linecap:round}
-.ringmid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.days{font-family:var(--f-display);font-weight:700;font-size:clamp(70px,11vw,140px);line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.ringmid small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--smuted);margin:6px auto 0;max-width:64%}
-.items{display:grid;gap:8px;margin-top:24px;width:min(380px,86vw)}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sfg) 16%,transparent);font-weight:600;font-size:14px}
-.item .left{font-family:var(--f-mono);font-size:12px;padding:4px 9px;border-radius:999px;color:var(--ink);white-space:nowrap}
-.item.done .left{background:var(--sfg)!important;color:var(--sbg)}
-.lnote{position:absolute;top:2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 14px;border-radius:14px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:600;box-shadow:0 20px 40px -18px rgba(0,0,0,.5);opacity:0}
-.lnote svg{width:16px;height:16px;color:var(--purple)}
-
-/* folderoo: a claim comes together */
-.drk-sec{background:#0B0B0D;color:#F5F5F7;position:relative;overflow:hidden}
-.drk-sec::before{content:"";position:absolute;width:760px;height:760px;left:-280px;bottom:-300px;border-radius:50%;background:radial-gradient(rgba(94,200,255,.16),rgba(94,200,255,0) 70%);pointer-events:none}
-.drk-in{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding-block:90px 50px}
-.drk-copy{min-width:0}.drk-copy .label{color:#9A9AA6}
-.drk-copy .h2{display:flex;align-items:center;gap:14px}.drk-copy .h2 svg{width:1em;height:1em;flex:none;border-radius:.22em}
-.drk-copy .h2 em{font-style:normal;color:var(--drakio)}
-.drk-copy p.lead{color:#9A9AA6;font-size:18px;max-width:42ch;margin:16px 0 0}
-.drk-copy .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.drk-copy .facts span{font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid currentColor}
-.dka{--dk-bg:#111115;--dk-line:#26262E;background:#0B0B0D;border:1px solid var(--dk-line);border-radius:34px;padding:14px 12px 12px;width:min(360px,100%);box-shadow:0 0 0 6px #18181c,0 40px 80px -40px rgba(0,0,0,.9);color:#F5F5F7;font-family:Manrope,system-ui,sans-serif}
-.dka-top{display:flex;align-items:center;gap:8px;padding:4px 10px 10px}
-.dka-dot{width:8px;height:8px;border-radius:50%;background:#5EC8FF;flex:none;animation:dkab 1s ease-in-out infinite}.dka-dot.on{background:#3DDC97;animation:none}
-@keyframes dkab{50%{opacity:.35}}
-.dka-phase{flex:1;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dka-time{font:500 13px "JetBrains Mono",ui-monospace,monospace;color:#5EC8FF;font-variant-numeric:tabular-nums}
-.dka-stage{background:var(--dk-bg);border:1px solid var(--dk-line);border-radius:22px;overflow:hidden}
-.dka-stage svg{display:block;width:100%;height:auto}
-.dka-log{padding:12px 10px 2px;min-height:84px}
-.dka-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.dka-ldot{width:9px;height:9px;border-radius:50%;flex:none}
-.dka-ltext{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dka-foot{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 2px;gap:10px}
-.dka-replay{font:700 13px Manrope,system-ui,sans-serif;color:#08131B;background:#5EC8FF;border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer}
-.dka-replay:focus-visible{outline:2px solid #F5F5F7;outline-offset:3px}
-.dka-note{font:500 10.5px "JetBrains Mono",ui-monospace,monospace;color:#9A9AA6;letter-spacing:.06em;text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.dka-dot{animation:none}}
-.drk-demo{justify-self:center;width:min(360px,100%);display:grid;justify-items:center;gap:12px}
-.drk-board{width:min(440px,100%);justify-self:center;display:grid;gap:12px}
-.drk-card{background:#141418;border:1px solid #26262E;border-radius:22px;padding:18px}
-.drk-card .t{font-weight:800;font-size:18px}.drk-card .s{color:#9A9AA6;font-size:14px}
-.drk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.drk-chips span{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid #26262E}
-.drk-chg{background:#0F1F2C;border:1px solid #1F4560;border-radius:22px;padding:18px}
-.drk-chg .k{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.drk-chg .k b{font-weight:500;font-size:10.5px;padding:3px 8px;border-radius:999px;background:#1B2A17;color:#9BE38B;letter-spacing:.02em;text-transform:none}
-.drk-chg .was{color:#9A9AA6;text-decoration:line-through;font-size:14px;margin:0 0 6px}
-.drk-chg .now{font-size:15px;margin:0}.drk-chg .why{color:var(--drakio);font-size:13px;margin:8px 0 0}
-.drk-match{display:flex;align-items:center;gap:14px;background:var(--drakio);color:#08131B;border-radius:22px;padding:16px 18px}
-.drk-match b{font-family:var(--f-display);font-size:30px;letter-spacing:-.03em}.drk-match small{display:block;font-size:12px;opacity:.75}
-.drk-note{font-family:var(--f-mono);font-size:11px;color:#9A9AA6;text-align:center;letter-spacing:.06em}
-.drk-board>*{animation:drkin .7s cubic-bezier(.22,1,.36,1) both}.drk-board>*:nth-child(2){animation-delay:.12s}.drk-board>*:nth-child(3){animation-delay:.24s}.drk-board>*:nth-child(4){animation-delay:.36s}
-@keyframes drkin{from{opacity:0;transform:translateY(18px)}}
-@media (prefers-reduced-motion:reduce){.drk-board>*{animation:none}}
-@media (max-width:430px){.navlinks a{padding:9px 6px!important;font-size:12px!important;letter-spacing:-.01em}}
-@media (max-width:370px){.navlinks a{padding:9px 4.5px!important;font-size:11.5px!important}}
-@media (max-width:900px){.drk-in{grid-template-columns:1fr;padding-block:80px 40px;gap:26px}.drk-copy p.lead{font-size:16px}}
-.roo-sec{background:#0F5E5A;color:#fff;position:relative;overflow:hidden}
-.roo-sec::before{content:"";position:absolute;width:760px;height:760px;right:-260px;top:-240px;border-radius:50%;background:radial-gradient(rgba(246,196,83,.22),rgba(246,196,83,0) 70%);pointer-events:none}
-.roo-in{position:relative;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding-block:90px 50px}
-.roo-copy{min-width:0}
-.roo-copy .label{color:#CBE3DF}
-.roo-copy .h2{display:flex;align-items:center;gap:14px}
-.roo-copy .h2 svg{width:1em;height:1em;flex:none}
-.roo-copy p.lead{color:#CBE3DF;font-size:18px;max-width:42ch;margin:16px 0 0}
-.roo-copy .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.roo-copy .facts span{font-family:var(--f-mono);font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid currentColor}
-.roo-stage{display:grid;justify-items:center;align-items:center;width:100%;justify-self:center}
-.roo-stage>*{grid-area:1/1}
-.ctypes{position:relative;width:min(460px,100%);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
-.ctypes.off{opacity:0;transform:scale(.92);pointer-events:none}
-.ct-title{margin:0 0 34px;font-family:var(--f-display);font-weight:700;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;text-align:center}
-.ct-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ct{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:16px 8px 12px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);transition:background .35s,color .35s,transform .45s cubic-bezier(.34,1.56,.64,1),border-color .35s}
-.ct svg{width:28px;height:28px;margin-bottom:4px}
-.ct b{font-size:13.5px;font-weight:800;line-height:1.15}
-.ct small{font-size:11px;color:#CBE3DF;line-height:1.25}
-.ct.lit{background:#F6C453;color:#17323A;border-color:transparent;transform:translateY(-3px)}
-.ct.lit small{color:#5a4508}
-.ct-roo{position:absolute;left:0;top:0;z-index:3;width:92px;height:92px;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));will-change:transform}
-.ct-roo svg{width:100%;height:100%}
-.claimboard.off{opacity:0;transform:translateY(30px) scale(.94);pointer-events:none}
-.claimboard{transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
-.roo-stage.static{display:flex;flex-direction:column;gap:28px}
-.roo-stage.static .ct-roo{display:none}
-.claimboard{position:relative;width:min(420px,100%);justify-self:center;background:#F3F6F5;color:#17323A;border-radius:30px;padding:18px;box-shadow:0 40px 90px -40px rgba(0,0,0,.6)}
-.cb-head{display:flex;align-items:center;gap:12px;padding:4px 4px 14px}
-.cb-roo{width:54px;height:54px;flex:none;border-radius:16px;background:#0F5E5A;display:grid;place-items:center}
-.cb-roo svg{width:46px;height:46px}
-.cb-head b{display:block;font-weight:800;font-size:16px}
-.cb-head small{font-size:12.5px;color:#4A6168;font-weight:600}
-.cb-status{margin-left:auto;font-family:var(--f-mono);font-size:11px;padding:5px 10px;border-radius:999px;background:#E1F0EE;color:#0F5E5A;white-space:nowrap}
-.cb-status.ok{background:#0F5E5A;color:#fff}
-.cb-list{list-style:none;margin:0;padding:0 0 0 22px;position:relative;display:grid;gap:9px}
-.cb-list::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#DDE6E4;border-radius:2px}
-.cb-item{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #DDE6E4;border-radius:16px;padding:10px 12px;opacity:0;transform:translateY(-22px) scale(.96);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
-.cb-item.on{opacity:1;transform:none}
-.cb-item::before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#5FC4B8;box-shadow:0 0 0 3px #F3F6F5}
-.cb-item i{width:32px;height:32px;flex:none;border-radius:11px;background:#E1F0EE;color:#0F5E5A;display:grid;place-items:center}
-.cb-item i svg{width:17px;height:17px}
-.cb-item div{min-width:0;flex:1}
-.cb-item b{display:block;font-size:14px;font-weight:800}
-.cb-item small{display:block;font-size:12px;color:#4A6168;font-weight:600}
-.cb-item .when{font-family:var(--f-mono);font-size:10.5px;color:#7D9196;white-space:nowrap}
-.cb-item .due{font-family:var(--f-mono);font-size:10.5px;padding:3px 8px;border-radius:999px;background:#FCF0D6;color:#8A5A00;white-space:nowrap}
-.cb-item .due.done{background:#0F5E5A;color:#fff}
-.cb-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.cb-pouch{font-family:var(--f-mono);font-size:11.5px;color:#4A6168;display:flex;align-items:center;gap:8px}
-.cb-pouch b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:9px;background:#5FC4B8;color:#07262A;font-size:13px}
-.cb-pdf{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:14px;background:#E8A21F;color:#17323A;font-weight:800;font-size:13px;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .4s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
-.cb-pdf.on{opacity:1;transform:none}
-.cb-pdf svg{width:16px;height:16px}
-
-/* manifesto */
-.manifesto{font-family:var(--f-display);font-weight:700;font-size:clamp(32px,5.4vw,78px);line-height:1.02;letter-spacing:-.03em;margin:22px 0 0;max-width:18ch}
-.manifesto span{display:inline-block;margin-right:.24em}
-.manifesto .a{color:var(--snip)}.manifesto .b{color:var(--purple)}.manifesto .c{color:var(--pink)}.manifesto .d{color:var(--orange)}
-.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(48px,7vw,90px)}
-.pcard{border-radius:24px;border:1px solid var(--line);padding:24px;background:var(--surface);min-width:0}
-.pcard i{display:block;width:34px;height:6px;border-radius:6px;margin-bottom:22px}
-.pcard h3{font-family:var(--f-display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.05}
-.pcard p{margin:0;color:var(--muted);font-size:15px}
-
-/* contact + footer */
-.contact{text-align:center}
-.big{font-family:var(--f-display);font-weight:700;font-size:clamp(48px,13vw,200px);line-height:.95;letter-spacing:-.04em;margin:18px auto 0;display:flex;justify-content:center;flex-wrap:nowrap;white-space:nowrap;width:max-content;max-width:100%}
-.big span{display:inline-block}
-.big .sp{width:.25em}
-.big .dotc{color:var(--orange)}
-.contact p.lead{color:var(--muted);max-width:44ch;margin:22px auto 0;font-size:18px}
-.mailrow{margin-top:38px;display:inline-flex;align-items:center;gap:8px;padding:8px 8px 8px 22px;border-radius:999px;border:1px solid var(--line);background:var(--surface);max-width:100%;flex-wrap:wrap;justify-content:center}
-.mail{font-family:var(--f-mono);font-size:clamp(14px,2vw,19px);user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
-.appmails{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px}
-.appmail{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);max-width:100%;flex-wrap:wrap}
-.am-k{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.am-k i{width:8px;height:8px;border-radius:3px;background:var(--lc)}
-.am-title{margin:30px 0 0}
-.appicons{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 10px;margin:14px auto 0;max-width:640px}
-.appicon{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;width:76px;padding:6px 0;border-radius:18px;color:var(--muted);transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .2s}
-.appicon svg{width:54px;height:54px;display:block;border-radius:15px;box-shadow:0 10px 24px -14px rgba(0,0,0,.8)}
-.appicon span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.appicon:hover,.appicon:focus-visible{transform:translateY(-4px);color:var(--fg)}
-.appicon:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
-.appicon .ok{position:absolute;top:0;right:8px;width:22px;height:22px;border-radius:50%;background:var(--snip);color:var(--snip-ink);display:grid;place-items:center;font-size:13px;font-weight:800;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.appicon.copied .ok{transform:scale(1)}
-.am-v{font-family:var(--f-mono);font-size:14px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
-.am-c{min-height:40px;padding:0 14px;border-radius:999px;background:var(--surface-2);font-weight:700;font-size:13px;transition:background .2s,color .2s}
-.am-c:hover{background:var(--lc);color:var(--ink)}
-.sheet .mails{display:grid;gap:10px;margin-top:12px}
-.sheet .mailbox .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;user-select:none}
-.copy{min-height:48px;min-width:112px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--ink);font-weight:700}
-.foot{padding-block:40px calc(24px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);overflow:hidden}
-.foot .wordbox{width:100%}
-.foot .fitword span{display:inline-block}
-.sig{display:flex;justify-content:flex-end;margin-top:clamp(-210px,-14vw,-34px);padding-right:1%;pointer-events:none}
-.sig .ink{position:relative;display:inline-block;font-family:"Pacifico","Brush Script MT",cursive;font-weight:400;font-size:clamp(48px,11vw,170px);line-height:1.15;padding:0 .12em .1em;transform:rotate(-6deg);
-  background:linear-gradient(100deg,var(--purple) 0%,var(--pink) 30%,var(--orange) 55%,var(--pink) 78%,var(--purple) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  clip-path:inset(-20% 100% -20% 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1)}
-.sig.on .ink{clip-path:inset(-20% -5% -20% 0);animation:sigflow 6s linear 1.8s infinite}
-.sig svg{position:absolute;left:8%;right:4%;bottom:-.02em;width:88%;height:.32em;overflow:visible}
-.sig path{fill:none;stroke:url(#siggrad);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1s cubic-bezier(.65,0,.35,1) 1.6s}
-.sig.on path{stroke-dashoffset:0}
-.loader .sig{margin-top:clamp(-46px,-3vw,-10px);padding-right:4%;max-width:100%;overflow:hidden}
-.loader .sig{margin-top:clamp(2px,.6vw,10px);padding-bottom:14px}
-.loader .sig .ink{transform:rotate(-4deg)}
-.loader .sig .ink{font-size:clamp(40px,8.5vw,130px);transition-duration:1s}
-.loader .sig path{transition-duration:.6s;transition-delay:.8s}
-.loader .sig.on .ink{animation:sigflow 3s linear .9s infinite}
-@keyframes sigflow{to{background-position:-220% 0}}
-@media (prefers-reduced-motion:reduce){.sig .ink{clip-path:none;transition:none;animation:none}.sig path{stroke-dashoffset:0;transition:none}}
-.stripes{display:flex;height:8px;margin-top:22px;border-radius:8px;overflow:hidden}
-.stripes i{flex:1}
-
-.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr auto;gap:clamp(24px,3vw,44px);padding-bottom:clamp(40px,6vw,64px);border-bottom:1px solid var(--line);align-items:start}
-.fcol{min-width:0}
-.fbrand .brand{font-size:18px}
-.ftag{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,3.6vw,52px);line-height:.95;letter-spacing:-.035em;margin:22px 0 0}
-.ftag em{font-style:normal;color:var(--snip)}
-.fsmall{color:var(--muted);font-size:15px;max-width:30ch;margin:14px 0 0}
-.fcol h3{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 14px;font-weight:500}
-.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.flink{position:relative;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600;text-decoration:none;min-height:42px;--lc:var(--fg)}
-.flink::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--lc);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.flink:hover::after,.flink:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.flink .arr{width:16px;height:16px;opacity:0;transform:translate(-8px,4px) rotate(-45deg);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1);color:var(--lc)}
-.flink:hover .arr,.flink:focus-visible .arr{opacity:1;transform:rotate(-45deg)}
-.flink .sw{width:10px;height:10px;border-radius:3px;background:var(--lc);flex:none}
-.fbadge{font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-weight:500;white-space:nowrap}
-.totop{position:relative;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none}
-.totop svg.ring{position:absolute;inset:0;width:100%;height:100%}
-.totop text{font-family:var(--f-mono);font-size:9.6px;letter-spacing:2.4px;fill:var(--muted);text-transform:uppercase}
-.totop .core{width:52px;height:52px;border-radius:50%;background:var(--fg);color:var(--ink);display:grid;place-items:center;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s}
-.totop:hover .core{transform:scale(1.12);background:var(--snip)}
-.totop .core svg{width:20px;height:20px}
-.fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
-.fbottom a{text-decoration:none}
-.fbottom a:hover{color:var(--fg)}
-
-/* legal / help sheet */
-.sheet{position:fixed;inset:0;z-index:85;background:var(--bg);color:var(--fg);overflow-y:auto;overscroll-behavior:contain}
-.sheet-bar{position:sticky;top:0;z-index:2;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px}
-.sheet-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:820px}
-.sheet-tabs{display:flex;gap:4px;flex-wrap:wrap}
-.sheet-tabs a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;color:var(--muted)}
-.sheet-tabs a[aria-current="page"]{background:var(--fg);color:var(--ink)}
-.sheet .close{color:var(--fg)}
-.sheet-in{max-width:820px;margin:0 auto;padding-block:clamp(36px,6vw,70px) calc(60px + env(safe-area-inset-bottom,0px))}
-.sheet h2{font-family:var(--f-display);font-weight:700;font-size:clamp(44px,7vw,84px);line-height:.92;letter-spacing:-.04em;margin:10px 0 0}
-.sheet .upd{margin-top:14px}
-.sheet .intro{font-size:19px;color:var(--fg);margin:26px 0 0;max-width:60ch}
-.sheet h3{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin:38px 0 8px;display:flex;align-items:center;gap:10px}
-.sheet h3 i{width:10px;height:10px;border-radius:3px;flex:none}
-.sheet p,.sheet li{color:var(--muted);font-size:16px;max-width:65ch}
-.sheet ul{padding-left:20px;margin:8px 0}
-.sheet strong{color:var(--fg);font-weight:600}
-.sheet .mailbox{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);flex-wrap:wrap;max-width:100%}
-.sheet .mailbox span{font-family:var(--f-mono);font-size:15px;color:var(--fg);user-select:all;overflow-wrap:anywhere}
-.faq{border-top:1px solid var(--line);margin-top:22px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:700;font-size:17px;color:var(--fg);min-height:48px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--f-mono);font-size:22px;color:var(--muted);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 18px}
-
-@media (max-width:900px){
-  .hero-grid,.demo-grid,.lastly-in,.roo-in{grid-template-columns:1fr}
-  .roo-in{padding-block:80px 40px;gap:22px}
-  .roo-copy p.lead{font-size:16px;margin-top:10px}
-  .roo-in{min-height:100svh;padding-block:76px 18px;gap:16px;align-content:center}
-  .roo-copy p.lead{display:none}
-  .roo-copy .facts{margin-top:10px}.roo-copy .facts span{font-size:11px;padding:5px 9px}
-  .roo-copy .snipctas{margin-top:12px}
-  .claimboard{padding:14px;border-radius:24px}
-  .ct-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .ct{flex-direction:row;text-align:left;padding:10px 12px;gap:10px;border-radius:16px}
-  .ct svg{width:24px;height:24px;margin:0;flex:none}
-  .ct small{display:none}
-  .ct-title{margin-bottom:10px}
-  .ct-roo{width:70px;height:70px}
-  .cb-list{gap:7px}
-  .cb-item{padding:8px 10px}
-  .cb-item i{width:28px;height:28px}
-  .stage{min-height:480px}
-  .demo-copy,.demo-tot{position:static}.demo-tot,.demo-list{margin-top:0}
-  .pgrid{grid-template-columns:1fr 1fr}
-  .lastly-in{padding-block:80px 30px;gap:18px}
-  .lastly-copy p.lead{font-size:16px;margin-top:10px}
-  .ringwrap{width:min(250px,62vw)}
-  .items{margin-top:14px}
-  .lastly-copy .facts{margin-top:12px}
-  .fgrid{grid-template-columns:1fr 1fr 1fr}
-  .fbrand{grid-column:1/-1}
-  .totop{grid-column:1/-1;justify-self:end;margin-top:-40px}
-}
-@media (max-width:560px){
-  .brand .bw{display:none}
-  .navlinks a{padding:9px 10px;font-size:13px}
-  .phones{width:min(300px,52vw)}
-  .phone.lastly{transform:translate(-38%,-6%) rotate(-9deg) scale(.88)}
-  .phone.folderoo{transform:translateX(40%) rotate(8deg) scale(.88)}
-  .pillf{font-size:11.5px;padding:7px 10px;gap:7px;max-width:52%}
-  .pf1{left:auto;right:0;top:-4%}.scr .row{font-size:11px;white-space:nowrap}.scr .row span{overflow:hidden;text-overflow:ellipsis}.scr.f .row em,.dpill{font-size:9.5px;padding:2px 6px}
-  .pgrid{grid-template-columns:1fr}
-  .world{min-height:390px}
-  .item{padding:9px 12px;font-size:13px}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .totop{margin-top:0;justify-self:start;width:96px;height:96px}
-  .flink{font-size:16px}
-  .fbadge{display:none}
-  .appmails{display:grid;gap:10px;justify-content:stretch}
-  .appmail,.sheet .mailbox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;border-radius:18px;padding:12px 8px 12px 16px;width:100%;text-align:left}
-  .am-k,.sheet .mailbox .k{grid-column:1/-1}
-  .am-v,.sheet .mailbox span{font-size:13.5px}
-  .sheet .mailbox .copy{min-width:84px;min-height:44px}
-}
-</style>
-
+<link rel="preload" href="/fonts/InterDisplay-ExtraLight.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/home.css?v=1">
+<style>[hidden]{display:none!important}</style>
 </head>
 <body>
-<a class="sr" href="#main">Skip to content</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
-<header class="nav gut" id="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Drakiverse Studio home"><span class="dot" aria-hidden="true"></span><span class="bw">DRAKIVERSE<span class="bstudio" aria-hidden="true">.studio<svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M4 30 C 70 8, 150 38, 220 18 S 290 10, 296 14"/></svg></span></span></a>
-    <nav class="navlinks" id="navlinks" aria-label="Sections">
-      <span class="navpill" id="navpill" aria-hidden="true"></span>
-      <a href="#worlds">Apps</a><a href="#demo">Renvo</a><a href="#lastly">Lastly</a><a href="#folderoo">Folderoo</a><a href="#drakio">Drakio</a><a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <section class="hero gut" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy" id="heroCopy">
-        <p class="label h-rise">Drakiverse Studio · Canada</p>
-        <h1 aria-label="Small apps. Big relief.">
-          <span class="line" aria-hidden="true" data-split>Small apps.</span>
-          <span class="line" aria-hidden="true"><span data-split>Big </span><span class="cycler" id="cycler"><span class="mask"><span>r</span></span><span class="mask"><span>e</span></span><span class="mask"><span>l</span></span><span class="mask"><span>i</span></span><span class="mask"><span>e</span></span><span class="mask"><span>f</span></span><span class="mask"><span>.</span></span></span></span>
-        </h1>
-        <p class="hero-sub h-rise">We build <b>small apps that each fix one everyday annoyance</b>, like forgotten subscriptions, things that quietly expire, insurance claims that drag on and rewriting your resume for every job. <b>Android first, iOS on the way.</b></p>
-        <div class="ctas h-rise">
-          <a class="btn primary magnetic" href="#worlds">Meet the apps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn magnetic" href="#demo">Try Renvo live</a>
-        </div>
-      </div>
-      <div class="stage" id="stage">
-        <div class="phones" id="phones">
-          <div class="phone lastly" id="phL">
-            <div class="scr l" role="img" aria-label="Example Lastly screen with three countdowns">
-              <div class="apph"><span class="lastly-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 22V78H78" fill="none" stroke="#9d8cff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 22V67H78" fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22V56H78" fill="none" stroke="#ffa03a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><b>lastly</b></span><small>Coming up</small></div>
-              <div class="row" id="lMilk"><span>Milk</span><span class="dpill" id="lMilkD" style="background:var(--orange)">2 days</span></div>
-              <div class="row"><span>Hydro bill</span><span class="dpill" style="background:var(--pink)">6 days</span></div>
-              <div class="row"><span>Car insurance</span><span class="dpill" style="background:var(--pink)">41 days</span></div>
-              <div class="row"><span>Passport</span><span class="dpill" style="background:var(--purple)">140 days</span></div>
-              <div class="note">Example data</div>
-            </div>
-          </div>
-          <div class="phone snip" id="phS">
-            <div class="scr s" role="img" aria-label="Example Renvo screen totalling $77.47 a month">
-              <div class="apph"><b>Renvo</b><small>This month</small></div>
-              <div class="tot" id="sTot"><small>Per month</small><strong id="sTotN">$77.47</strong></div>
-              <div class="row"><span>Video streaming</span><b>$16.49</b></div>
-              <div class="row" id="sGym"><span>Gym</span><b>$45.00</b><i class="cutline" aria-hidden="true"></i></div>
-              <div class="row"><span>Music</span><b>$11.99</b></div>
-              <div class="row"><span>Cloud storage</span><b>$3.99</b></div>
-              <div class="note">Example data</div>
-            </div>
-          </div>
-          <div class="phone folderoo" id="phF">
-            <div class="scr f" role="img" aria-label="Example Folderoo screen with a claim deadline in 5 days">
-              <div class="apph"><span class="f-logo"><svg id="fRoo" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#0F5E5A"/><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></svg><b>folder<em>oo</em></b></span><small>This week</small></div>
-              <div class="f-card" id="fCard"><small>Next deadline</small><strong>Claim form · <span id="fDays">5</span> days</strong></div>
-              <div class="row fnew" id="fNew" aria-hidden="true"><span>Letter</span><em class="ok">Saved ✓</em></div>
-              <div class="row"><span>Call logged</span><em>Promised</em></div>
-              <div class="row"><span>Physio visit</span><em>Thu</em></div>
-              <div class="row"><span>Repair estimate</span><em>Nov 6</em></div>
-              <div class="note">Example data</div>
-            </div>
-          </div>
-        </div>
-        <div class="pillf pf1" id="pf1"><i></i><span><small>Renvo</small>Gym cut: $45 a month saved</span></div>
-        <div class="pillf pf2" id="pf2"><i></i><span><small>Lastly</small>Milk expires in 2 days</span></div>
-        <div class="pillf pf3" id="pf3"><i></i><span><small>Folderoo</small>Claim form due in 5 days</span></div>
+<a class="skip" href="#app-index">Skip to the apps</a>
+<nav class="nav" aria-label="Main">
+  <a class="b" href="#top">✳ drakiverse.studio</a>
+  <a class="opt" href="#apps">Apps</a>
+  <a class="opt" href="#privacy">Privacy</a>
+  <a class="opt" href="#get">The Tree</a>
+  <a class="cta" href="#get">Get the apps ↓</a>
+</nav>
+<canvas id="gl" aria-hidden="true"></canvas>
+<main>
+  <section class="pin" id="top" aria-label="Drakiverse Studio">
+    <div class="vp"><div class="aur"></div>
+      <div class="st" id="heroSt">
+        <h1 class="hname" id="hname"><span class="ln"><span>drakiverse</span></span><span class="ln"><span><em>.studio</em></span></span></h1>
+        <div class="glow" id="hglow"></div>
+        <p class="hside" id="hside">An independent studio from Canada, making calm, beautiful apps for everyday life.</p>
+        <p class="hcap" id="hcap">Every app runs on your phone — no servers, no accounts, nothing sent anywhere.</p>
+        <div class="htags" id="htags"><span>[ ON-DEVICE ]</span><span>•</span><span>[ NO ACCOUNTS ]</span><span>•</span><span>[ MADE IN CANADA ]</span></div>
+        <div class="hcue" id="hcue">SCROLL</div>
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="mrow" id="m1"></div>
-    <div class="mrow" id="m2"></div>
-  </div>
-
-  <section class="worlds" id="worlds">
-    <div class="worlds-in">
-      <div class="whead wrap gut">
-        <div><p class="label">The apps</p><h2 class="h2">Each app is<br>its own world.</h2></div>
-        <div class="wnav"><p class="label wcount" id="wcount" aria-live="polite">01 / 05</p><button class="wbtn" id="wprev" type="button" aria-label="Previous app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="wbtn" id="wnext" type="button" aria-label="Next app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-      </div>
-      <div class="ring-stage" id="ringStage" tabindex="0" role="group" aria-label="Apps, use left and right arrows"><div class="track" id="track">
-        <article class="world snip">
-          <div class="wtop"><span class="idx">App 01</span><span class="chip"><i></i>Coming to Google Play</span></div>
-          <div class="art"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#101514"/><rect class="rv-b2" x="22" y="22" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".3"/><rect class="rv-b1" x="28" y="32" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".62"/><g class="rv-f"><rect x="34" y="44" width="72" height="52" rx="10" fill="#2EE6C8"/><path class="rv-r" d="M50 86V56H64a9 9 0 0 1 0 18H50M63 74L75 86" fill="none" stroke="#101514" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path class="rv-s" d="M95 40L87 100" stroke="#101514" stroke-width="4.5"/></g></svg></div>
-          <h3 class="wname">Renvo</h3>
-          <p class="wline">Find every subscription you pay for, get a heads-up before renewals, and cut what you forgot.</p>
-          <button class="wopen" data-open="snip"><span>Open Renvo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-        <article class="world lastly">
-          <div class="wtop"><span class="idx">App 02</span><span class="chip"><i></i>Coming soon to Google Play</span></div>
-          <div class="art"><svg viewBox="0 0 100 100" role="img" aria-label="Lastly logo, three retro stripes forming an L">
-            <rect width="100" height="100" rx="24" fill="#fff1dc" stroke="#0b0b0c" stroke-opacity=".08"/>
-            <path class="st" d="M28 22V78H78" fill="none" stroke="#9d8cff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="st" d="M39 22V67H78" fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="st" d="M50 22V56H78" fill="none" stroke="#ffa03a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg></div>
-          <h3 class="wname">Lastly</h3>
-          <p class="wline">Everything that expires or comes due, from passports to bills, counting down in one place.</p>
-          <button class="wopen" data-open="lastly"><span>Open Lastly</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-        <article class="world folderoo">
-          <div class="wtop"><span class="idx">App 03</span><span class="chip"><i></i>Coming soon to Google Play</span></div>
-          <div class="art"><svg viewBox="0 0 120 120" role="img" aria-label="Folderoo logo, a hopping kangaroo with a folder in its pouch"><rect width="120" height="120" rx="27" fill="#0A4441"/><ellipse cx="58" cy="107" rx="24" ry="3.2" fill="#07302E"/><g class="roo-art"><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></g></svg></div>
-          <h3 class="wname">Folder<em>oo</em></h3>
-          <p class="wline">Every date, call and document for your insurance claim in one place, with reminders before anything is due.</p>
-          <button class="wopen" data-open="folderoo"><span>Open Folderoo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-        <article class="world drakio">
-          <div class="wtop"><span class="idx">App 04</span><span class="chip"><i></i>Coming soon to Google Play</span></div>
-          <div class="art"><svg viewBox="0 0 96 96" role="img" aria-label="Drakio logo, a coral camera frame around three linked agents and a cursor"><rect width="96" height="96" rx="22" fill="#000"/><path d="M20,32 V22 H30 M66,22 H76 V32 M76,64 V74 H66 M30,74 H20 V64" fill="none" stroke="#FF6F61" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38,42 L58,40 L46,58 Z" fill="none" stroke="#3A3A44" stroke-width="1.6" stroke-linejoin="round"/><circle cx="38" cy="42" r="6" fill="#9BE38B"/><circle cx="58" cy="40" r="6" fill="#5EC8FF"/><circle cx="46" cy="58" r="6" fill="#E040FB"/><path d="M54,52 L68,60 L62,61.5 L59,68 Z" fill="#FFF4E6" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
-          <h3 class="wname">Drakio</h3>
-          <p class="wline">Snap a job ad and get a resume made for it, with every change shown and nothing invented.</p>
-          <button class="wopen" data-open="drakio"><span>Open Drakio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-        <article class="world">
-          <div class="wtop"><span class="idx">App 05</span><span class="chip"><i></i>In the lab</span></div>
-          <div class="art"><div class="lab-host" data-lab></div></div>
-          <h3 class="wname">Next</h3>
-          <p class="wline">Something new is being sketched. Got an everyday annoyance an app could fix?</p>
-          <button class="wopen" data-open="next"><span>See what's next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-      </div>
-      </div>
-      <div class="wrap gut"><div class="wbar"><i id="wbar"></i></div><p class="label whelp">Scroll, swipe or use the arrows</p></div>
-    </div>
+  <section class="pin" id="apps" aria-label="The apps">
+    <div class="vp"><div class="aur"></div><div class="st" id="storySt"></div></div>
   </section>
 
-  <section class="section gut" id="demo">
-    <div class="wrap demo-grid">
-      <div class="demo-copy">
-        <p class="label">Meet Renvo · Subscription tracker</p>
-        <h2 class="h2 snip-h"><svg class="snip-logo" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="nl2l"><polygon points="0,0 100.3,0 84.3,120 0,120"/></clipPath><clipPath id="nl2r"><polygon points="100.3,0 120,0 120,120 84.3,120"/></clipPath></defs><rect width="120" height="120" rx="30" fill="#101514"/><rect x="22" y="22" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".3"/><rect x="28" y="32" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".62"/><g clip-path="url(#nl2l)" class="sh-l"><rect x="34" y="44" width="72" height="52" rx="10" fill="#2EE6C8"/><path d="M50 86V56H64a9 9 0 0 1 0 18H50M63 74L75 86" fill="none" stroke="#101514" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g><g clip-path="url(#nl2r)"><g class="sh-r" transform="translate(3,-2)"><rect x="34" y="44" width="72" height="52" rx="10" fill="#2EE6C8"/></g></g></svg><span>Cut what<br>you <em>forgot.</em></span></h2>
-        <p class="lead">Renvo puts every subscription in one list, warns you before anything renews, and shows what you really spend each month and each year.</p>
-        <div class="facts snipfacts"><span>Free for 5 subscriptions</span><span>Pro $4.99 · one-time purchase, no subscription</span><span>No bank login</span><span>Android first, iOS next</span></div>
-        <div class="snipctas"><a class="btn primary snipplay" href="https://play.google.com/store/apps/details?id=studio.drakiverse.renvo" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5v17l9-8.5z" fill="currentColor" opacity=".9"/><path d="M13 12l3.2-3.1L6 3.2z" fill="currentColor" opacity=".6"/><path d="M13 12l3.2 3.1L6 20.8z" fill="currentColor" opacity=".6"/><path d="M16.2 8.9 20 11a1.1 1.1 0 0 1 0 2l-3.8 2.1L13 12z" fill="currentColor"/></svg>View on Google Play</a><a class="btn" href="https://drakiverse.studio/renvo/" target="_blank" rel="noopener noreferrer">Screenshots &amp; details ↗</a></div>
-      </div>
-      <div class="demo-show">
-        <div class="snipshow" id="snipShow" aria-hidden="true">
-          <div class="rcpt" id="rcpt"><div class="rc-top">
-            <div class="rc-head"><b>Renvo</b><small>Your monthly receipt</small></div>
-            <div class="rc-line"><span>Video streaming</span><span>$16.49</span></div>
-            <div class="rc-line"><span>Music</span><span>$11.99</span></div>
-            <div class="rc-line"><span>Cloud storage</span><span>$3.99</span></div>
-            <div class="rc-cut"><svg class="rc-sc" id="rcSc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g id="rcBa"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 20 20"/></g><g id="rcBb"><circle cx="6" cy="18" r="3"/><path d="M8.12 15.88 20 4"/></g></svg></div></div>
-            <div class="rc-tail" id="rcTail">
-              <div class="rc-line forgot"><span>Gym membership<em>Unused 3 months</em></span><span>$45.00</span></div>
-              <div class="rc-line forgot"><span>Meal kit<em>Unused 2 months</em></span><span>$69.99</span></div>
-            </div>
-          </div>
-          <div class="rc-saved" id="rcSaved"><small>Saved / year</small><b id="rcSave">$1,379.88</b></div>
-        </div>
-      </div>
-      <div class="demo-tot">
-        <p class="label try-label">Try it · tap the scissors</p>
-        <p class="try-lead">Cut anything you don't use. Watch your monthly total drop and your yearly savings climb.</p>
-        <div class="totals">
-          <div class="total"><small>You pay / month</small><strong id="tMonth">$170.45</strong></div>
-          <div class="total hot"><small>Saved / year</small><strong id="tSaved">$0.00</strong></div>
-        </div>
-        <p class="sr" id="demoLive" aria-live="polite"></p>
-        <p class="label" style="margin-top:14px">Example subscriptions, not real data</p>
-      </div>
-      <div class="demo-list">
-        <ul class="subs" id="subs"></ul>
-        <div class="empty" id="empty" hidden></div>
-        <button class="restore" id="restore" type="button" hidden>Restore all</button>
-      </div>
-    </div>
+  <section class="index" id="app-index">
+    <p class="kicker">The apps</p>
+    <h2 class="h2">Quiet tools, <em>real relief.</em></h2>
+    <ul class="alist">
+      <li><a class="appbtn" href="#app-lastly" data-app="lastly"><img src="/lastly/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Lastly</b><span>Never miss a due date</span></span></a></li>
+      <li><a class="appbtn" href="#app-renvo" data-app="renvo"><img src="/renvo/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Renvo</b><span>Know what renews, before it does</span></span></a></li>
+      <li><a class="appbtn" href="#app-folderoo" data-app="folderoo"><img src="/folderoo/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Folderoo</b><span>Every claim in one folder</span></span></a></li>
+      <li><a class="appbtn" href="#app-drakio" data-app="drakio"><img src="/drakio/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Drakio</b><span>Fitted to every job, only what is true</span></span></a></li>
+      <li><a class="appbtn" href="#app-pluqo" data-app="pluqo"><img src="/pluqo/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Pluqo</b><span>Pull a string out of the air, and play it</span></span></a></li>
+      <li><a class="appbtn" href="#app-quadpace" data-app="quadpace"><img src="/quadpace/icon.png" alt="" width="48" height="48" loading="lazy"><span><b>Quadpace</b><span>Race a friend’s ghost by QR</span></span></a></li>
+    </ul>
   </section>
 
-  <section class="lastly-sec gut" id="lastly">
-    <div class="wrap lastly-in">
-      <div class="lastly-copy">
-        <p class="label">Meet Lastly · Coming soon to Google Play</p>
-        <h2 class="h2"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="ls" d="M28 22V78H78" fill="none" stroke="#9d8cff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="ls" d="M39 22V67H78" fill="none" stroke="#ff8fc7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path class="ls" d="M50 22V56H78" fill="none" stroke="#ffa03a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll is time.</h2>
-        <p class="lead">Lastly counts down everything that expires or comes due: passports, warranties, insurance, food, medication and upcoming bills. Keep scrolling and watch a few months pass.</p>
-        <div class="facts"><span>Free: 3 bills + 5 groceries</span><span>Pro $4.99 · one-time purchase, no subscription</span><span>No account needed</span><span>Android first, iOS next</span></div>
-        <div class="snipctas"><a class="btn" style="background:var(--purple);color:#0b0b0c;border-color:transparent" href="https://drakiverse.studio/lastly/">Screenshots &amp; details ↗</a></div>
-      </div>
-      <div class="clock">
-        <div class="lnote" id="lnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Lastly · Passport: 140 days left</div>
-        <div class="ringwrap">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset=".5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ffa03a"/></linearGradient></defs>
-            <circle class="track-c" cx="100" cy="100" r="86" fill="none" stroke-width="12"/>
-            <circle class="arc-c" id="arc" cx="100" cy="100" r="86" fill="none" stroke="url(#lg)" stroke-width="12" stroke-dasharray="540.35" stroke-dashoffset="0"/>
-          </svg>
-          <div class="ringmid"><div><div class="days" id="days">214</div><small>days until your passport expires</small></div></div>
-        </div>
-        <div class="items" id="items" aria-label="Example Lastly items">
-          <div class="item" data-d="2"><span>Milk</span><span class="left" style="background:var(--orange)">2 days</span></div>
-          <div class="item" data-d="6"><span>Hydro bill</span><span class="left" style="background:var(--pink)">6 days</span></div>
-          <div class="item" data-d="41"><span>Car insurance</span><span class="left" style="background:var(--pink)">41 days</span></div>
-          <div class="item" data-d="118"><span>Laptop warranty</span><span class="left" style="background:var(--purple)">118 days</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="roo-sec gut" id="folderoo">
-    <div class="wrap roo-in">
-      <div class="roo-copy">
-        <p class="label">Meet Folderoo · Coming soon to Google Play</p>
-        <h2 class="h2"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></svg>One app for every claim.</h2>
-        <p class="lead">Folderoo keeps every call, letter, deadline and appointment for an insurance claim in one timeline, reminds you before anything is due, and hands you a clean PDF at the end. Disability, auto, home, travel, workers' comp, health, product or your own. Keep scrolling and follow the kangaroo.</p>
-        <div class="facts"><span>Free: unlimited claims</span><span>Pro $9.99 · one-time purchase, no subscription</span><span>No account, no cloud</span><span>Android first, iOS next</span></div>
-        <div class="snipctas"><a class="btn" style="background:var(--gold);color:#0b0b0c;border-color:transparent" href="https://drakiverse.studio/folderoo/">Screenshots &amp; details ↗</a></div>
-      </div>
-      <div class="roo-stage" id="rooStage">
-        <div class="ctypes" id="cTypes" aria-label="Claim types Folderoo works with">
-          <p class="ct-title">Any claim, one pouch</p>
-          <ul class="ct-grid" id="ctGrid"><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M10 8h3l-.5 5h4.5l2.5 6"/><path d="M10 8 9 13"/><path d="M8.5 11.5A5 5 0 1 0 15 19"/></svg><b>Disability</b><small>STD, LTD, CPP</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V13l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v4z"/><path d="M6 17v2M18 17v2M3 13h18"/><circle cx="7.5" cy="15" r=".6"/><circle cx="16.5" cy="15" r=".6"/></svg><b>Auto</b><small>Accidents, repairs</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><b>Home</b><small>Floods, fire, theft</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><b>Travel</b><small>Lost bags, cancellations</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20M4 18v-3a8 8 0 0 1 16 0v3M10 7V5h4v2M12 7v4"/></svg><b>Workers' comp</b><small>Workplace injuries</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></svg><b>Health</b><small>Receipts, refunds</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Product</b><small>Cracked phones, warranties</small></li><li class="ct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>Your own</b><small>Anything else</small></li></ul>
-          <span class="ct-roo" id="ctRoo" aria-hidden="true"><svg viewBox="0 0 120 120"><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></svg></span>
-        </div>
-        <div class="claimboard" id="cBoard" aria-label="Example Folderoo claim timeline">
-          <div class="cb-head"><span class="cb-roo" id="cbRoo"><svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></svg></span><div><b>Back injury</b><small>Disability · # LTD-48213</small></div><span class="cb-status" id="cbStatus">Draft</span></div>
-          <ol class="cb-list" id="cbList">
-            <li class="cb-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><div><b>Called the case manager</b><small>Promised: payment in 10 business days</small></div><span class="when">Oct 6</span></li>
-            <li class="cb-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><div><b>Letter received</b><small>Needs an updated doctor report</small></div><span class="when">Oct 9</span></li>
-            <li class="cb-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg></i><div><b>Send doctor report</b><small>Reminder 2 days before</small></div><span class="due" id="cbDue">Due in 3 days</span></li>
-            <li class="cb-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i><div><b>Physio assessment</b><small>Thu 10:00 AM · reminder set</small></div><span class="when">Oct 16</span></li>
-            <li class="cb-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Claim approved</b><small>Payment on the way</small></div><span class="when">Oct 24</span></li>
-          </ol>
-          <div class="cb-foot"><span class="cb-pouch"><b id="cbCount">0</b>in the pouch</span><span class="cb-pdf" id="cbPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>PDF summary ready</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="drk-sec gut" id="drakio">
-    <div class="wrap drk-in">
-      <div class="drk-copy">
-        <p class="label">Meet Drakio · Coming soon to Google Play</p>
-        <h2 class="h2"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M20,32 V22 H30 M66,22 H76 V32 M76,64 V74 H66 M30,74 H20 V64" fill="none" stroke="#FF6F61" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38,42 L58,40 L46,58 Z" fill="none" stroke="#3A3A44" stroke-width="1.6" stroke-linejoin="round"/><circle cx="38" cy="42" r="6" fill="#9BE38B"/><circle cx="58" cy="40" r="6" fill="#5EC8FF"/><circle cx="46" cy="58" r="6" fill="#E040FB"/><path d="M54,52 L68,60 L62,61.5 L59,68 Z" fill="#FFF4E6" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Snap a job.<br><em>Get a resume.</em></span></h2>
-        <p class="lead">Snap, paste or share a job ad. <b>Nine agents build a resume for that one job in about 10 seconds</b>: they read your resume and the ad, match your skills, ask about gaps, reorder your experience and lay out the PDF. You see every change first, and it never invents a thing.</p>
-        <div class="facts"><span>≈10 seconds per resume</span><span>Free: 3 tailored resumes</span><span>Pro $4.99 · one-time purchase, no subscription</span><span>No account, no servers</span><span>12 country styles</span></div>
-        <div class="snipctas"><a class="btn" style="background:var(--drakio);color:#08131B;border-color:transparent" href="https://drakiverse.studio/drakio/">How it works &amp; details ↗</a></div>
-      </div>
-      <div class="drk-demo"><div data-drakio-agents></div></div>
-</div>
-    </div>
-  </section>
-
-  <section class="section gut get-sec" id="get">
-    <div class="wrap get-grid">
+  <section class="get-sec" id="get">
+    <div class="get-grid">
       <div class="get-copy">
-        <p class="label">Get the apps</p>
+        <p class="kicker">Get the apps</p>
         <h2 class="h2">Watch it grow.<br><em>Scan it.</em></h2>
         <p class="lead">Every app grows its own tree. When the camera rises above it, the leaves become a QR code: point your phone's camera at it to open the app on Google Play. Or tap <b>Use my hand</b>: move your hand to turn the tree, raise it to lift the camera, and make a fist to see the code.</p>
         <div class="get-tabs" role="tablist" aria-label="Choose an app">
@@ -867,6 +77,8 @@ footer .brand{margin-bottom:30px}
           <button type="button" role="tab" class="get-tab" data-app="snip" aria-selected="false"><i style="background:var(--snip)"></i>Renvo</button>
           <button type="button" role="tab" class="get-tab" data-app="folderoo" aria-selected="false"><i style="background:var(--gold)"></i>Folderoo</button>
           <button type="button" role="tab" class="get-tab" data-app="drakio" aria-selected="false"><i style="background:var(--drakio)"></i>Drakio</button>
+          <button type="button" role="tab" class="get-tab" data-app="pluqo" aria-selected="false"><i style="background:#D98A9B"></i>Pluqo</button>
+          <button type="button" role="tab" class="get-tab" data-app="quadpace" aria-selected="false"><i style="background:#A6C43C"></i>Quadpace</button>
         </div>
         <p class="get-note">Already on your phone? Just tap the code.</p>
       </div>
@@ -889,89 +101,56 @@ footer .brand{margin-bottom:30px}
     </div>
   </section>
 
-  <section class="section gut" id="studio">
-    <div class="wrap">
-      <p class="label">The studio</p>
-      <p class="manifesto" id="manifesto">We make small apps that do <span class="a">one</span> <span class="b">job</span> <span class="c">really</span> <span class="d">well.</span> Free to start. Pay once. Android first, iOS on the way.</p>
-      <div class="pgrid" id="pgrid">
-        <div class="pcard"><i style="background:var(--snip)"></i><h3>One app, one job</h3><p>Each app fixes a single everyday annoyance and stays out of your way.</p></div>
-        <div class="pcard"><i style="background:var(--purple)"></i><h3>Free to start</h3><p>The free version is genuinely useful. Upgrade only if it earns its spot.</p></div>
-        <div class="pcard"><i style="background:var(--pink)"></i><h3>Pay once</h3><p>Upgrades are a single purchase. No subscriptions to unlock features.</p></div>
-        <div class="pcard"><i style="background:var(--orange)"></i><h3>Android, then iOS</h3><p>We launch on Google Play first, with the App Store on the way.</p></div>
-      </div>
-    </div>
+  <section class="promise" id="privacy">
+    <div class="aur"></div>
+    <p class="kicker">Our promise · every app</p>
+    <h2 class="h2">Nothing leaves<br>your <em>phone.</em></h2>
+    <ul class="cols">
+      <li><i>01</i><b>No servers</b><span>Your bills, claims, runs, songs and resume stay on your phone.</span></li>
+      <li><i>02</i><b>No accounts</b><span>Open the app and start. There is nothing to sign up for.</span></li>
+      <li><i>03</i><b>No ads or tracking</b><span>No analytics, no trackers, no crash reporters watching you.</span></li>
+      <li><i>04</i><b>You choose</b><span>Something leaves only when you share or export it yourself.</span></li>
+    </ul>
+    <p class="note">Every app has its own plain-English privacy policy and terms, listed below.</p>
   </section>
 
-  <section class="section gut contact" id="contact">
-    <div class="wrap">
-      <p class="label">Contact</p>
-      <h2 class="big" id="big" aria-label="Say hello."></h2>
-      <p class="lead">Feedback, bug reports, partnerships or the annoyance you want our next app to fix. Every message gets read.</p>
-      <div class="mailrow"><span class="mail" id="mail">hello@drakiverse.studio</span><button class="copy" id="copy" type="button">Copy</button></div>
-      <p class="label am-title">App support · tap an app to copy its email</p>
-      <div class="appicons"><button class="appicon" type="button" data-copy-email="renvo@drakiverse.studio" aria-label="Copy Renvo support email, renvo@drakiverse.studio" title="renvo@drakiverse.studio"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#101514"/><rect x="22" y="22" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".3"/><rect x="28" y="32" width="70" height="44" rx="9" fill="none" stroke="#2EE6C8" stroke-width="5" opacity=".62"/><rect x="34" y="44" width="72" height="52" rx="10" fill="#2EE6C8"/><path d="M50 86V56H64a9 9 0 0 1 0 18H50M63 74L75 86" fill="none" stroke="#101514" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M95 40L87 100" stroke="#101514" stroke-width="4.5"/></svg><span>Renvo</span><b class="ok" aria-hidden="true">✓</b></button><button class="appicon" type="button" data-copy-email="lastly@drakiverse.studio" aria-label="Copy Lastly support email, lastly@drakiverse.studio" title="lastly@drakiverse.studio"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#fff1dc"/><path d="M28 22V78H78" fill="none" stroke="#9d8cff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 22V67H78" fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 22V56H78" fill="none" stroke="#ffa03a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lastly</span><b class="ok" aria-hidden="true">✓</b></button><button class="appicon" type="button" data-copy-email="folderoo@drakiverse.studio" aria-label="Copy Folderoo support email, folderoo@drakiverse.studio" title="folderoo@drakiverse.studio"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="27" fill="#0F5E5A"/><ellipse cx="58" cy="107" rx="24" ry="3.2" fill="#0A4441"/><g transform="translate(2 -8) rotate(-14 60 70)"><path d="M42 90 Q24 98 12 86 Q26 91 44 82 Z" fill="#E8A21F"/><ellipse cx="54" cy="99" rx="17" ry="5" fill="#E8A21F" transform="rotate(18 54 99)"/><ellipse cx="58" cy="72" rx="23" ry="26" fill="#E8A21F"/><ellipse cx="69" cy="48" rx="8" ry="13" fill="#E8A21F" transform="rotate(28 69 48)"/><ellipse cx="66" cy="23" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-34 66 23)"/><ellipse cx="66" cy="24" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-34 66 24)"/><ellipse cx="73" cy="21" rx="4.2" ry="9.5" fill="#E8A21F" transform="rotate(-20 73 21)"/><ellipse cx="73" cy="22" rx="1.9" ry="5.8" fill="#F3A6A0" transform="rotate(-20 73 22)"/><ellipse cx="75" cy="36" rx="12" ry="10" fill="#E8A21F"/><ellipse cx="85" cy="40" rx="8" ry="6" fill="#E8A21F"/><circle cx="78" cy="33" r="2.3" fill="#17323A"/><circle cx="92" cy="39" r="2" fill="#17323A"/><ellipse cx="81" cy="60" rx="3.5" ry="8" fill="#E8A21F" transform="rotate(-70 81 60)"/><path d="M39 62 h12 a2 2 0 0 1 1.6 0.8 l2.8 3.6 h20.6 a3 3 0 0 1 3 3 v21 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#0A4441"/><rect x="47" y="55" width="23" height="27" rx="2.8" fill="#FFFFFF" transform="rotate(-6 58 68)"/><rect x="51" y="60" width="13" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><rect x="51" y="65.5" width="9" height="2.6" rx="1.3" fill="#B9CBC8" transform="rotate(-6 58 68)"/><path d="M39 76 Q59.5 86 79 76 V91 a5 5 0 0 1 -5 5 H44 a5 5 0 0 1 -5 -5 Z" fill="#5FC4B8"/></g></svg><span>Folderoo</span><b class="ok" aria-hidden="true">✓</b></button><button class="appicon" type="button" data-copy-email="drakio@drakiverse.studio" aria-label="Copy Drakio support email, drakio@drakiverse.studio" title="drakio@drakiverse.studio"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#000"/><path d="M20,32 V22 H30 M66,22 H76 V32 M76,64 V74 H66 M30,74 H20 V64" fill="none" stroke="#FF6F61" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38,42 L58,40 L46,58 Z" fill="none" stroke="#3A3A44" stroke-width="1.6" stroke-linejoin="round"/><circle cx="38" cy="42" r="6" fill="#9BE38B"/><circle cx="58" cy="40" r="6" fill="#5EC8FF"/><circle cx="46" cy="58" r="6" fill="#E040FB"/><path d="M54,52 L68,60 L62,61.5 L59,68 Z" fill="#FFF4E6" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Drakio</span><b class="ok" aria-hidden="true">✓</b></button></div>
-      <p class="label" id="copyLive" aria-live="polite" style="margin-top:12px;min-height:1.4em"></p>
+  <section class="pin" id="end" aria-label="drakiverse.studio">
+    <div class="vp"><div class="aur"></div>
+      <div class="st" id="endSt">
+        <p class="ename" id="ename"><span class="ln"><span>drakiverse</span></span><span class="ln"><span><em>.studio</em></span></span></p>
+        <p class="ecap" id="ecap">Every app thinks on your phone — nothing leaves it.<br><span>Made in Canada · hello@drakiverse.studio</span></p>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="foot gut" id="footer">
-  <div class="wrap">
-    <div class="fgrid">
-      <div class="fcol fbrand fin">
-        <a class="brand" href="#top" aria-label="Drakiverse Studio, back to top"><span class="dot" aria-hidden="true"></span><span class="bw2">DRAKIVERSE<span class="bstudio" aria-hidden="true">.studio<svg viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M4 30 C 70 8, 150 38, 220 18 S 290 10, 296 14"/></svg></span></span></a>
-        <p class="ftag">Small apps.<br><em>Big relief.</em></p>
-        <p class="fsmall">An independent app studio from Canada. Android first, iOS on the way.</p>
-      </div>
-      <nav class="fcol fin" aria-label="Apps">
-        <h3>Apps</h3>
-        <ul>
-          <li><a class="flink" href="https://drakiverse.studio/renvo/" style="--lc:var(--snip)"><span class="sw" aria-hidden="true"></span>Renvo<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="#lastly" style="--lc:var(--purple)"><span class="sw" aria-hidden="true"></span>Lastly<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="https://drakiverse.studio/folderoo/" style="--lc:var(--gold)"><span class="sw" aria-hidden="true"></span>Folderoo<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="#drakio" style="--lc:var(--drakio)"><span class="sw" aria-hidden="true"></span>Drakio<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="#worlds" data-open="next" style="--lc:var(--orange)"><span class="sw" aria-hidden="true"></span>App 05 <span class="fbadge">In the lab</span></a></li>
-        </ul>
-      </nav>
-      <nav class="fcol fin" aria-label="Legal">
-        <h3>Legal</h3>
-        <ul>
-          <li><a class="flink" href="#privacy" style="--lc:var(--pink)">Privacy Policy<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="#terms" style="--lc:var(--pink)">Terms of Service<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        </ul>
-      </nav>
-      <nav class="fcol fin" aria-label="Support">
-        <h3>Support</h3>
-        <ul>
-          <li><a class="flink" href="#help" style="--lc:var(--snip)">Help &amp; Support<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="/faq/" style="--lc:var(--snip)">FAQ<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-          <li><a class="flink" href="#contact" style="--lc:var(--snip)">Contact<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        </ul>
-      </nav>
-      <a class="totop fin" href="#top" id="totop" aria-label="Back to top">
-        <svg class="ring" id="toRing" viewBox="0 0 112 112" aria-hidden="true"><defs><path id="tcirc" d="M56,56 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#tcirc">Back to top · Back to top · </textPath></text></svg>
-        <span class="core" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
-      </a>
-    </div>
-    <div class="wordbox" style="margin-top:clamp(32px,5vw,56px)"><p class="fitword" id="footword" aria-label="Drakiverse">DRAKIVERSE</p></div>
-    <div class="sig" id="sig" aria-label=".studio"><span class="ink" aria-hidden="true">.studio<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="siggrad" x1="0" x2="1"><stop offset="0" stop-color="#9d8cff"/><stop offset=".5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ffa03a"/></linearGradient></defs><path d="M4 30 C 70 8, 150 38, 220 18 S 290 10, 296 14"/></svg></span></div>
-    <div class="stripes" aria-hidden="true"><i style="background:var(--snip)"></i><i style="background:var(--purple)"></i><i style="background:var(--pink)"></i><i style="background:var(--orange)"></i></div>
-    <script src="/js/sig.js"></script>
-    <div class="fbottom label"><span>© 2026 Drakiverse Studio · Made in Canada</span><span><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#help">Help</a></span></div>
+<footer class="foot" id="contact">
+  <div class="f4">
+    <div><h3>Apps</h3><ul>
+          <li><a href="#app-lastly" data-app="lastly"><img src="/lastly/icon.png" alt="" width="22" height="22" loading="lazy">Lastly</a></li>
+          <li><a href="#app-renvo" data-app="renvo"><img src="/renvo/icon.png" alt="" width="22" height="22" loading="lazy">Renvo</a></li>
+          <li><a href="#app-folderoo" data-app="folderoo"><img src="/folderoo/icon.png" alt="" width="22" height="22" loading="lazy">Folderoo</a></li>
+          <li><a href="#app-drakio" data-app="drakio"><img src="/drakio/icon.png" alt="" width="22" height="22" loading="lazy">Drakio</a></li>
+          <li><a href="#app-pluqo" data-app="pluqo"><img src="/pluqo/icon.png" alt="" width="22" height="22" loading="lazy">Pluqo</a></li>
+          <li><a href="#app-quadpace" data-app="quadpace"><img src="/quadpace/icon.png" alt="" width="22" height="22" loading="lazy">Quadpace</a></li>
+        </ul></div>
+    <div><h3>Privacy &amp; terms</h3><ul>
+          <li><a href="/lastly/privacy.html">Lastly privacy</a> · <a href="/lastly/terms.html">terms</a></li>
+          <li><a href="/renvo/privacy.html">Renvo privacy</a> · <a href="/renvo/terms.html">terms</a></li>
+          <li><a href="/folderoo/privacy.html">Folderoo privacy</a> · <a href="/folderoo/terms.html">terms</a></li>
+          <li><a href="/drakio/privacy.html">Drakio privacy</a> · <a href="/drakio/terms.html">terms</a></li>
+          <li><a href="/pluqo/privacy.html">Pluqo privacy</a> · <a href="/pluqo/terms.html">terms</a></li>
+          <li><a href="/quadpace/privacy.html">Quadpace privacy</a> · <a href="/quadpace/terms.html">terms</a></li>
+        </ul></div>
+    <div><h3>Help</h3><ul>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></li>
+        </ul></div>
+    <div><h3>Studio</h3><p>An independent app studio from Canada. Android first, iOS on the way.</p><span class="soon">Coming soon to Google Play</span></div>
   </div>
+  <div class="legal"><span>© 2026 Drakiverse Studio · Made in Canada</span><span>This site uses no cookies and no trackers.</span></div>
 </footer>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden></div>
-
-<div class="detail gut" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden></div>
-<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="undo" type="button">Undo</button></div>
-
-<script src="/js/gsap.min.js"></script>
-<script src="/js/ScrollTrigger.min.js"></script>
-<script src="/js/Flip.min.js"></script>
-<script src="/js/lab.js?v=202611062210"></script>
-<script src="/js/site.js?v=202611151240"></script>
-<script src="/js/drakio-agents.js?v=202611141900"></script>
-<script type="module" src="/js/qrtree.js?v=202611141900"></script>
-
+<script type="module" src="/js/home/main.js?v=1"></script>
+<script type="module" src="/js/qrtree.js?v=202612031500"></script>
 </body>
 </html>
