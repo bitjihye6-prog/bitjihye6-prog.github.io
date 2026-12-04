@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date calculator · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Days between dates, working days, and adding days, weeks or months to a date. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/date-calculator/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Date calculator · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Days between dates, working days, and adding days, weeks or months to a date. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Everyday tool</p><h1>Date calculator</h1><p class="lede">Count the days between two dates, or find a date before or after another.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><h3 class="h3">Between two dates</h3><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">From<input id="d1" type="date"></label><label class="f">To<input id="d2" type="date"></label></div><div class="stats" id="between"></div><h3 class="h3">Add or take away</h3><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Start<input id="d3" type="date"></label><label class="f">Number<input id="n" type="number" value="30" min="-100000" max="100000"></label><label class="f">Unit<select id="unit"><option value="d">days</option><option value="bd">working days (Mon–Fri)</option><option value="w">weeks</option><option value="m">months</option><option value="y">years</option></select></label></div><div class="stats" id="added"></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/date-calculator.js"></script>
+</body>
+</html>

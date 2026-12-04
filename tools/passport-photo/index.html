@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport photo · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Make a passport or ID photo at the right size, plus a 4×6 print sheet, in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/passport-photo/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Passport photo · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Make a passport or ID photo at the right size, plus a 4×6 print sheet, in your browser. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Image tool</p><h1>Passport photo</h1><p class="lede">Fit a photo to an ID size, then print it on one 4×6 photo.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop an image here"><input id="file" type="file" accept="image/*"><strong>Drop an image here</strong><small>JPG, PNG, WebP and more · or tap to choose</small></div><div id="opts" hidden><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Size<select id="spec"><option value="ca">Canada passport · 50 × 70 mm</option><option value="us">US passport · 2 × 2 in</option><option value="eu">UK / EU · 35 × 45 mm</option><option value="in">India · 35 × 45 mm</option><option value="sq">Online forms · 600 × 600 px</option></select></label></div><div class="ppwrap"><canvas id="pp"></canvas></div><p class="note">Drag the photo to move it. Line the chin up with the lower guide and the top of the head with the upper guide.</p><label class="f">Zoom<input id="zoom" type="range" min="100" max="400" value="100"></label><div class="row" style="margin-top:14px"><button class="btn" id="go">Save photo</button><button class="btn ghost" id="sheet">Save a 4×6 print sheet</button></div><p class="note">Rules differ by country and change over time (background colour, glasses, expression). Check your government’s current photo rules before you print.</p></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/passport-photo.js"></script>
+</body>
+</html>

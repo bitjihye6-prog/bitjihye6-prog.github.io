@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice maker · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Make a PDF invoice in your browser. Nothing you type is sent or saved. Free, no sign-up.">
+<link rel="canonical" href="https://drakiverse.studio/tools/invoice-maker/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Invoice maker · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Make a PDF invoice in your browser. Nothing you type is sent or saved. Free, no sign-up.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Everyday tool</p><h1>Invoice maker</h1><p class="lede">Fill in the details and download a clean PDF invoice.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="two"><label class="f">From (you or your business)<textarea id="from" rows="4" placeholder="Name
+Address
+Email" spellcheck="false" maxlength="2000000"></textarea></label><label class="f">Bill to<textarea id="to" rows="4" placeholder="Client name
+Address" spellcheck="false" maxlength="2000000"></textarea></label></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Invoice number<input id="num" type="text" value="INV-001" maxlength="40"></label><label class="f">Date<input id="date" type="date"></label><label class="f">Due date<input id="due" type="date"></label><label class="f">Currency<select id="cur"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>INR</option><option>KRW</option></select></label><label class="f">Tax %<input id="tax" type="number" value="13" min="0" max="100" step="0.01"></label></div><div class="items" id="items"></div><div class="row"><button class="btn ghost sm" id="add">+ Add line</button><span class="big" id="total"></span></div><label class="f">Notes (optional)<textarea id="notes" rows="2" placeholder="Thank you for your business." spellcheck="false" maxlength="2000000"></textarea></label><div class="row" style="margin-top:14px"><button class="btn" id="go">Download PDF invoice</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/invoice-maker.js"></script>
+</body>
+</html>

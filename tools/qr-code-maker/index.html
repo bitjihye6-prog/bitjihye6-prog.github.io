@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code maker · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Make a QR code for a link or text and download it as PNG or SVG. Made on your device. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/qr-code-maker/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="QR code maker · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Make a QR code for a link or text and download it as PNG or SVG. Made on your device. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Everyday tool</p><h1>QR code maker</h1><p class="lede">Make a QR code for a link, text or Wi-Fi, and save it as a picture.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><label class="f">Link or text<input id="txt" type="text" placeholder="https://drakiverse.studio" maxlength="2000"></label><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Size<select id="px"><option value="512">Small · 512 px</option><option value="1024" selected>Medium · 1024 px</option><option value="2048">Large · 2048 px</option></select></label><label class="f">Damage protection<select id="lvl"><option value="M">Normal</option><option value="L">Low (simplest code)</option><option value="Q">High</option><option value="H">Highest (for logos or stickers)</option></select></label><label class="f">Colour<input id="fg" type="color" value="#05070d"></label><label class="f">Background<input id="bg" type="color" value="#ffffff"></label></div><div class="qrout"><canvas id="qr" width="256" height="256" aria-label="Your QR code"></canvas></div><div class="row"><button class="btn" id="dl">Download PNG</button><button class="btn ghost" id="dlsvg">Download SVG</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/qr-code-maker.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crop image · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Crop images in your browser. Nothing is uploaded. Free, no sign-up.">
+<link rel="canonical" href="https://drakiverse.studio/tools/crop-image/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Crop image · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Crop images in your browser. Nothing is uploaded. Free, no sign-up.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Image tool</p><h1>Crop image</h1><p class="lede">Drag the box to the part you want to keep.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop an image here"><input id="file" type="file" accept="image/*"><strong>Drop an image here</strong><small>JPG, PNG, WebP and more · or tap to choose</small></div><div id="opts" hidden><div class="cropwrap" id="cropwrap"><canvas id="cv"></canvas><div class="cropbox" id="box"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div><div class="row" style="margin:14px 0"><span class="note">Shape:</span><button class="btn ghost sm" data-ar="0">Free</button><button class="btn ghost sm" data-ar="1">Square</button><button class="btn ghost sm" data-ar="0.8">4:5</button><button class="btn ghost sm" data-ar="1.7778">16:9</button><button class="btn ghost sm" data-ar="0.75">3:4</button></div><p class="note" id="dims"></p><div class="row"><button class="btn" id="go">Crop</button></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download image</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/crop-image.js"></script>
+</body>
+</html>
