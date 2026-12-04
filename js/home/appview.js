@@ -20,6 +20,14 @@ export function createAppView() {
     const bt = el('div', 'av-btns', copy), get = el('a', 'av-get', bt, 'Coming soon to Google Play'); get.href = '/get/' + a.id + '/'; get.style.background = a.acc; get.style.color = a.accInk;
     el('span', 'av-price', bt, a.price);
     const shots = el('div', 'av-shots', hero); a.shots.forEach(src => { const f = el('div', 'av-shot', shots), im = el('img', '', f); im.src = src; im.alt = a.name + ' screen'; });
+    if (a.vids) {   // short clips from the app, playing silently on a loop
+      const mo = el('section', 'av-motion', ov); el('p', 'av-k', mo, 'IN MOTION'); el('h3', 'av-h3', mo, 'See it move');
+      const g = el('div', 'av-vids', mo);
+      a.vids.forEach(([src, label]) => { const f = el('figure', 'av-vid', g), v = el('video', '', f);
+        v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'metadata'; v.poster = src + '.webp'; v.setAttribute('aria-label', label);
+        if (RM) v.controls = true; else v.autoplay = true;
+        v.src = src + '.mp4'; el('figcaption', '', f, label); });
+    }
     const more = el('section', 'av-more', ov); el('p', 'av-k', more, 'INSIDE ' + a.name.toUpperCase()); el('h3', 'av-h3', more, 'A closer look');
     const gal = el('div', 'av-gal', more); a.gal.forEach(src => { const f = el('div', 'av-g', gal), im = el('img', '', f); im.src = src; im.alt = ''; im.loading = 'lazy'; });
     const pv = el('div', 'av-priv', more); el('b', '', pv, 'Stays on your phone'); el('p', '', pv, a.keeps + ' No servers, no accounts, no tracking.');

@@ -183,7 +183,7 @@ html.por .ecap{left:56px;right:56px;bottom:70px;font-size:19px}
 .av{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;color:#fff;opacity:0;transition:opacity .35s}
 .av.in{opacity:1}
 .av-tile{position:fixed;z-index:59;pointer-events:none}
-.av-top{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-start;padding:max(16px,env(safe-area-inset-top)) clamp(20px,5vw,70px) 0}
+.av-top{position:sticky;top:0;z-index:5;display:flex;justify-content:flex-start;padding:max(12px,env(safe-area-inset-top)) clamp(20px,5vw,70px) 12px;background:rgba(5,7,13,.5);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.06)}
 .av-back{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:10px 16px;font:500 14px var(--t);cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .av-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,60px);align-items:center;min-height:calc(100vh - 70px);padding:10px clamp(20px,5vw,70px) 50px}
 .av-k{font:500 12px var(--t);letter-spacing:2px;opacity:.75;margin:0}
@@ -219,3 +219,10 @@ html.por .ecap{left:56px;right:56px;bottom:70px;font-size:19px}
   .av,.av-tile{transition:none}
 }
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+
+/* Quadpace: short clips from the app */
+.av-motion{padding:30px clamp(20px,5vw,70px) 0}
+.av-vids{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.av-vid{margin:0}.av-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#0b0f0a;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.av-vid figcaption{margin-top:10px;font:500 13px var(--t);letter-spacing:.4px;color:rgba(238,242,246,.7)}
+@media (max-width:700px){.av-vids{grid-template-columns:1fr;gap:14px}}

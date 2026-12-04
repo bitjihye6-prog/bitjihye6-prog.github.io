@@ -34,9 +34,10 @@ export const APPS = [
     keeps: 'Nothing from the camera is stored or sent. Your songs stay in the app.', price: 'Free to start · Pro $9.99 once', page: null, legal: '/pluqo/' },
   { id: 'quadpace', name: 'Quadpace', n: '06', k: 'Run · lift · Hyrox', short: 'Run live, then race a friend’s ghost',
     line: 'Four sports, one pace. Run live with a voice coach, then race a friend’s ghost by QR.',
-    card: I('qp-tall'), pan: I('quadpace-run'), shots: [I('qp-tall'), I('quadpace-run')], gal: [I('qp-00060'), I('qp-00330'), I('qp-00430'), I('qp-shot-exercises')],
+    card: I('qp-tall'), pan: I('quadpace-run'), shots: [I('qp-tall'), '/img/v2/qp/qp-runscreen.webp'], gal: [I('qp-00060'), I('qp-00330'), I('qp-00430'), I('qp-shot-exercises')],
     bg: 'linear-gradient(150deg,#06070a 0%,#1a2414 55%,#4a6a1e 130%)', acc: '#A6C43C', accInk: '#0B0B0F',
     f: [['Live GPS runs', 'Splits, pace and a voice coach.'], ['Race a ghost', 'Scan a friend’s QR, chase their time.'], ['Lift, Hyrox, skills', 'Plans, station guides, skill trees.']],
+    vids: [['/img/v2/qp/qp-run', 'Live run coach'], ['/img/v2/qp/qp-skierg', 'Hyrox: SkiErg'], ['/img/v2/qp/qp-wallballs', 'Hyrox: wall balls'], ['/img/v2/qp/qp-sledpush', 'Hyrox: sled push']],
     keeps: 'Your workouts, runs and routes.', price: 'Free', page: null, legal: '/quadpace/' }
 ];
 export const byId = id => APPS.find(a => a.id === id) || null;
