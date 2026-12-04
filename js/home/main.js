@@ -1,6 +1,6 @@
 /* The home page: scroll drives three scenes (opening, apps, ending); taps open an app's page.
    No cookies, no trackers, nothing sent anywhere. */
-import { createStory, DURATION } from './story.js';
+import { createStory, DURATION, START } from './story.js';
 import { createAppView } from './appview.js';
 
 const $ = id => document.getElementById(id);
@@ -38,7 +38,7 @@ function layout(force) {
   if (scene) scene.resize(w, h, por);
   // the opening fills the whole screen, so the name sits in its top-left corner, just under the menu bar
   const hs = $('heroSt'); HW = w / s; HH = h / s; hs.style.width = HW + 'px'; hs.style.height = HH + 'px'; hs.style.setProperty('--ts', por ? 1 : Math.max(1, .8 / s));
-  H.style.top = Math.max(por ? 150 : 96, 96 / s) + 'px';
+  H.style.top = Math.max(por ? 170 : 110, 128 / s) + 'px';
   const tr = H.style.transform; H.style.transform = 'none';
   NB = { l: H.offsetLeft, t: H.offsetTop, w: H.offsetWidth, h: H.offsetHeight }; H.style.transform = tr;
   dirty = true;
@@ -85,10 +85,10 @@ const top = $('top'), apps = $('apps'), end = $('end'), gl = $('gl'), t0 = perfo
 // "Apps" in the menu jumps straight to the gallery of app panels, not the empty start of the story
 document.querySelectorAll('a[href="#apps"]').forEach(l => l.addEventListener('click', e => {
   if (!story) return; e.preventDefault();
-  const len = apps.offsetHeight - tallest, at = apps.offsetTop + len * (11.35 / DURATION);
+  const len = apps.offsetHeight - tallest, at = apps.offsetTop + len * ((10.6 - START) / (DURATION - START));
   scrollTo(0, Math.round(at)); try { history.replaceState(null, '', '#apps'); } catch (x) {}
 }));
-if (location.hash === '#apps' && story) addEventListener('load', () => scrollTo(0, Math.round(apps.offsetTop + (apps.offsetHeight - tallest) * (11.35 / DURATION))));
+if (location.hash === '#apps' && story) addEventListener('load', () => scrollTo(0, Math.round(apps.offsetTop + (apps.offsetHeight - tallest) * ((10.6 - START) / (DURATION - START)))));
 let lastStory = -1, lastEnd = -1, glOn = false;
 function frame(now) {
   const T = (now - t0) / 1000;
@@ -96,7 +96,7 @@ function frame(now) {
   const ph = progress(rt), pe = progress(re), inHero = vis(rt) && ph < .999, inEnd = vis(re);
   // only touch the page when something actually moved
   if (vis(rt) && (T < 3.2 || dirty)) hero(T, RM ? 0 : ph);
-  if (story && vis(ra)) { const t = progress(ra) * DURATION; if (Math.abs(t - lastStory) > .001) { lastStory = t; story.render(t); } }
+  if (story && vis(ra)) { const t = START + progress(ra) * (DURATION - START); if (Math.abs(t - lastStory) > .001) { lastStory = t; story.render(t); } }
   if (inEnd && Math.abs(pe - lastEnd) > .0005) { lastEnd = pe; ending(RM ? 1 : pe); }
   const on = !!scene && (inHero || inEnd);
   if (on !== glOn) { glOn = on; gl.classList.toggle('on', on); }
