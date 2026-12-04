@@ -17,7 +17,7 @@ export const APPS = [
   { id: 'folderoo', name: 'Folderoo', n: '03', k: 'Insurance claims', short: 'Every claim in one folder',
     line: 'Every insurance claim in one folder: calls, letters, deadlines and a clean PDF.',
     card: I('folderoo-home'), pan: I('folderoo-pdf'), shots: [I('folderoo-home'), I('folderoo-deadlines')], gal: [I('folderoo-pdf'), I('folderoo-diary'), I('folderoo-deadlines'), I('folderoo-home')],
-    bg: 'linear-gradient(150deg,#08302e 0%,#0F5E5A 55%,#2A8A80 120%)', acc: '#F6C453', accInk: '#17323A',
+    bg: 'linear-gradient(150deg,#14110a 0%,#4a3a12 55%,#b08a2a 130%)', acc: '#F6C453', accInk: '#17323A',
     f: [['Log every call', 'Who you spoke to, and what they said.'], ['Never miss a deadline', 'Forms and letters, counted down.'], ['One clean PDF', 'Ready to send when you choose.']],
     keeps: 'Your claims, notes, calls and documents.', price: 'Unlimited claims free · Pro $9.99 once', page: '/folderoo/', legal: '/folderoo/' },
   { id: 'drakio', name: 'Drakio', n: '04', k: 'Resumes', short: 'Your resume, fitted to every job',
