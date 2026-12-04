@@ -18,7 +18,6 @@ export function createAppView() {
     el('p', 'av-k', copy, a.n + ' · ' + a.k.toUpperCase()); el('h2', 'av-name', copy, a.name); el('p', 'av-line', copy, a.line);
     const fe = el('ol', 'av-fe', copy); a.f.forEach(x => { const li = el('li', '', fe); el('b', '', li, x[0]); el('span', '', li, x[1]); });
     const bt = el('div', 'av-btns', copy), get = el('a', 'av-get', bt, 'Coming soon to Google Play'); get.href = '/get/' + a.id + '/'; get.style.background = a.acc; get.style.color = a.accInk;
-    el('span', 'av-price', bt, a.price);
     const shots = el('div', 'av-shots', hero); a.shots.forEach(src => { const f = el('div', 'av-shot', shots), im = el('img', '', f); im.src = src; im.alt = a.name + ' screen'; });
     if (a.vids) {   // short clips from the app, playing silently on a loop
       const mo = el('section', 'av-motion', ov); el('p', 'av-k', mo, 'IN MOTION'); el('h3', 'av-h3', mo, 'See it move');
