@@ -12,7 +12,8 @@ function load() {
   $('#play').disabled = !voices.length;
   status(voices.length ? '' : synth.getVoices().length ? 'This device only has online voices, which would send your text away, so they aren’t used. Add an offline voice in your phone’s text-to-speech settings.' : 'Loading voices…', !voices.length && synth.getVoices().length > 0);
 }
-if (synth) { load(); synth.addEventListener?.('voiceschanged', load); setTimeout(load, 800); }
+if (synth) { load(); synth.addEventListener?.('voiceschanged', load); setTimeout(load, 800);
+  setTimeout(() => { if (!synth.getVoices().length) status('No voices were found on this device. On Android, check Settings › Text-to-speech; on a computer, add a voice in your system’s speech settings.', true); }, 2500); }
 $('#rate').addEventListener('input', () => { $('#rv').textContent = (+$('#rate').value).toFixed(1) + '×'; });
 $('#play').addEventListener('click', () => {
   const text = $('#text').value.trim().slice(0, 30000); if (!text) return status('Type or paste some text first.', true);

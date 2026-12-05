@@ -2,16 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barcode maker · free, nothing uploaded · Drakiverse Tools</title>
 <meta name="description" content="Make Code 128, EAN-13 and UPC-A barcodes and download PNG or SVG. Made on your device. Free.">
 <link rel="canonical" href="https://drakiverse.studio/tools/barcode-maker/">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/barcode-maker/">
 <meta property="og:title" content="Barcode maker · free, nothing uploaded · Drakiverse Tools">
 <meta property="og:description" content="Make Code 128, EAN-13 and UPC-A barcodes and download PNG or SVG. Made on your device. Free.">
-<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/barcode-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="/css/tools.css">
 </head>
@@ -22,11 +28,11 @@
 <section class="head"><p class="kick">Everyday tool</p><h1>Barcode maker</h1><p class="lede">Make a Code 128, EAN-13 or UPC-A barcode and save it as PNG or SVG.</p>
 <div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
 <section class="panel"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Type<select id="type"><option value="c128">Code 128 (letters and numbers)</option><option value="ean">EAN-13 (products)</option><option value="upc">UPC-A (products, North America)</option></select></label><label class="f">Height<select id="h"><option value="60">Short</option><option value="120" selected>Normal</option><option value="200">Tall</option></select></label></div><label class="f">What to put in it<input id="txt" type="text" value="DRAKIVERSE-2026" maxlength="80" autocomplete="off"></label><label class="opt" style="padding:8px 12px"><input type="checkbox" id="human" checked><div><b>Show the text under the bars</b></div></label><div class="bc"><canvas id="bc" aria-label="Your barcode"></canvas></div><div class="row"><button class="btn" id="png">Download PNG</button><button class="btn ghost" id="svg">Download SVG</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><p class="note">Selling products in stores? Real product barcodes (EAN/UPC) need a number from GS1. This tool draws the barcode for a number you already have.</p></section>
-<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
 
 <p><a class="btn ghost" href="/tools/">← All tools</a></p>
 </main>
 <footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
-<script type="module" src="/js/tools/barcode-maker.js"></script>
+<script type="module" src="/js/tools/barcode-maker.js"></script><script type="module" src="/js/tools/pwa.js"></script>
 </body>
 </html>

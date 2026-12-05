@@ -227,4 +227,18 @@ tool('resize-image', 'Image tool', 'Resize image', 'Change a photo’s size by p
 exec(open(os.path.join(ROOT, '_pages.py')).read())
 exec(open(os.path.join(ROOT, '_pages3.py')).read())
 exec(open(os.path.join(ROOT, '_pages4.py')).read())
-print('built')
+# the install details, and the list of files saved for offline use once the tools are installed
+import json
+json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',
+           'start_url': '/tools/', 'scope': '/', 'display': 'standalone', 'background_color': '#05070d', 'theme_color': '#05070d', 'lang': 'en',
+           'icons': [{'src': '/img/tools-icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
+                     {'src': '/img/tools-icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
+          open(os.path.join(ROOT, 'manifest.webmanifest'), 'w'), indent=1)
+SITE = os.path.dirname(ROOT); files = ['/tools/', '/ko/tools/', '/css/tools.css', '/tools/manifest.webmanifest']
+files += ['/tools/' + d + '/' for d in sorted(os.listdir(ROOT)) if os.path.isfile(os.path.join(ROOT, d, 'index.html'))]
+for top in ('js/tools', 'js/lib'):
+    for dp, dn, fn in os.walk(os.path.join(SITE, top)):
+        files += ['/' + os.path.relpath(os.path.join(dp, f), SITE).replace(os.sep, '/') for f in sorted(fn) if not f.endswith(('.md', '.txt')) and 'LICENSE' not in f]
+files += ['/img/mark-small.svg', '/img/favicon.svg', '/img/tools-icon-180.png', '/img/tools-icon-192.png'] + ['/' + a + '/icon.png' for a in ('drakio', 'lastly', 'renvo', 'folderoo', 'quadpace')]
+json.dump(files, open(os.path.join(ROOT, 'offline.json'), 'w'))
+print('built', len(files), 'offline files')

@@ -18,7 +18,7 @@ function run() {
   const st = el('div', 'stats', out);
   [['Each payment', money(pmt)], ['Payments', k.toLocaleString()], ['Total interest', money(int)], ['Total paid', money(paid)], ['Paid off in', (k / n).toFixed(1) + ' years']].forEach(([a, b]) => { const d = el('div', '', st); el('b', '', d, b); el('span', '', d, a); });
   if (f === 'ab' || f === 'aw') el('p', 'note', out, 'Accelerated payments pay a little extra each year, so the loan ends sooner.');
-  const t = el('table', 'tbl', out), hr = el('tr', '', el('thead', '', t)); ['Year', 'Interest so far', 'Paid so far', 'Still owed'].forEach(h => el('th', '', hr, h)); const b = el('tbody', '', t);
+  const t = el('table', 'tbl', el('div', 'tscroll', out)), hr = el('tr', '', el('thead', '', t)); ['Year', 'Interest so far', 'Paid so far', 'Still owed'].forEach(h => el('th', '', hr, h)); const b = el('tbody', '', t);
   years.forEach(r2 => { const tr = el('tr', '', b); el('td', '', tr, String(r2.y)); el('td', '', tr, money(r2.int)); el('td', '', tr, money(r2.paid)); el('td', '', tr, money(r2.bal)); });
 }
 document.querySelectorAll('#calc input, #calc select').forEach(x => x.addEventListener('input', run)); run();

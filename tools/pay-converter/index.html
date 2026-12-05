@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay converter · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Convert hourly pay to yearly salary, monthly and biweekly pay, and back. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/pay-converter/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/pay-converter/">
+<meta property="og:title" content="Pay converter · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Convert hourly pay to yearly salary, monthly and biweekly pay, and back. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/pay-converter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Job tool</p><h1>Pay converter</h1><p class="lede">Turn hourly pay into yearly, monthly and every-two-weeks pay, and back.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div id="calc"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Pay<input id="amt" type="number" inputmode="decimal" value="25" placeholder="" step="any" min="0" max="100000000"></label><label class="f">Per<select id="per"><option value="h">Hour</option><option value="d">Day</option><option value="w">Week</option><option value="b">2 weeks</option><option value="sm">Half month</option><option value="m">Month</option><option value="y">Year</option></select></label><label class="f">Hours a week<input id="hrs" type="number" inputmode="decimal" value="37.5" placeholder="" step="any" min="0" max="100"></label><label class="f">Days a week<input id="days" type="number" inputmode="decimal" value="5" placeholder="" step="any" min="0" max="7"></label><label class="f">Unpaid weeks off a year<input id="off" type="number" inputmode="decimal" value="0" placeholder="" step="any" min="0" max="51"></label><label class="f">Currency<select id="cur"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>INR</option><option>NGN</option><option>KRW</option></select></label></div></div><div id="out" aria-live="polite"></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-drakio"><img src="/drakio/icon.png" alt=""><div><b>Applying for jobs?</b><span>Drakio fits your resume to each job ad, using only what is true. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/pay-converter.js"></script><script type="module" src="/js/tools/pwa.js"></script>
+</body>
+</html>

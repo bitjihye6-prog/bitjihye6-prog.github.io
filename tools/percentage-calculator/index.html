@@ -2,16 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Percentage calculator · free, nothing uploaded · Drakiverse Tools</title>
 <meta name="description" content="Calculate percentages, percent change, discounts and sales tax. Free, works offline.">
 <link rel="canonical" href="https://drakiverse.studio/tools/percentage-calculator/">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/percentage-calculator/">
 <meta property="og:title" content="Percentage calculator · free, nothing uploaded · Drakiverse Tools">
 <meta property="og:description" content="Calculate percentages, percent change, discounts and sales tax. Free, works offline.">
-<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/percentage-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="/css/tools.css">
 </head>
@@ -22,11 +28,11 @@
 <section class="head"><p class="kick">Everyday tool</p><h1>Percentage calculator</h1><p class="lede">Percent of a number, percent change, discounts and sales tax.</p>
 <div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
 <section class="panel"><h3 class="h3">What is X% of Y?</h3><div class="row" style="align-items:flex-end"><label class="f">Percent<input id="of1" type="number" inputmode="decimal" value="15" placeholder="" step="any" min="0" max="1000000"></label><span class="note">% of</span><label class="f">Number<input id="of2" type="number" inputmode="decimal" value="80" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-of"></div><h3 class="h3">X is what percent of Y?</h3><div class="row" style="align-items:flex-end"><label class="f">Number<input id="wh1" type="number" inputmode="decimal" value="30" placeholder="" step="any" min="0" max="1000000"></label><span class="note">out of</span><label class="f">Total<input id="wh2" type="number" inputmode="decimal" value="120" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-what"></div><h3 class="h3">Percent change</h3><div class="row" style="align-items:flex-end"><label class="f">From<input id="ch1" type="number" inputmode="decimal" value="50" placeholder="" step="any" min="0" max="1000000"></label><span class="note">to</span><label class="f">To<input id="ch2" type="number" inputmode="decimal" value="65" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-chg"></div><h3 class="h3">Price after a discount</h3><div class="row" style="align-items:flex-end"><label class="f">Price<input id="di1" type="number" inputmode="decimal" value="120" placeholder="" step="any" min="0" max="1000000"></label><span class="note">with</span><label class="f">% off<input id="di2" type="number" inputmode="decimal" value="25" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-off"></div><h3 class="h3">Add sales tax</h3><div class="row" style="align-items:flex-end"><label class="f">Price<input id="tx1" type="number" inputmode="decimal" value="100" placeholder="" step="any" min="0" max="1000000"></label><span class="note">plus</span><label class="f">Tax %<input id="tx2" type="number" inputmode="decimal" value="13" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-tax"></div><h3 class="h3">Take tax out of a total</h3><div class="row" style="align-items:flex-end"><label class="f">Total paid<input id="ut1" type="number" inputmode="decimal" value="113" placeholder="" step="any" min="0" max="1000000"></label><span class="note">included</span><label class="f">Tax %<input id="ut2" type="number" inputmode="decimal" value="13" placeholder="" step="any" min="0" max="1000000"></label></div><div class="big" id="r-untax"></div></section>
-<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
 <a class="panel promo" href="/#app-lastly"><img src="/lastly/icon.png" alt=""><div><b>Bills every month?</b><span>Lastly reminds you before bills and expiry dates come due, and splits bills too. Coming soon to Google Play.</span></div></a>
 <p><a class="btn ghost" href="/tools/">← All tools</a></p>
 </main>
 <footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
-<script type="module" src="/js/tools/percentage-calculator.js"></script>
+<script type="module" src="/js/tools/percentage-calculator.js"></script><script type="module" src="/js/tools/pwa.js"></script>
 </body>
 </html>

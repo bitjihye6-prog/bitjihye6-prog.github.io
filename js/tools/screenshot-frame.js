@@ -19,7 +19,7 @@ function paint(x, W, H) {
   if (kind === 'phone') {
     const r = u * 0.13, b = u * bez; rr(x, X, Y, w, h, r); x.fillStyle = '#0b0d12'; x.fill(); x.lineWidth = Math.max(1, u * 0.006); x.strokeStyle = '#3a4250'; x.stroke();
     x.save(); rr(x, X + b, Y + b, u, ih * k, r - b); x.clip(); x.drawImage(bmp, X + b, Y + b, u, ih * k); x.restore();
-    rr(x, X + w / 2 - u * 0.14, Y + b + u * 0.025, u * 0.28, u * 0.075, u * 0.04); x.fillStyle = '#000'; x.fill();
+    const q = Math.min(u, ih * k); rr(x, X + w / 2 - q * 0.14, Y + b + q * 0.025, q * 0.28, q * 0.075, q * 0.04); x.fillStyle = '#000'; x.fill();
   } else if (kind === 'browser') {
     const r = u * 0.02, bh = u * bar; rr(x, X, Y, w, h, r); x.fillStyle = '#1b2230'; x.fill();
     ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { x.beginPath(); x.arc(X + bh * 0.45 + i * bh * 0.42, Y + bh / 2, bh * 0.13, 0, 7); x.fillStyle = c; x.fill(); });

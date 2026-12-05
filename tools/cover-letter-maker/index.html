@@ -2,16 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cover letter starter · free, nothing uploaded · Drakiverse Tools</title>
 <meta name="description" content="Write a cover letter in your own words and save it as a PDF. Nothing you type is sent or saved. Free.">
 <link rel="canonical" href="https://drakiverse.studio/tools/cover-letter-maker/">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/cover-letter-maker/">
 <meta property="og:title" content="Cover letter starter · free, nothing uploaded · Drakiverse Tools">
 <meta property="og:description" content="Write a cover letter in your own words and save it as a PDF. Nothing you type is sent or saved. Free.">
-<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/cover-letter-maker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="/css/tools.css">
 </head>
@@ -22,11 +28,11 @@
 <section class="head"><p class="kick">Job tool</p><h1>Cover letter starter</h1><p class="lede">Fill in a few boxes in your own words, then edit the letter and save it as a PDF.</p>
 <div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
 <section class="panel"><div id="fields"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Your name<input id="name" type="text" maxlength="80"></label><label class="f">Email<input id="email" type="email" maxlength="120"></label><label class="f">Phone<input id="phone" type="tel" maxlength="40"></label><label class="f">City<input id="city" type="text" maxlength="60"></label><label class="f">Date<input id="date" type="date"></label></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Job title<input id="job" type="text" maxlength="100"></label><label class="f">Company<input id="co" type="text" maxlength="100"></label><label class="f">Hiring manager (if you know)<input id="who" type="text" maxlength="80"></label><label class="f">Where you saw the job<input id="where" type="text" maxlength="80" placeholder="Like LinkedIn"></label></div><label class="f">Why this job, in a sentence or two<textarea id="why" rows="2" placeholder="What draws you to this role or company?" spellcheck="false" maxlength="2000000"></textarea></label><label class="f">What you’d bring (from your real experience)<textarea id="bring" rows="4" placeholder="Skills and experience from your resume that match the job" spellcheck="false" maxlength="2000000"></textarea></label><label class="f">A result you’re proud of (optional)<textarea id="proud" rows="3" placeholder="Something you did, with a number if you have one" spellcheck="false" maxlength="2000000"></textarea></label></div><h3 class="h3">Your letter <small class="note">edit anything</small></h3><textarea id="out" rows="18" maxlength="20000"></textarea><div class="row" style="margin-top:12px"><button class="btn" id="pdf">Download PDF</button><button class="btn ghost" id="copy">Copy</button><button class="btn ghost" id="redo" hidden>Rebuild from the boxes</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
-<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
 <a class="panel promo" href="/#app-drakio"><img src="/drakio/icon.png" alt=""><div><b>Applying for jobs?</b><span>Drakio fits your resume to each job ad, using only what is true. Coming soon to Google Play.</span></div></a>
 <p><a class="btn ghost" href="/tools/">← All tools</a></p>
 </main>
 <footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
-<script type="module" src="/js/tools/cover-letter-maker.js"></script>
+<script type="module" src="/js/tools/cover-letter-maker.js"></script><script type="module" src="/js/tools/pwa.js"></script>
 </body>
 </html>
