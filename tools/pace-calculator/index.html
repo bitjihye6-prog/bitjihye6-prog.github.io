@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pace calculator · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Running pace calculator: pace per km or mile, finish time, splits and race estimates. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/pace-calculator/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Pace calculator · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Running pace calculator: pace per km or mile, finish time, splits and race estimates. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Fitness tool</p><h1>Pace calculator</h1><p class="lede">Find your running pace, finish time or distance, with splits.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div id="calc"><div class="opts"><label class="opt"><input type="radio" name="find" value="pace" checked><div><b>Find my pace</b><span>From distance and time</span></div></label><label class="opt"><input type="radio" name="find" value="time"><div><b>Find my time</b><span>From distance and pace</span></div></label><label class="opt"><input type="radio" name="find" value="dist"><div><b>Find my distance</b><span>From time and pace</span></div></label></div><div id="drow"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Distance<input id="dist" type="number" inputmode="decimal" value="5" placeholder="" step="any" min="0" max="1000"></label><label class="f">Unit<select id="unit"><option value="km">km</option><option value="mi">miles</option></select></label></div><div class="row"><button class="btn ghost sm" type="button" data-km="5">5K</button><button class="btn ghost sm" type="button" data-km="10">10K</button><button class="btn ghost sm" type="button" data-km="21.0975">Half</button><button class="btn ghost sm" type="button" data-km="42.195">Marathon</button><button class="btn ghost sm" type="button" data-km="1.609344">1 mile</button></div></div><div id="trow"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Hours<input id="h" type="number" min="0" max="99" value="0" inputmode="numeric"></label><label class="f">Minutes<input id="m" type="number" min="0" max="59" value="27" inputmode="numeric"></label><label class="f">Seconds<input id="s" type="number" min="0" max="59" value="30" inputmode="numeric"></label></div></div><div id="prow" hidden><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Pace minutes (per km or mile)<input id="pm" type="number" min="0" max="59" value="5" inputmode="numeric"></label><label class="f">Pace seconds<input id="ps" type="number" min="0" max="59" value="30" inputmode="numeric"></label></div></div></div><div id="out" aria-live="polite"></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-quadpace"><img src="/quadpace/icon.png" alt=""><div><b>Training for something?</b><span>Quadpace tracks your runs, lifts and Hyrox sessions, and lets you race a friend’s ghost. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/pace-calculator.js"></script>
+</body>
+</html>

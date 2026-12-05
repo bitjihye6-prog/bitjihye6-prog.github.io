@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign PDF · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Sign a PDF by drawing your signature, right in your browser. Your file and signature are never uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/sign-pdf/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Sign PDF · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Sign a PDF by drawing your signature, right in your browser. Your file and signature are never uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">PDF tool</p><h1>Sign PDF</h1><p class="lede">Draw your signature, tap where it goes, and save the signed PDF.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a PDF here"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></div><ul class="files" id="files"></ul><div id="opts" hidden><h3 class="h3">1 · Your signature</h3><canvas class="sigpad" id="pad" aria-label="Draw your signature here"></canvas><div class="row" style="margin-top:10px"><button class="btn ghost sm on" type="button" data-ink="#0b1f4d">Dark blue</button><button class="btn ghost sm" type="button" data-ink="#111111">Black</button><button class="btn ghost sm" id="clear" type="button">Clear</button><label class="btn ghost sm" style="cursor:pointer">Use a photo of it<input id="sigfile" type="file" accept="image/*" hidden></label></div><h3 class="h3">2 · Tap the page where it goes</h3><div class="row"><button class="btn ghost sm" id="prev" type="button">← Page</button><span class="note" id="pgn"></span><button class="btn ghost sm" id="next" type="button">Page →</button><button class="btn ghost sm" id="unplace" type="button" disabled>Remove from this page</button></div><div class="pgwrap" id="pvwrap"><canvas id="pv" class="pickcv" aria-label="The page. Tap to place your signature."></canvas></div><label class="f">Signature size<input id="size" type="range" min="10" max="60" value="30"></label><p class="note" id="placed"></p><div class="row"><button class="btn" id="go" disabled>Save signed PDF</button></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download signed PDF</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-drakio"><img src="/drakio/icon.png" alt=""><div><b>Applying for jobs?</b><span>Drakio fits your resume to each job ad, using only what is true. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/sign-pdf.js"></script>
+</body>
+</html>
