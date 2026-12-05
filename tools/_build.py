@@ -86,9 +86,9 @@ OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
 def page(path, title, desc, body, scripts, ko=False):
     url = ('/ko/tools/' if ko else '/tools/') + (path + '/' if path else '')
     og = (('ko-' if ko else '') + (path or 'index')) if os.path.exists(os.path.join(OGDIR, (('ko-' if ko else '') + (path or 'index')) + '.jpg')) else None
-    alt = '<link rel="alternate" hreflang="en" href="https://drakiverse.studio/tools/"><link rel="alternate" hreflang="ko" href="https://drakiverse.studio/ko/tools/"><link rel="alternate" hreflang="x-default" href="https://drakiverse.studio/tools/">' if not path else ''
+    alt = ''
     nav = ('<a href="/ko/tools/" aria-current="page">도구</a><a class="opt2" href="/#apps">앱</a><a href="/tools/" lang="en">English</a>' if ko else
-           f'<a href="/tools/"{" aria-current=page" if not path else ""}>Tools</a><a class="opt2" href="/#apps">Apps</a>' + ('<a href="/ko/tools/" lang="ko">한국어</a>' if not path else '<a href="/#privacy">Privacy</a>'))
+           f'<a href="/tools/"{" aria-current=page" if not path else ""}>Tools</a><a class="opt2" href="/#apps">Apps</a>' + '<a href="/#privacy">Privacy</a>')
     foot = ('Drakiverse Tools는 브라우저 안에서 작동합니다. 파일은 업로드되거나 저장되지 않으며, 저희도 볼 수 없습니다. 캐나다에서 만들었습니다' if ko else
             'Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada')
     out = f"""<!doctype html>
@@ -181,7 +181,6 @@ def tool(path, kick, title, lede, pills, panel, desc, script, extra=''):
     page(path, title + ' · free, nothing uploaded · Drakiverse Tools', desc, body, [script])
 
 hub()
-hub(ko=True)
 tool('compress-pdf', 'PDF tool', 'Compress PDF', 'Make a PDF smaller so it fits an email or a job site’s upload limit.',
      ['Runs on your device', 'No sign-up', 'Free'],
      '''<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Choose a PDF"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></label>
@@ -234,7 +233,7 @@ json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Fr
            'icons': [{'src': '/img/tools-icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any maskable'},
                      {'src': '/img/tools-icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]},
           open(os.path.join(ROOT, 'manifest.webmanifest'), 'w'), indent=1)
-SITE = os.path.dirname(ROOT); files = ['/tools/', '/ko/tools/', '/css/tools.css', '/tools/manifest.webmanifest']
+SITE = os.path.dirname(ROOT); files = ['/tools/', '/css/tools.css', '/tools/manifest.webmanifest']
 files += ['/tools/' + d + '/' for d in sorted(os.listdir(ROOT)) if os.path.isfile(os.path.join(ROOT, d, 'index.html'))]
 for top in ('js/tools', 'js/lib'):
     for dp, dn, fn in os.walk(os.path.join(SITE, top)):

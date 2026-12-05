@@ -56,7 +56,6 @@ def card(name, line, out, ko=False, kick='Drakiverse Tools'):
 od = os.path.join(SITE, 'img', 'og', 'tools'); os.makedirs(od, exist_ok=True)
 n = len([t for t in TOOLS if t[0] not in ALIAS])
 card('Free tools. Nothing uploaded.', f'{n} PDF, image, video and everyday tools that work right in your browser.', os.path.join(od, 'index.jpg'))
-card('무료 도구. 업로드 없음.', f'PDF, 이미지, 동영상, 생활 도구 {n}가지를 브라우저에서 바로.', os.path.join(od, 'ko-index.jpg'), ko=True)
 for t in TOOLS:
     if t[0] in ALIAS: continue
     card(t[1], t[2] + '. Free, right in your browser.', os.path.join(od, t[0] + '.jpg'), kick='Drakiverse Tools · ' + CATN[t[3]])
