@@ -2,3 +2,10 @@
 [build]
   publish = "."
   command = "echo 'Static site, nothing to build'"
+
+# The offline helper lives in /js/tools/ but looks after the whole tools section.
+[[headers]]
+  for = "/js/tools/sw.js"
+  [headers.values]
+    Service-Worker-Allowed = "/"
+    Cache-Control = "no-cache"
