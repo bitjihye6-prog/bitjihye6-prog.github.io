@@ -1,6 +1,5 @@
-/* The home page: scroll drives three scenes (opening, apps, ending); taps open an app's page.
+/* The home page: scroll drives the opening (which flies through the circle into the app carousel) and the ending; taps open an app's page.
    No cookies, no trackers, nothing sent anywhere. */
-import { createStory, DURATION, START } from './story.js';
 import { createAppView } from './appview.js';
 
 const $ = id => document.getElementById(id);
@@ -16,7 +15,6 @@ document.addEventListener('click', e => {
   if (!a) return; e.preventDefault(); view.show(a.dataset.app, a);
 });
 
-const story = RM ? null : createStory($('storySt'), (id, el) => view.show(id, el));
 let scene = null;
 
 /* The stage is 1280×720 on wide and nearly square screens, 720×1280 on tall phones, scaled to fit.
@@ -34,7 +32,7 @@ function layout(force) {
   root.classList.toggle('por', por); root.classList.toggle('lan', !por);
   const s = Math.min(w / VW, h / VH);
   document.querySelectorAll('.st').forEach(st => st.style.setProperty('--s', s));
-  if (story) story.layout(VW, VH, por);
+
   if (scene) scene.resize(w, h, por);
   // the opening fills the whole screen, so the name sits in its top-left corner, just under the menu bar
   const hs = $('heroSt'); HW = w / s; HH = h / s; hs.style.width = HW + 'px'; hs.style.height = HH + 'px'; hs.style.setProperty('--ts', por ? 1 : Math.max(1, .8 / s));
@@ -81,22 +79,24 @@ function ending(q) {
   $('ecap').style.opacity = RM ? 1 : seg(q, .45, .7);
 }
 
-const top = $('top'), apps = $('apps'), end = $('end'), gl = $('gl'), t0 = performance.now();
-// "Apps" in the menu jumps straight to the gallery of app panels, not the empty start of the story
-document.querySelectorAll('a[href="#apps"]').forEach(l => l.addEventListener('click', e => {
-  if (!story) return; e.preventDefault();
-  const len = apps.offsetHeight - tallest, at = apps.offsetTop + len * ((10.6 - START) / (DURATION - START));
-  scrollTo(0, Math.round(at)); try { history.replaceState(null, '', '#apps'); } catch (x) {}
-}));
-if (location.hash === '#apps' && story) addEventListener('load', () => scrollTo(0, Math.round(apps.offsetTop + (apps.offsetHeight - tallest) * ((10.6 - START) / (DURATION - START)))));
-let lastStory = -1, lastEnd = -1, glOn = false;
+const CZ = $('cz'), top = $('top'), end = $('end'), gl = $('gl'), t0 = performance.now();
+// the opening stays on screen a little longer than its own animation, so the carousel can open and settle
+const HOLD = .7, heroLen = r => r.height - tallest - innerHeight * HOLD;
+// with reduced motion the carousel is simply the next section
+if (RM && CZ) { top.after(CZ); CZ.style.setProperty('--o', 1); window.czStart && window.czStart(); }
+// "Apps" in the menu jumps straight to the carousel, fully open
+const toApps = () => scrollTo(0, Math.round(RM ? CZ.getBoundingClientRect().top + scrollY : top.offsetTop + heroLen(top.getBoundingClientRect()) * 1.02));
+document.querySelectorAll('a[href="#apps"]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); toApps(); try { history.replaceState(null, '', '#apps'); } catch (x) {} }));
+if (location.hash === '#apps') addEventListener('load', toApps);
+let lastEnd = -1, glOn = false;
 function frame(now) {
   const T = (now - t0) / 1000;
-  const rt = top.getBoundingClientRect(), ra = apps.getBoundingClientRect(), re = end.getBoundingClientRect();
-  const ph = progress(rt), pe = progress(re), inHero = vis(rt) && ph < .999, inEnd = vis(re);
+  const rt = top.getBoundingClientRect(), re = end.getBoundingClientRect();
+  const hl = heroLen(rt), ph = RM ? progress(rt) : hl > 0 ? clamp(-rt.top / hl) : progress(rt), pe = progress(re), inHero = vis(rt) && ph < .999, inEnd = vis(re);
   // only touch the page when something actually moved
   if (vis(rt) && (T < 3.2 || dirty)) hero(T, RM ? 0 : ph);
-  if (story && vis(ra)) { const t = START + progress(ra) * (DURATION - START); if (Math.abs(t - lastStory) > .001) { lastStory = t; story.render(t); } }
+  // the apps arrive smoothly as soon as the circle of dots has gone past
+  if (CZ && !RM) { const rv = clamp((ph - .66) / .24), e = rv * rv * (3 - 2 * rv); CZ.style.setProperty('--o', e.toFixed(3)); CZ.style.setProperty('--z', (1.08 - .08 * e).toFixed(4)); CZ.style.setProperty('--bl', ((1 - e) * 14).toFixed(1) + 'px'); CZ.classList.toggle('live', rv > .6); if (rv > .05 && !CZ.dataset.on) { CZ.dataset.on = 1; window.czStart && window.czStart(); } }
   if (inEnd && Math.abs(pe - lastEnd) > .0005) { lastEnd = pe; ending(RM ? 1 : pe); }
   const on = !!scene && (inHero || inEnd);
   if (on !== glOn) { glOn = on; gl.classList.toggle('on', on); }

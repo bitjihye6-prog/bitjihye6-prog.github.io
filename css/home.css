@@ -36,7 +36,7 @@ html.por .st{width:720px;height:1280px}
 .ln{display:block;overflow:hidden;padding:.06em 0 .2em;margin:-.06em 0 -.2em}.ln>span{display:inline-block}
 
 /* opening */
-#top{height:170vh}
+#top{height:calc(170vh + 70vh)}
 .hname{position:absolute;left:60px;top:96px;margin:0;font:200 110px/.95 var(--d);letter-spacing:-4.5px;will-change:transform}
 .hname .ln{overflow:visible}.hname em{font-style:normal;opacity:.5}
 .glow{position:absolute;width:3px;margin-left:-1px;background:linear-gradient(180deg,transparent,#B9FFF2 30%,var(--teal) 70%,transparent);box-shadow:0 0 24px 6px rgba(127,227,208,.6);opacity:0;pointer-events:none}
@@ -122,7 +122,7 @@ html.por .fw2{top:16%;font-size:96px}html.por .fbt{top:34%;font-size:19px;paddin
 .get-tab[aria-selected="true"]{background:var(--ink);color:#05070d}
 .get-note{font-size:12.5px;letter-spacing:.06em;color:var(--mute);margin:18px 0 0}
 .get-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
-.qr-card{position:relative;display:block;width:min(560px,92vw);aspect-ratio:1;outline-offset:6px;-webkit-tap-highlight-color:transparent}
+.qr-card{position:relative;display:block;width:min(560px,100%);aspect-ratio:1;outline-offset:6px;-webkit-tap-highlight-color:transparent}
 .qr-card canvas{width:100%;height:100%;display:block}
 .qr-flat{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 .qr-tree{position:absolute;inset:0;transition:opacity .8s ease;pointer-events:none}

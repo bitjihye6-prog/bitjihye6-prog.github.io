@@ -24,6 +24,7 @@
 <link rel="preload" href="/fonts/InterDisplay-ExtraLight.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/css/home.css?v=1">
 <style>[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="/css/carousel.css">
 </head>
 <body>
 <a class="skip" href="#app-index">Skip to the apps</a>
@@ -47,11 +48,12 @@
         <div class="htags" id="htags"><span>[ ON-DEVICE ]</span><span>•</span><span>[ NO ACCOUNTS ]</span><span>•</span><span>[ MADE IN CANADA ]</span></div>
         <div class="hcue" id="hcue">SCROLL</div>
       </div>
+<div id="cz" aria-roledescription="carousel" aria-label="The apps">
+<div class="zin"><div class="bg" id="bg"></div><div class="grain"></div>
+<div class="word" id="word"></div><div class="stage" id="stage"></div><div class="copy" id="copy"></div><div class="dots" id="dots"></div>
+<button class="arrow l" id="prev" aria-label="Previous app">←</button><button class="arrow r" id="next" aria-label="Next app">→</button>
+</div></div>
     </div>
-  </section>
-
-  <section class="pin" id="apps" aria-label="The apps">
-    <div class="vp"><div class="aur"></div><div class="st" id="storySt"></div></div>
   </section>
 
   <section class="index" id="app-index">
@@ -152,7 +154,8 @@
   </div>
   <div class="legal"><span>© 2026 Drakiverse Studio · Made in Canada</span><span>This site uses no cookies and no trackers.</span></div>
 </footer>
-<script type="module" src="/js/home/main.js?v=1"></script>
+<script src="/js/home/carousel.js"></script>
+<script type="module" src="/js/home/main.js?v=2"></script>
 <script type="module" src="/js/qrtree.js?v=202612031500"></script>
 </body>
 </html>
