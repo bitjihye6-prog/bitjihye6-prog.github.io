@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://drakiverse.studio/</loc><lastmod>2026-12-03</lastmod><priority>1.0</priority></url>
+  <url><loc>https://drakiverse.studio/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
   <url><loc>https://drakiverse.studio/renvo/</loc><lastmod>2026-11-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://drakiverse.studio/lastly/</loc><lastmod>2026-11-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://drakiverse.studio/folderoo/</loc><lastmod>2026-11-12</lastmod><priority>0.9</priority></url>
@@ -69,4 +69,16 @@
   <url><loc>https://drakiverse.studio/tools/timer/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/unlock-pdf/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/watermark-pdf/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/compress-video/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/extract-audio/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/loan-calculator/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/markdown-to-pdf/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/meal-calculator/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/meme-maker/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/moving-checklist/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/pay-converter/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/screenshot-frame/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/text-to-speech/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/trim-video/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/video-to-gif/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
 </urlset>
