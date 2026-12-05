@@ -3,7 +3,7 @@ Run: python3 tools/_build.py   The output is plain HTML; no script is inline (th
 import os, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; "
-       "font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; "
+       "font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; "
        "base-uri 'self'; form-action 'none'; upgrade-insecure-requests")
 
 # id, name, short line, category, icon letters, live?
@@ -35,11 +35,20 @@ TOOLS = [
   ('icon-maker', 'Icon maker', 'favicon.ico and app icons in every size', 'img', 'IMG', True),
   ('color-picker', 'Colour picker', 'Colour codes and a palette from a photo', 'img', 'IMG', True),
   ('remove-background', 'Remove background', 'Cut a person or object out of a photo', 'img', 'IMG', True),
+  ('compress-video', 'Compress video', 'Smaller videos for WhatsApp and email', 'vid', 'VID', True),
+  ('trim-video', 'Trim video', 'Keep only the part you want', 'vid', 'VID', True),
+  ('video-to-gif', 'Video to GIF', 'A short clip as an animated GIF', 'vid', 'GIF', True),
+  ('extract-audio', 'Extract audio', 'Save a video’s sound as WAV', 'vid', 'WAV', True),
+  ('screenshot-frame', 'Screenshot frame', 'A phone or browser frame on a background', 'img', 'IMG', True),
+  ('meme-maker', 'Meme maker', 'Bold text on the top and bottom', 'img', 'IMG', True),
   ('resume-pdf-smaller', 'Make a resume PDF smaller', 'For job sites with a 2–5 MB limit', 'job', 'JOB', True),
   ('combine-resume-cover-letter', 'Combine resume and cover letter', 'One PDF to attach', 'job', 'JOB', True),
   ('application-photo', 'Photo for an application', 'Resize a headshot for a form', 'job', 'JOB', True),
   ('resume-keyword-checker', 'Resume word checker', 'Which words from the job ad you already use', 'job', 'JOB', True),
   ('cover-letter-maker', 'Cover letter starter', 'Your own words, laid out and saved as a PDF', 'job', 'JOB', True),
+  ('pay-converter', 'Pay converter', 'Hourly to yearly pay, and back', 'job', 'JOB', True),
+  ('markdown-to-pdf', 'Markdown to PDF', 'Notes with headings and lists, as a PDF', 'txt', 'TXT', True),
+  ('text-to-speech', 'Text to speech', 'Read text aloud with your device’s voices', 'txt', 'TXT', True),
   ('character-counter', 'Character counter', 'Room left on X, Instagram, TikTok and more', 'txt', 'TXT', True),
   ('word-counter', 'Word counter', 'Words, characters and reading time', 'txt', 'TXT', True),
   ('case-converter', 'Case converter', 'UPPER, lower, Title and Sentence case', 'txt', 'TXT', True),
@@ -54,23 +63,36 @@ TOOLS = [
   ('time-zone-converter', 'Time zone converter', 'One time in several cities', 'util', 'TZ', True),
   ('random-picker', 'Random picker', 'Names, teams, dice and coin flips', 'util', '?', True),
   ('barcode-maker', 'Barcode maker', 'Code 128, EAN-13 and UPC-A', 'util', '|||', True),
+  ('moving-checklist', 'Moving checklist', 'What to book, change and cancel, with dates', 'util', '✓', True),
   ('claim-checklist', 'Claim document checklist', 'Track the papers for an insurance claim', 'util', '✓', True),
   ('split-bill', 'Split a bill', 'Evenly or by what each person had', 'money', '$', True),
   ('subscription-cost', 'Subscription cost adder', 'What they cost per month and year', 'money', '$', True),
   ('percentage-calculator', 'Percentage calculator', 'Discounts, tax and percent change', 'money', '%', True),
+  ('loan-calculator', 'Loan and mortgage calculator', 'Payments, interest and a yearly table', 'money', '$', True),
+  ('meal-calculator', 'Meal calorie adder', 'Calories and protein from food labels', 'fit', 'KCAL', True),
   ('pace-calculator', 'Pace calculator', 'Running pace, finish time and splits', 'fit', 'RUN', True),
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
 ]
 # job-hunting shortcuts open the general tool with a preset
 ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image'}
-CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
+CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
 E = html.escape
 
-def page(path, title, desc, body, scripts):
-    depth = '/tools/' + (path + '/' if path else '')
-    out = f'''<!doctype html>
-<html lang="en">
+exec(open(os.path.join(ROOT, '_ko.py')).read())
+START = ['compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'compress-video', 'remove-photo-info']   # the "Start here" row
+OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
+
+def page(path, title, desc, body, scripts, ko=False):
+    url = ('/ko/tools/' if ko else '/tools/') + (path + '/' if path else '')
+    og = (('ko-' if ko else '') + (path or 'index')) if os.path.exists(os.path.join(OGDIR, (('ko-' if ko else '') + (path or 'index')) + '.jpg')) else None
+    alt = '<link rel="alternate" hreflang="en" href="https://drakiverse.studio/tools/"><link rel="alternate" hreflang="ko" href="https://drakiverse.studio/ko/tools/"><link rel="alternate" hreflang="x-default" href="https://drakiverse.studio/tools/">' if not path else ''
+    nav = ('<a href="/ko/tools/" aria-current="page">도구</a><a class="opt2" href="/#apps">앱</a><a href="/tools/" lang="en">English</a>' if ko else
+           f'<a href="/tools/"{" aria-current=page" if not path else ""}>Tools</a><a class="opt2" href="/#apps">Apps</a>' + ('<a href="/ko/tools/" lang="ko">한국어</a>' if not path else '<a href="/#privacy">Privacy</a>'))
+    foot = ('Drakiverse Tools는 브라우저 안에서 작동합니다. 파일은 업로드되거나 저장되지 않으며, 저희도 볼 수 없습니다. 캐나다에서 만들었습니다' if ko else
+            'Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada')
+    out = f"""<!doctype html>
+<html lang="{'ko' if ko else 'en'}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
@@ -78,53 +100,76 @@ def page(path, title, desc, body, scripts):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="https://drakiverse.studio{depth}">
+<link rel="canonical" href="https://drakiverse.studio{url}">{alt}
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio{url}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image" content="https://drakiverse.studio/{'img/og/tools/' + og + '.jpg' if og else 'og-v2.png'}">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="/css/tools.css">
 </head>
 <body>
 <header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
-<nav aria-label="Main"><a href="/tools/"{' aria-current="page"' if not path else ''}>Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<nav aria-label="{'메뉴' if ko else 'Main'}">{nav}</nav></div></header>
 <main class="wrap">
 {body}
 </main>
-<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
-{''.join(f'<script type="module" src="{s}"></script>' for s in scripts)}
+<footer class="tfoot"><div class="wrap">{foot} · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+{''.join(f'<script type="module" src="{s}"></script>' for s in scripts + ['/js/tools/pwa.js'])}
 </body>
 </html>
-'''
-    d = os.path.join(ROOT, path) if path else ROOT
+"""
+    d = os.path.join(os.path.dirname(ROOT), 'ko', 'tools', path) if ko else (os.path.join(ROOT, path) if path else ROOT)
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(out)
 
-SAFE = '''<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>'''
-DRAKIO = '''<a class="panel promo" href="/#app-drakio"><img src="/drakio/icon.png" alt=""><div><b>Applying for jobs?</b><span>Drakio fits your resume to each job ad, using only what is true. Coming soon to Google Play.</span></div></a>'''
+SAFE = """<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>"""
+SAFE_KO = """<section class="panel safe"><i class="dot"></i><div><b>파일은 이 기기 안에만 있습니다.</b><br><span class="note">모든 도구는 브라우저 탭 안에서 작동합니다. 아무것도 업로드되지 않고, 연 파일은 저장되지 않으며, 페이지를 한 번 열면 인터넷 없이도 작동합니다.</span></div></section>"""
+DRAKIO = """<a class="panel promo" href="/#app-drakio"><img src="/drakio/icon.png" alt=""><div><b>Applying for jobs?</b><span>Drakio fits your resume to each job ad, using only what is true. Coming soon to Google Play.</span></div></a>"""
+HASH = {'resume-pdf-smaller': '#resume', 'combine-resume-cover-letter': '#resume', 'application-photo': '#photo'}
 
-def hub():
+def card(t, ko):
+    href = '/tools/' + ALIAS.get(t[0], t[0]) + '/' + HASH.get(t[0], '')
+    name, short = KO.get(t[0], (t[1], t[2])) if ko else (t[1], t[2])
+    k = KO.get(t[0], ('', ''))
+    words = E(' '.join([t[1], t[2], k[0], k[1], dict(CATS)[t[3]], KO_CATS[t[3]]]).lower())   # English and Korean words, so either language finds it
+    return f'<a class="tool" href="{href}" data-q="{words}"><i class="ic {t[3]}">{E(t[4])}</i><div><b>{E(name)}</b><span>{E(short)}</span></div></a>'
+
+def hub(ko=False):
+    by = {t[0]: t for t in TOOLS}
     cards = []
     for cid, cname in CATS:
         items = [t for t in TOOLS if t[3] == cid]
-        g = []
-        for t in items:
-            href = '/tools/' + ALIAS.get(t[0], t[0]) + '/' + ({'resume-pdf-smaller': '#resume', 'combine-resume-cover-letter': '#resume', 'application-photo': '#photo'}.get(t[0], ''))
-            inner = f'<i class="ic {t[3]}">{E(t[4])}</i><div><b>{E(t[1])}</b><span>{E(t[2])}</span>{"" if t[5] else "<em class=soon>Coming soon</em>"}</div>'
-            words = E((t[1] + ' ' + t[2] + ' ' + cname).lower())
-            g.append(f'<a class="tool" href="{href}" data-q="{words}">{inner}</a>' if t[5] else f'<div class="tool off" data-q="{words}">{inner}</div>')
-        live = sum(1 for t in items if t[5])
-        cards.append(f'<section class="cat"><h2>{E(cname)} <small>{len(items)} tools{" · " + str(live) + " ready" if live else ""}</small></h2><div class="grid">{"".join(g)}</div></section>')
-    body = f'''<section class="head"><p class="kick">Drakiverse Tools</p><h1>Free tools.<br>Nothing uploaded.</h1>
-<p class="lede">PDF, image and everyday tools that work right in your browser. Your files never leave your device, there's no sign-up and no limit.</p>
-<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>No upload limits</span><span>Free</span></div></section>
+        cards.append(f'<section class="cat"><h2>{E(KO_CATS[cid] if ko else cname)} <small>{len(items)}{"개" if ko else " tools"}</small></h2><div class="grid">{"".join(card(t, ko) for t in items)}</div></section>')
+    start = f'<section class="cat start"><h2>{"여기서 시작하세요" if ko else "Start here"}</h2><div class="grid">{"".join(card(by[i], ko) for i in START)}</div></section>'
+    n = len([t for t in TOOLS if t[0] not in ALIAS])
+    install = f'<button class="btn ghost sm install" id="install" type="button">{"홈 화면에 추가" if ko else "Add to home screen"}</button>'
+    if ko:
+        body = f"""<section class="head"><p class="kick">Drakiverse Tools</p><h1>무료 도구.<br>업로드 없음.</h1>
+<p class="lede">PDF, 이미지, 동영상, 생활 도구 {n}가지를 브라우저에서 바로 쓰세요. 파일은 기기를 떠나지 않고, 가입도 제한도 없습니다.</p>
+<div class="pills"><span>기기에서 작동</span><span>가입 없음</span><span>용량 제한 없음</span><span>무료</span>{install}</div>
+<p class="note" style="margin-top:12px">도구 화면은 아직 영어로 되어 있습니다. 한국어 화면도 준비하고 있어요.</p></section>
+<label class="search"><span aria-hidden="true">⌕</span><span class="sr">도구 검색</span><input id="q" type="search" placeholder="도구 검색, 예: “PDF 압축”" autocomplete="off" lang="ko"></label>
+{start}{"".join(cards)}
+<p class="empty" id="empty">맞는 도구가 없습니다. 다른 단어로 찾아보세요.</p>
+{SAFE_KO}"""
+        page('', '무료 PDF·이미지·동영상 도구, 업로드 없음 · Drakiverse Tools', 'PDF 압축·합치기·서명, 이미지 편집, 동영상 압축 등 무료 도구를 브라우저에서 바로. 파일은 업로드되지 않습니다. 가입 없음.', body, ['/js/tools/hub.js'], ko=True)
+        return
+    body = f"""<section class="head"><p class="kick">Drakiverse Tools</p><h1>Free tools.<br>Nothing uploaded.</h1>
+<p class="lede">{n} PDF, image, video and everyday tools that work right in your browser. Your files never leave your device, there's no sign-up and no limit.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>No upload limits</span><span>Free</span>{install}</div></section>
 <label class="search"><span aria-hidden="true">⌕</span><span class="sr">Search tools</span><input id="q" type="search" placeholder="Search tools, like “compress pdf”" autocomplete="off"></label>
-{"".join(cards)}
+{start}{"".join(cards)}
 <p class="empty" id="empty">No tool matches that yet. More are on the way.</p>
-{SAFE}'''
-    page('', 'Free PDF and image tools, nothing uploaded · Drakiverse Tools',
-         'Compress, merge, sign and lock PDFs, edit images, and everyday calculators, right in your browser. Your files never leave your device. Free, no sign-up.', body, ['/js/tools/hub.js'])
+{SAFE}"""
+    page('', 'Free PDF, image and video tools, nothing uploaded · Drakiverse Tools',
+         'Compress, merge, sign and lock PDFs, edit images, compress videos, and everyday calculators, right in your browser. Your files never leave your device. Free, no sign-up.', body, ['/js/tools/hub.js'])
 
 def tool(path, kick, title, lede, pills, panel, desc, script, extra=''):
     body = f'''<section class="head"><p class="kick">{E(kick)}</p><h1>{E(title)}</h1><p class="lede">{E(lede)}</p>
@@ -136,6 +181,7 @@ def tool(path, kick, title, lede, pills, panel, desc, script, extra=''):
     page(path, title + ' · free, nothing uploaded · Drakiverse Tools', desc, body, [script])
 
 hub()
+hub(ko=True)
 tool('compress-pdf', 'PDF tool', 'Compress PDF', 'Make a PDF smaller so it fits an email or a job site’s upload limit.',
      ['Runs on your device', 'No sign-up', 'Free'],
      '''<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></div>
@@ -180,4 +226,5 @@ tool('resize-image', 'Image tool', 'Resize image', 'Change a photo’s size by p
      '/js/tools/resize-image.js')
 exec(open(os.path.join(ROOT, '_pages.py')).read())
 exec(open(os.path.join(ROOT, '_pages3.py')).read())
+exec(open(os.path.join(ROOT, '_pages4.py')).read())
 print('built')
