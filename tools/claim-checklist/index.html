@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim document checklist · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Make a checklist of documents for an insurance claim and save it as a PDF. Nothing is saved or sent. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/claim-checklist/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Claim document checklist · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Make a checklist of documents for an insurance claim and save it as a PDF. Nothing is saved or sent. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Everyday tool</p><h1>Claim document checklist</h1><p class="lede">Keep track of the papers for an insurance claim, and save the list as a PDF.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Kind of claim<select id="type"><option value="health">Health or disability</option><option value="home">Home or property</option><option value="car">Car</option><option value="travel">Travel</option><option value="other">Other</option></select></label><label class="f">Insurer (optional)<input id="who" type="text" maxlength="80"></label><label class="f">Claim number (optional)<input id="num" type="text" maxlength="60"></label></div><p class="note">A starting list of papers people often keep. Edit it to match what your insurer asks for: their list is the one that counts.</p><div class="rows" id="list"></div><div class="row"><input id="new" type="text" maxlength="120" placeholder="Add something else" style="flex:1"><button class="btn ghost" id="add" type="button">Add</button></div><p class="big" id="count"></p><div class="row"><button class="btn" id="pdf">Download PDF</button><button class="btn ghost" id="copy">Copy as text</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-folderoo"><img src="/folderoo/icon.png" alt=""><div><b>Working on a claim?</b><span>Folderoo keeps every claim’s papers, dates and letters in one folder on your phone. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/claim-checklist.js"></script>
+</body>
+</html>

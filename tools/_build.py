@@ -15,16 +15,32 @@ TOOLS = [
   ('remove-pdf-pages', 'Remove pages', 'Delete pages from a PDF', 'pdf', 'PDF', True),
   ('pdf-to-images', 'PDF to images', 'Save every page as a picture', 'pdf', 'PDF', True),
   ('images-to-pdf', 'Images to PDF', 'Turn photos or screenshots into one PDF', 'pdf', 'PDF', True),
+  ('sign-pdf', 'Sign PDF', 'Draw your signature and place it', 'pdf', 'PDF', True),
+  ('fill-pdf-form', 'Fill in a PDF form', 'Type into a form’s boxes and save', 'pdf', 'PDF', True),
+  ('organize-pdf', 'Organize pages', 'Drag pages into order, turn or delete them', 'pdf', 'PDF', True),
+  ('watermark-pdf', 'Watermark PDF', 'DRAFT or CONFIDENTIAL on every page', 'pdf', 'PDF', True),
+  ('protect-pdf', 'Lock PDF', 'Add a password (AES-256)', 'pdf', 'PDF', True),
+  ('unlock-pdf', 'Unlock PDF', 'Remove a password you know', 'pdf', 'PDF', True),
+  ('flatten-pdf', 'Flatten PDF', 'Lock answers and notes into the page', 'pdf', 'PDF', True),
   ('pdf-page-numbers', 'Add page numbers', 'Number every page of a PDF', 'pdf', 'PDF', True),
   ('resize-image', 'Resize image', 'Change the size of a photo by pixels or percent', 'img', 'IMG', True),
   ('compress-image', 'Compress image', 'Make photos smaller without changing their size', 'img', 'IMG', True),
   ('convert-image', 'Convert image', 'JPG, PNG and WebP, any way round', 'img', 'IMG', True),
   ('crop-image', 'Crop image', 'Cut a photo to the part you want', 'img', 'IMG', True),
   ('passport-photo', 'Passport photo', 'A sized photo for forms and IDs', 'img', 'IMG', True),
+  ('redact-image', 'Hide parts of a picture', 'Black out names and numbers before sharing', 'img', 'IMG', True),
+  ('remove-photo-info', 'Remove photo location', 'Strip GPS, camera and date details', 'img', 'IMG', True),
+  ('text-on-image', 'Add text to a photo', 'Captions, names or a watermark', 'img', 'IMG', True),
+  ('collage-maker', 'Collage maker', 'Up to 9 photos in one picture', 'img', 'IMG', True),
+  ('icon-maker', 'Icon maker', 'favicon.ico and app icons in every size', 'img', 'IMG', True),
+  ('color-picker', 'Colour picker', 'Colour codes and a palette from a photo', 'img', 'IMG', True),
   ('remove-background', 'Remove background', 'Cut a person or object out of a photo', 'img', 'IMG', True),
   ('resume-pdf-smaller', 'Make a resume PDF smaller', 'For job sites with a 2–5 MB limit', 'job', 'JOB', True),
   ('combine-resume-cover-letter', 'Combine resume and cover letter', 'One PDF to attach', 'job', 'JOB', True),
   ('application-photo', 'Photo for an application', 'Resize a headshot for a form', 'job', 'JOB', True),
+  ('resume-keyword-checker', 'Resume word checker', 'Which words from the job ad you already use', 'job', 'JOB', True),
+  ('cover-letter-maker', 'Cover letter starter', 'Your own words, laid out and saved as a PDF', 'job', 'JOB', True),
+  ('character-counter', 'Character counter', 'Room left on X, Instagram, TikTok and more', 'txt', 'TXT', True),
   ('word-counter', 'Word counter', 'Words, characters and reading time', 'txt', 'TXT', True),
   ('case-converter', 'Case converter', 'UPPER, lower, Title and Sentence case', 'txt', 'TXT', True),
   ('clean-text', 'Clean up text', 'Remove extra spaces and line breaks', 'txt', 'TXT', True),
@@ -34,11 +50,21 @@ TOOLS = [
   ('invoice-maker', 'Invoice maker', 'A clean PDF invoice in a minute', 'util', 'INV', True),
   ('date-calculator', 'Date calculator', 'Days between dates, or a date from today', 'util', 'DAY', True),
   ('unit-converter', 'Unit converter', 'Length, weight, temperature and more', 'util', 'UNIT', True),
+  ('timer', 'Timer and stopwatch', 'With a chime, laps and a date countdown', 'util', '0:00', True),
+  ('time-zone-converter', 'Time zone converter', 'One time in several cities', 'util', 'TZ', True),
+  ('random-picker', 'Random picker', 'Names, teams, dice and coin flips', 'util', '?', True),
+  ('barcode-maker', 'Barcode maker', 'Code 128, EAN-13 and UPC-A', 'util', '|||', True),
+  ('claim-checklist', 'Claim document checklist', 'Track the papers for an insurance claim', 'util', '✓', True),
+  ('split-bill', 'Split a bill', 'Evenly or by what each person had', 'money', '$', True),
+  ('subscription-cost', 'Subscription cost adder', 'What they cost per month and year', 'money', '$', True),
+  ('percentage-calculator', 'Percentage calculator', 'Discounts, tax and percent change', 'money', '%', True),
+  ('pace-calculator', 'Pace calculator', 'Running pace, finish time and splits', 'fit', 'RUN', True),
+  ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
 ]
 # job-hunting shortcuts open the general tool with a preset
 ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image'}
-CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('txt', 'Text'), ('util', 'Everyday')]
+CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
 E = html.escape
 
 def page(path, title, desc, body, scripts):
@@ -98,7 +124,7 @@ def hub():
 <p class="empty" id="empty">No tool matches that yet. More are on the way.</p>
 {SAFE}'''
     page('', 'Free PDF and image tools, nothing uploaded · Drakiverse Tools',
-         'Compress and merge PDFs, resize images and more, right in your browser. Your files never leave your device. Free, no sign-up.', body, ['/js/tools/hub.js'])
+         'Compress, merge, sign and lock PDFs, edit images, and everyday calculators, right in your browser. Your files never leave your device. Free, no sign-up.', body, ['/js/tools/hub.js'])
 
 def tool(path, kick, title, lede, pills, panel, desc, script, extra=''):
     body = f'''<section class="head"><p class="kick">{E(kick)}</p><h1>{E(title)}</h1><p class="lede">{E(lede)}</p>
@@ -153,4 +179,5 @@ tool('resize-image', 'Image tool', 'Resize image', 'Change a photo’s size by p
      'Resize an image by pixels or percent and save as JPG, PNG or WebP, right in your browser. Nothing is uploaded. Free.',
      '/js/tools/resize-image.js')
 exec(open(os.path.join(ROOT, '_pages.py')).read())
+exec(open(os.path.join(ROOT, '_pages3.py')).read())
 print('built')

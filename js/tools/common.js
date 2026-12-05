@@ -137,3 +137,65 @@ export async function copyText(text, btn) {
   try { await navigator.clipboard.writeText(text); const t = btn.textContent; btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = t; }, 1400); }
   catch (e) { status('Your browser blocked copying. Select the text and copy it yourself.', true); }
 }
+
+// pdf-lib's built-in fonts only know Western letters; anything else becomes "?" (callers tell the visitor when that happens).
+export const safePdf = s => String(s).replace(/[^\x20-\x7E -ÿ€–—‘’“”•…\n]/g, '?');
+
+// A fair random whole number from 0 to n-1, from the browser's secure random source.
+export function randInt(n) {
+  const lim = Math.floor(0x100000000 / n) * n, a = new Uint32Array(1);
+  do crypto.getRandomValues(a); while (a[0] >= lim);
+  return a[0] % n;
+}
+
+// Numbers typed by the visitor: commas and spaces allowed, anything odd gives NaN instead of an error.
+export function num(v) { const n = parseFloat(String(v).replace(/[,\s]/g, '')); return Number.isFinite(n) ? n : NaN; }
+
+// Bytes of a file whose first bytes we trust only after checking them.
+export const bytesOf = async f => new Uint8Array(await f.arrayBuffer());
+
+// The PDF loaded for preview: PDF.js document plus its loading task (destroy the task when done).
+export async function openPdfJs(bytes, password) {
+  const pdfjs = await loadPdfJs();
+  const task = pdfjs.getDocument({ ...PDFJS_OPTS, data: bytes.slice(), password });
+  return { pdfjs, task, doc: await task.promise };
+}
+
+// Draw one page of a PDF.js document into a canvas at the given CSS width.
+export async function renderPage(doc, n, canvas, cssW, dpr = Math.min(2, window.devicePixelRatio || 1)) {
+  const page = await doc.getPage(n), v1 = page.getViewport({ scale: 1 }), k = cssW / v1.width * dpr, vp = page.getViewport({ scale: k });
+  canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
+  const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvas, canvasContext: ctx, viewport: vp }).promise;
+  return { page, v1, k };
+}
+
+// Every page redrawn as a JPEG picture and put in a new PDF (used to flatten, and to unlock files we can't decrypt directly).
+export async function rasterPdf(bytes, { dpi = 150, q = 0.85, password } = {}) {
+  const [{ task, doc }, { PDFDocument }] = await Promise.all([openPdfJs(bytes, password), loadPdfLib()]);
+  const out = await PDFDocument.create(), canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      status('Page ' + i + ' of ' + doc.numPages + '…');
+      const page = await doc.getPage(i), base = page.getViewport({ scale: 1 });
+      const vp = page.getViewport({ scale: Math.min(dpi / 72, Math.sqrt(16e6 / (base.width * base.height))) });
+      canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvas, canvasContext: ctx, viewport: vp }).promise;
+      const img = await out.embedJpg(new Uint8Array(await (await canvasBlob(canvas, 'image/jpeg', q)).arrayBuffer()));
+      out.addPage([base.width, base.height]).drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
+      page.cleanup(); progress(i / doc.numPages);
+    }
+  } finally { canvas.width = canvas.height = 0; await task.destroy(); }
+  return out.save({ useObjectStreams: true });
+}
+
+// Was this a password problem? (PDF.js and pdf-lib report it differently.)
+export const isPwError = e => !!e && (e.name === 'PasswordException' || /encrypt|password/i.test(String(e.message)));
+
+// Read a PDF with pdf-lib, turning its errors into plain English.
+export async function pdfLibLoad(bytes, opts = {}) {
+  const { PDFDocument } = await loadPdfLib();
+  try { return await PDFDocument.load(bytes, { updateMetadata: false, ...opts }); }
+  catch (e) { throw new Error(isPwError(e) ? 'This PDF is password-protected. Use “Unlock PDF” first if you know the password.' : 'This PDF couldn’t be read. It may be damaged.'); }
+}

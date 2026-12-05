@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organize pages · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Reorder, rotate and delete PDF pages by dragging, right in your browser. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/organize-pdf/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Organize pages · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Reorder, rotate and delete PDF pages by dragging, right in your browser. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">PDF tool</p><h1>Organize pages</h1><p class="lede">See every page, then drag to reorder, turn or delete pages.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop a PDF here"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></div><ul class="files" id="files"></ul><div id="opts" hidden><p class="note">Drag a page by its <b>⠿</b> handle, or use the arrows. ↻ turns a page, ✕ deletes it.</p><div class="thumbs" id="thumbs"></div><div class="row"><button class="btn" id="go" disabled>Save PDF</button><span class="note" id="count"></span></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download PDF</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/organize-pdf.js"></script>
+</body>
+</html>
