@@ -1,7 +1,7 @@
 # The pages for the second batch of tools. Run through tools/_build.py (it defines tool(), DRAKIO and friends).
 def drop(accept, label, small, multiple=False):
-    return (f'<div class="drop" id="drop" tabindex="0" role="button" aria-label="{label}"><input id="file" type="file" accept="{accept}"{" multiple" if multiple else ""}>'
-            f'<strong>{label}</strong><small>{small}</small></div>')
+    return (f'<label class="drop" id="drop" tabindex="0" aria-label="{label}"><input id="file" type="file" accept="{accept}"{" multiple" if multiple else ""}>'
+            f'<strong>{label}</strong><small>{small}</small></label>')
 PDF1 = drop('application/pdf,.pdf', 'Drop a PDF here', 'or tap to choose one · up to 150 MB')
 IMG1 = drop('image/*', 'Drop an image here', 'JPG, PNG, WebP and more · or tap to choose')
 TAIL = '<p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div>'

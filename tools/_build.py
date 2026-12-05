@@ -184,7 +184,7 @@ hub()
 hub(ko=True)
 tool('compress-pdf', 'PDF tool', 'Compress PDF', 'Make a PDF smaller so it fits an email or a job site’s upload limit.',
      ['Runs on your device', 'No sign-up', 'Free'],
-     '''<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a PDF"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></div>
+     '''<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Choose a PDF"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></label>
 <ul class="files" id="files"></ul>
 <div class="opts" id="opts" hidden>
 <label class="opt"><input type="radio" name="lvl" value="balanced" checked><div><b>Balanced</b><span>Much smaller, still sharp to read and print.</span></div></label>
@@ -198,7 +198,7 @@ tool('compress-pdf', 'PDF tool', 'Compress PDF', 'Make a PDF smaller so it fits 
      '/js/tools/compress-pdf.js', DRAKIO)
 tool('merge-pdf', 'PDF tool', 'Merge PDF', 'Join PDFs into one file, in the order you choose. Handy for a resume and cover letter.',
      ['Runs on your device', 'No sign-up', 'Free'],
-     '''<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose PDFs"><input id="file" type="file" accept="application/pdf,.pdf" multiple><strong>Drop PDFs here</strong><small>or tap to choose · add as many as you like</small></div>
+     '''<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Choose PDFs"><input id="file" type="file" accept="application/pdf,.pdf" multiple><strong>Drop PDFs here</strong><small>or tap to choose · add as many as you like</small></label>
 <ul class="files" id="files"></ul>
 <div class="row" style="margin-top:16px"><button class="btn" id="go" disabled>Merge PDFs</button><span class="note" id="count"></span></div>
 <p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div>
@@ -207,7 +207,7 @@ tool('merge-pdf', 'PDF tool', 'Merge PDF', 'Join PDFs into one file, in the orde
      '/js/tools/merge-pdf.js', DRAKIO)
 tool('resize-image', 'Image tool', 'Resize image', 'Change a photo’s size by pixels or percent, and save it as JPG, PNG or WebP.',
      ['Runs on your device', 'No sign-up', 'Free'],
-     '''<section class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose an image"><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><strong>Drop an image here</strong><small>JPG, PNG or WebP · or tap to choose</small></div>
+     '''<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Choose an image"><input id="file" type="file" accept="image/jpeg,image/png,image/webp"><strong>Drop an image here</strong><small>JPG, PNG or WebP · or tap to choose</small></label>
 <div id="opts" hidden>
 <img class="preview" id="preview" alt="Your image">
 <p class="note" id="orig"></p>
