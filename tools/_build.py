@@ -121,7 +121,7 @@ def page(path, title, desc, body, scripts, ko=False):
 {body}
 </main>
 <footer class="tfoot"><div class="wrap">{foot} · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
-{''.join(f'<script type="module" src="{s}"></script>' for s in scripts + ['/js/tools/pwa.js'])}
+{''.join(f'<script type="module" src="{s}"></script>' for s in scripts + ['/js/tools/pwa.js'] + (['/js/tools/helper.js'] if path else []))}
 </body>
 </html>
 """
