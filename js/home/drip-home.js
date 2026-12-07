@@ -3,7 +3,8 @@
 import { makeDrip } from '/js/tools/helper.js';
 const d = makeDrip(document.body, { className: 'home', hello: 'Hi! I’m Drip. Scroll down to meet the apps.' });
 const x = document.createElement('button'); x.className = 'drip-x'; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Hide Drip');
-x.addEventListener('click', e => { e.stopPropagation(); d.wrap.remove(); }); d.wrap.appendChild(x);
+document.body.classList.add('drip-home-pad');
+x.addEventListener('click', e => { e.stopPropagation(); d.wrap.remove(); document.body.classList.remove('drip-home-pad'); }); d.wrap.appendChild(x);
 const LINES = {
   cz: ['happy', 'These are our apps. Swipe to see them all!'],
   'app-index': ['idle', 'Tap any app to see what it does.'],
@@ -15,6 +16,7 @@ let last = null;
 const cz = document.getElementById('cz');
 // which section is in the middle of the screen
 function where() {
+  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 60) return 'end';
   if (cz && parseFloat(getComputedStyle(cz).opacity) > .6 && cz.getBoundingClientRect().bottom > innerHeight / 2) return 'cz';
   for (const id of ['end', 'privacy', 'get', 'app-index']) { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .45) return id; } }
   return null;

@@ -22,7 +22,7 @@ window.Drip = { make: makeDrip, PALETTES, SHAPES };
 function svg(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
 export function makeDrip(host, opts = {}) {
-  const P = PALETTES[opts.palette || 'teal'], id = 'dripBody' + (++count);
+  const P = PALETTES[opts.palette || 'midnight'], id = 'dripBody' + (++count);
   const wrap = document.createElement('div'); wrap.className = 'drip' + (opts.className ? ' ' + opts.className : ''); wrap.setAttribute('aria-hidden', 'true');
   const bubble = document.createElement('div'); bubble.className = 'drip-say'; wrap.appendChild(bubble);
   const s = svg('svg', { viewBox: '0 0 120 130', width: 92, height: 100 }, wrap);
@@ -38,7 +38,7 @@ export function makeDrip(host, opts = {}) {
   const armR = svg('path', { d: 'M94 78 Q106 82 108 92', stroke: P.line, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, rig);
   // body: a soft drop shape
   const body = svg('path', { d: SHAPES[opts.shape || 'drop'], fill: `url(#${id})`, stroke: P.outline || 'none', 'stroke-width': P.outline ? 2.5 : 0 }, rig);
-  if (P.glow) wrap.classList.add('glow');
+  if (P.glow) wrap.classList.add('drip-glow');
   svg('ellipse', { cx: 46, cy: 52, rx: 10, ry: 6, fill: 'rgba(255,255,255,.35)', transform: 'rotate(-25 46 52)' }, rig);
   // eyes
   const eyes = svg('g', {}, rig), E = [];
