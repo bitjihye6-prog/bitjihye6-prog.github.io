@@ -147,7 +147,7 @@ def hub(ko=False):
     cards = []
     for cid, cname in CATS:
         items = [t for t in TOOLS if t[3] == cid]
-        cards.append(f'<section class="cat"><h2>{E(KO_CATS[cid] if ko else cname)} <small>{len(items)}{"개" if ko else " tools"}</small></h2><div class="grid">{"".join(card(t, ko) for t in items)}</div></section>')
+        cards.append(f'<section class="cat" id="{cid}"><h2>{E(KO_CATS[cid] if ko else cname)} <small>{len(items)}{"개" if ko else " tools"}</small></h2><div class="grid">{"".join(card(t, ko) for t in items)}</div></section>')
     start = f'<section class="cat start"><h2>{"여기서 시작하세요" if ko else "Start here"}</h2><div class="grid">{"".join(card(by[i], ko) for i in START)}</div></section>'
     n = len([t for t in TOOLS if t[0] not in ALIAS])
     install = f'<button class="btn ghost sm install" id="install" type="button">{"홈 화면에 추가" if ko else "Add to home screen"}</button>'

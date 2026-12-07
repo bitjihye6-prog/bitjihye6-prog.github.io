@@ -69,7 +69,7 @@ function hero(T, p) {
   G.style.left = (NB.l + w * NB.w) + 'px'; G.style.top = (NB.t - 12) + 'px'; G.style.height = (NB.h + 24) + 'px'; G.style.opacity = glow;
   H.style.textShadow = glow > .01 ? '0 0 ' + glow * 26 + 'px rgba(127,227,208,' + glow * .6 + ')' : 'none';
   const cap = (RM ? 1 : seg(T, 1.0, 1.8)) * (1 - seg(p, 0, .2));
-  $('hcap').style.opacity = cap; $('hside').style.opacity = cap * .72; $('htags').style.opacity = cap * .55;
+  $('hcap').style.opacity = cap; $('hside').style.opacity = cap * .72; $('htags').style.opacity = cap;
   $('hcue').style.opacity = .5 * (RM ? 1 : seg(T, 2.2, 3)) * (1 - seg(p, 0, .08));
 }
 // the ending: the dust gathers into a brain, and the studio name rises in
