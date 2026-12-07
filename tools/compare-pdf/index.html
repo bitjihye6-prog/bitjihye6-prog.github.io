@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare PDFs · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Compare two PDF files and see added and removed text, in your browser. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/compare-pdf/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/compare-pdf/">
+<meta property="og:title" content="Compare PDFs · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Compare two PDF files and see added and removed text, in your browser. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/compare-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">PDF tool</p><h1>Compare PDFs</h1><p class="lede">Find what changed between two versions of a document: added and removed words, page by page.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div class="two"><div><h3 class="h3">Old version</h3><label class="drop" id="dropa" tabindex="0"><input id="filea" type="file" accept="application/pdf,.pdf"><strong>Old PDF</strong><small id="namea">tap to choose</small></label></div><div><h3 class="h3">New version</h3><label class="drop" id="dropb" tabindex="0"><input id="fileb" type="file" accept="application/pdf,.pdf"><strong>New PDF</strong><small id="nameb">tap to choose</small></label></div></div><div class="row" style="margin-top:14px"><button class="btn" id="go" disabled>Compare</button></div><div id="stats"></div><div class="diff" id="diff"></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-folderoo"><img src="/folderoo/icon.png" alt=""><div><b>Working on a claim?</b><span>Folderoo keeps every claim’s papers, dates and letters in one folder on your phone. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/compare-pdf.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

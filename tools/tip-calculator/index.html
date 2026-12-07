@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip calculator · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Tip calculator: the tip and each person’s share, with rounding. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/tip-calculator/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/tip-calculator/">
+<meta property="og:title" content="Tip calculator · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Tip calculator: the tip and each person’s share, with rounding. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/tip-calculator.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Money tool</p><h1>Tip calculator</h1><p class="lede">Work out the tip and what each person pays.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><div id="calc"><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Bill<input id="bill" type="number" inputmode="decimal" value="84.50" placeholder="" step="any" min="0" max="1000000"></label><label class="f">Tip %<input id="pct" type="number" inputmode="decimal" value="18" placeholder="" step="any" min="0" max="100"></label><label class="f">People<input id="ppl" type="number" inputmode="decimal" value="2" placeholder="" step="1" min="0" max="100"></label><label class="f">Currency<select id="cur"><option>CAD</option><option>USD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>INR</option><option>NGN</option><option>KRW</option></select></label></div><div class="row"><button class="btn ghost sm" type="button" data-p="10">10%</button><button class="btn ghost sm" type="button" data-p="15">15%</button><button class="btn ghost sm" type="button" data-p="18">18%</button><button class="btn ghost sm" type="button" data-p="20">20%</button><button class="btn ghost sm" type="button" data-p="25">25%</button></div><label class="opt" style="padding:8px 12px"><input type="checkbox" id="round"><div><b>Round each share up to a whole number</b></div></label></div><div id="out" aria-live="polite"></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-lastly"><img src="/lastly/icon.png" alt=""><div><b>Bills every month?</b><span>Lastly reminds you before bills and expiry dates come due, and splits bills too. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/tip-calculator.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

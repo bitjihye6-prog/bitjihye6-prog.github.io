@@ -5,6 +5,7 @@ const cv = $('#cv'), ctx = cv.getContext('2d');
 oneImage((f, b) => { file = f; bmp = b; boxes = []; fit(); draw(); }, 40e6);
 function fit() { const w = Math.min(bmp.width, 1400); cv.width = w; cv.height = Math.round(bmp.height * w / bmp.width); }
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b)); }));
+if (location.hash === '#blur') { const b = document.querySelector('[data-mode="blur"]'); if (b) b.click(); }
 // cover one box on any canvas; x, y, w, h are shares of the picture
 function cover(c, x, W, H, bx) {
   const r = { x: Math.round(bx.x * W), y: Math.round(bx.y * H), w: Math.max(1, Math.round(bx.w * W)), h: Math.max(1, Math.round(bx.h * H)) };
