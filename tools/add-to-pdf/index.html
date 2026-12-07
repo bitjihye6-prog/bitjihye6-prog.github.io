@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add pages to a PDF · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Insert an image, a blank page or another PDF into a PDF, at any page, in your browser. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/add-to-pdf/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/add-to-pdf/">
+<meta property="og:title" content="Add pages to a PDF · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Insert an image, a blank page or another PDF into a PDF, at any page, in your browser. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/add-to-pdf.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">PDF tool</p><h1>Add pages to a PDF</h1><p class="lede">Put a photo, a blank page or another PDF anywhere inside your PDF.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Drop a PDF here"><input id="file" type="file" accept="application/pdf,.pdf"><strong>Drop a PDF here</strong><small>or tap to choose one · up to 150 MB</small></label><ul class="files" id="files"></ul><div id="opts" hidden><div class="tabs" role="group"><button class="btn ghost sm" type="button" data-mode="img" aria-pressed="true">A picture</button><button class="btn ghost sm" type="button" data-mode="blank" aria-pressed="false">A blank page</button><button class="btn ghost sm" type="button" data-mode="pdf" aria-pressed="false">Another PDF</button></div><div id="pick" class="row" style="margin-top:12px"><label class="btn ghost" style="cursor:pointer"><span id="picklbl">Choose a picture</span><input id="more" type="file" accept="image/*" hidden></label><span class="note" id="morename"></span></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Put it<select id="where"><option value="end">At the end</option><option value="start">At the start</option><option value="after">After page…</option></select></label><label class="f">Page<input id="after" type="number" inputmode="decimal" value="1" placeholder="" step="1" min="0" max="100000"></label></div><div class="row"><button class="btn" id="go" disabled>Add to PDF</button></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download PDF</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+<a class="panel promo" href="/#app-folderoo"><img src="/folderoo/icon.png" alt=""><div><b>Working on a claim?</b><span>Folderoo keeps every claim’s papers, dates and letters in one folder on your phone. Coming soon to Google Play.</span></div></a>
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/add-to-pdf.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

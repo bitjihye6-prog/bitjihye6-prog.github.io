@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word cloud · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Make a word cloud from any text in your browser and save it as a picture. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/word-cloud/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/word-cloud/">
+<meta property="og:title" content="Word cloud · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Make a word cloud from any text in your browser and save it as a picture. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/word-cloud.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Text tool</p><h1>Word cloud</h1><p class="lede">Paste any text and see its most used words as a picture.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><textarea id="text" rows="8" placeholder="Paste text here" spellcheck="false" maxlength="2000000"></textarea><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Words<select id="n"><option>40</option><option selected>80</option><option>150</option></select></label><label class="f">Colours<select id="pal"><option value="teal">Teal and blue</option><option value="sun">Sunset</option><option value="mono">Black and white</option></select></label><label class="f">Shape<select id="shape"><option value="wide">Wide</option><option value="sq">Square</option><option value="tall">Tall</option></select></label></div><label class="opt" style="padding:8px 12px"><input type="checkbox" id="skip" checked><div><b>Leave out small words (the, and, of…)</b></div></label><canvas id="cv" class="pickcv" style="cursor:default" aria-label="Your word cloud"></canvas><div class="row"><button class="btn ghost" id="again" type="button">Shuffle</button><button class="btn" id="go" type="button">Save PNG</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/word-cloud.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

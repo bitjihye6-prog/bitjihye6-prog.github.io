@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find and replace · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Find and replace text online, with whole-word and pattern options, in your browser. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/find-replace/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/find-replace/">
+<meta property="og:title" content="Find and replace · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Find and replace text online, with whole-word and pattern options, in your browser. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/find-replace.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Text tool</p><h1>Find and replace</h1><p class="lede">Change a word or phrase everywhere in a piece of text at once.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><textarea id="text" rows="9" placeholder="Paste your text here" spellcheck="false" maxlength="2000000"></textarea><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Find<input id="f" type="text" maxlength="500"></label><label class="f">Replace with<input id="r" type="text" maxlength="500"></label></div><div class="row"><label class="opt" style="padding:8px 12px"><input type="checkbox" id="case"><div><b>Match capitals</b></div></label><label class="opt" style="padding:8px 12px"><input type="checkbox" id="word"><div><b>Whole words only</b></div></label><label class="opt" style="padding:8px 12px"><input type="checkbox" id="rx"><div><b>Pattern (regular expression)</b></div></label></div><p class="note" id="count"></p><textarea id="out" rows="9" readonly placeholder="The result shows here" spellcheck="false"></textarea><div class="row"><button class="btn" id="copy" type="button">Copy</button><button class="btn ghost" id="save" type="button">Save as .txt</button></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/find-replace.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

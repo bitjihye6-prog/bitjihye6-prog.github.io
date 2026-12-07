@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio cutter · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Cut and trim audio files in your browser, with fade in and out. Make ringtones. Nothing is uploaded. Free.">
+<link rel="canonical" href="https://drakiverse.studio/tools/audio-cutter/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/audio-cutter/">
+<meta property="og:title" content="Audio cutter · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Cut and trim audio files in your browser, with fade in and out. Make ringtones. Nothing is uploaded. Free.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/audio-cutter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Audio tool</p><h1>Audio cutter</h1><p class="lede">Cut a song or voice note down to the part you want, with a fade in and out. Good for ringtones.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Drop a song or recording here"><input id="file" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.aac,.mp4,.mov,.webm"><strong>Drop a song or recording here</strong><small>MP3, M4A, WAV, OGG, or a video · up to 200 MB</small></label><ul class="files" id="files"></ul><div id="opts" hidden><canvas id="wave" class="wave" aria-label="The sound wave. The kept part is lit."></canvas><div class="trim"><label>Start <input id="a" type="range" min="0" max="10" value="0" step="1"><output id="av">0:00</output></label><label>End <input id="b" type="range" min="0" max="10" value="10" step="1"><output id="bv">0:00</output></label></div><p class="note" id="len"></p><div class="row"><button class="btn ghost" id="play" type="button">▶ Play the part</button><label class="opt" style="padding:8px 12px"><input type="checkbox" id="fin" checked><div><b>Fade in</b></div></label><label class="opt" style="padding:8px 12px"><input type="checkbox" id="fout" checked><div><b>Fade out</b></div></label></div><div class="row"><button class="btn" id="go">Save as WAV</button></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download WAV</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/audio-cutter.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

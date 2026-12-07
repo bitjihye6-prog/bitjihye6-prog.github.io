@@ -73,9 +73,52 @@ TOOLS = [
   ('pace-calculator', 'Pace calculator', 'Running pace, finish time and splits', 'fit', 'RUN', True),
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
+  # fifth batch
+  ('pdf-to-text', 'PDF to text', 'Copy or save every word in a PDF', 'pdf', 'TXT', True),
+  ('ocr', 'Scan to text (OCR)', 'Read the words in a scan or photo', 'pdf', 'OCR', True),
+  ('crop-pdf', 'Crop PDF', 'Trim the margins off every page', 'pdf', 'CROP', True),
+  ('grayscale-pdf', 'Black and white PDF', 'Turn a colour PDF grey for printing', 'pdf', 'B/W', True),
+  ('add-to-pdf', 'Add pages to a PDF', 'Put in a picture, a blank page or another PDF', 'pdf', '+PG', True),
+  ('compare-pdf', 'Compare PDFs', 'See what changed between two versions', 'pdf', 'DIFF', True),
+  ('heic-to-jpg', 'HEIC to JPG', 'Open iPhone photos anywhere', 'img', 'HEIC', True),
+  ('photo-filters', 'Photo filters', 'Brightness, contrast, warmth and looks', 'img', 'FX', True),
+  ('rotate-image', 'Rotate and flip image', 'Turn a sideways photo the right way', 'img', '↻', True),
+  ('svg-to-png', 'SVG to PNG', 'Turn an SVG into a sharp picture', 'img', 'SVG', True),
+  ('enlarge-image', 'Enlarge image', 'Make a small picture bigger and crisper', 'img', '2×', True),
+  ('photo-to-sketch', 'Photo to sketch', 'A pencil-drawing look', 'img', '✎', True),
+  ('blur-faces', 'Blur faces', 'Blur faces, plates or anything private', 'img', 'BLUR', True),
+  ('mute-video', 'Mute video', 'Take the sound out of a video', 'vid', 'MUTE', True),
+  ('rotate-video', 'Rotate or flip video', 'Turn a sideways video the right way', 'vid', '↻', True),
+  ('video-speed', 'Video speed', 'Slow motion or fast forward', 'vid', '2×', True),
+  ('join-videos', 'Join videos', 'Put several clips into one', 'vid', '+VID', True),
+  ('add-music', 'Add music to a video', 'Put a song under your clip', 'vid', '♪', True),
+  ('audio-cutter', 'Audio cutter', 'Cut a song or voice note, fade in and out', 'vid', 'CUT', True),
+  ('voice-recorder', 'Voice recorder', 'Record your voice and save it', 'vid', 'MIC', True),
+  ('screen-recorder', 'Screen recorder', 'Record your screen on a computer', 'vid', 'REC', True),
+  ('subtitle-maker', 'Subtitle maker', 'Type captions and save SRT or VTT', 'vid', 'CC', True),
+  ('image-to-text', 'Text from a picture', 'Copy the words out of a photo', 'txt', 'OCR', True),
+  ('word-cloud', 'Word cloud', 'A picture of your most used words', 'txt', 'Aa', True),
+  ('find-replace', 'Find and replace', 'Change a word everywhere at once', 'txt', 'A→B', True),
+  ('sort-lines', 'Sort and dedupe lines', 'A–Z, shuffle, and remove repeats', 'txt', 'A–Z', True),
+  ('fancy-text', 'Fancy fonts', 'Bold, script and more for bios and posts', 'txt', '𝓐', True),
+  ('sales-tax', 'Sales tax calculator', 'GST, HST and PST for each province', 'money', 'TAX', True),
+  ('tip-calculator', 'Tip calculator', 'The tip and each person’s share', 'money', 'TIP', True),
+  ('discount-calculator', 'Discount and unit price', 'What you pay, and which size is cheaper', 'money', '%', True),
+  ('savings-goal', 'Savings goal', 'How much to put away to get there', 'money', '$', True),
+  ('take-home-pay', 'Take-home pay (Canada)', 'Rough pay after tax, CPP and EI', 'money', '$', True),
+  ('fuel-cost', 'Trip fuel cost', 'What a drive costs in gas', 'money', 'GAS', True),
+  ('age-calculator', 'Age calculator', 'Exact age and the next birthday', 'util', 'AGE', True),
+  ('calendar-maker', 'Calendar maker', 'A month or a year to print', 'util', 'CAL', True),
+  ('habit-tracker', 'Habit tracker', 'A printable month of checkboxes', 'util', '✓', True),
+  ('typing-test', 'Typing speed test', 'Words a minute and accuracy', 'util', 'WPM', True),
+  ('encode-decode', 'Base64 and URL encoder', 'Encode and decode text', 'util', '64', True),
+  ('hash-checker', 'Hash checker', 'SHA-256 and MD5 of a file or text', 'util', '#', True),
+  ('lorem-ipsum', 'Lorem ipsum', 'Placeholder text for designs', 'util', 'Lo', True),
+  ('contrast-checker', 'Colour contrast checker', 'Is the text easy enough to read?', 'util', 'Aa', True),
+  ('qr-reader', 'QR code reader', 'Read a QR code from a photo or the camera', 'util', 'QR', True),
 ]
 # job-hunting shortcuts open the general tool with a preset
-ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image'}
+ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image', 'image-to-text': 'ocr', 'blur-faces': 'redact-image'}
 CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
 E = html.escape
 
@@ -227,6 +270,7 @@ tool('resize-image', 'Image tool', 'Resize image', 'Change a photo’s size by p
 exec(open(os.path.join(ROOT, '_pages.py')).read())
 exec(open(os.path.join(ROOT, '_pages3.py')).read())
 exec(open(os.path.join(ROOT, '_pages4.py')).read())
+exec(open(os.path.join(ROOT, '_pages5.py')).read())
 # the install details, and the list of files saved for offline use once the tools are installed
 import json
 json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',
