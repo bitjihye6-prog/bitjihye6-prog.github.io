@@ -113,6 +113,7 @@ def page(path, title, desc, body, scripts, ko=False):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#05070d">
 <link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
 </head>
 <body>
 <header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
