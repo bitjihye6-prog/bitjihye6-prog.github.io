@@ -23,8 +23,8 @@ function where() {
   for (const id of ['end', 'privacy', 'get', 'tools', 'app-index']) { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .45) return id; } }
   return null;
 }
-// Preview only: ?drip=move or ?drip=peek picks a style from this fixed list; anything else is the corner.
-const MODE = { move: 'move', peek: 'peek' }[new URLSearchParams(location.search).get('drip')] || 'corner';
+// Drip floats to the part of the page he is talking about.
+const MODE = 'move';
 const W = d.wrap, small = () => innerWidth < 560, S = () => (small() ? .82 : 1);
 // the right end of a heading's text (not the whole block), so Drip can stand next to the words
 const textEnd = el => { const r = document.createRange(); r.selectNodeContents(el); const rs = [...r.getClientRects()].filter(x => x.width > 2); return rs.length ? rs[rs.length - 1] : el.getBoundingClientRect(); };
@@ -43,17 +43,11 @@ function place() { raf = 0; const p = spot(last); W.style.transform = `translate
   W.classList.toggle('say-side', side); W.classList.toggle('say-left', !side && p.x > innerWidth * .55); W.classList.toggle('say-below', !side && p.y < 200); }
 if (MODE === 'move') { W.classList.add('move'); place(); addEventListener('resize', () => raf || (raf = requestAnimationFrame(place))); }
 
-// peek: Drip waits off the right edge and slides in only for a few moments
-const PEEK = { cz: 1, tools: 1, get: 1, bottom: 1 }; let hideT = 0;
-function peek(m, t, ms = 4200) { W.classList.add('in'); clearTimeout(hideT); d.set(m, t, ms); hideT = setTimeout(() => W.classList.remove('in'), ms + 400); }
-if (MODE === 'peek') { W.classList.add('peek'); setTimeout(() => peek('happy', 'Hi! I’m Drip. Scroll down to meet the apps.'), 700); }
-
 addEventListener('scroll', () => { const w = where();
   if (MODE === 'move' && !raf) raf = requestAnimationFrame(place);
   if (w && w !== last) { last = w; const [m, t] = LINES[w];
-    if (MODE === 'peek') { if (PEEK[w]) { peek(m, t); if (w === 'bottom') setTimeout(() => d.burst(), 500); } return; }
     d.set(m, t, 4200); if (w === 'bottom') d.burst(); if (MODE === 'move') place(); }
   else if (!w && last && MODE === 'move') { last = null; place(); } }, { passive: true });
 // when the carousel changes app, Drip names it
 const name = cz && cz.querySelector('#copy');
-if (name) new MutationObserver(() => { const h = name.querySelector('h2'); if (h && last === 'cz' && (MODE !== 'peek' || W.classList.contains('in'))) d.say('That’s ' + h.textContent + '!', 2200); }).observe(name, { childList: true });
+if (name) new MutationObserver(() => { const h = name.querySelector('h2'); if (h && last === 'cz') d.say('That’s ' + h.textContent + '!', 2200); }).observe(name, { childList: true });

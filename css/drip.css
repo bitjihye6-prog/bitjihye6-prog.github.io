@@ -16,15 +16,10 @@
 @media (max-width:560px){.drip.home{transform:scale(.82);transform-origin:100% 100%}}
 .drip-home-pad .foot .legal{padding-right:110px}
 
-/* homepage style 2: Drip floats to the part of the page he is talking about */
+/* homepage: Drip floats to the part of the page he is talking about */
 .drip.home.move{left:0;top:0;right:auto;bottom:auto;transform-origin:0 0;transition:transform .8s cubic-bezier(.3,1.25,.4,1)}
 .drip.home.move .drip-say{right:auto;left:0;bottom:98px;border-radius:16px 16px 16px 4px}
 .drip.home.move.say-left .drip-say{left:auto;right:0;border-radius:16px 16px 4px 16px}
 .drip.home.move.say-below .drip-say{bottom:auto;top:100px}
 .drip.home.move.say-side .drip-say{left:96px;right:auto;bottom:22px;top:auto;border-radius:16px 16px 16px 4px}
-/* homepage style 3: Drip peeks in from the right edge, then slides away */
-.drip.home.peek{transform:translateX(150%) rotate(18deg);transform-origin:100% 100%;transition:transform .6s cubic-bezier(.3,1.3,.4,1)}
-.drip.home.peek.in{transform:translateX(26px) rotate(-12deg)}
-.drip.home.peek .drip-say{right:74px;bottom:84px;rotate:12deg}
-@media (max-width:560px){.drip.home.peek.in{transform:translateX(22px) rotate(-12deg) scale(.82)}}
-@media (prefers-reduced-motion:reduce){.drip.home.move,.drip.home.peek{transition:none}}
+@media (prefers-reduced-motion:reduce){.drip.home.move{transition:none}}
