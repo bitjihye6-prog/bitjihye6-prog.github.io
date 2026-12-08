@@ -75,7 +75,7 @@
 #cz .scn .ft{top:0;background:var(--t)}#cz .scn .fb{bottom:0;background:var(--b)}
 #cz .scn .st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
 #cz .scn video{position:absolute;inset:0;width:100%;height:100%;display:block}
-#cz .scn .scr{position:absolute;left:0;top:0;width:1080px;height:2340px;max-width:none;transform-origin:0 0;opacity:0;border-radius:90px}
+#cz .scn .scr{position:absolute;left:0;top:0;width:1080px;height:2340px;max-width:none;transform-origin:0 0;opacity:0;border-radius:70px}
 /* light scene (Lastly): dark text */
 #cz.light .copy h2{color:#3b2414}#cz.light .copy p{color:rgba(59,36,20,.82)}#cz.light .copy .k{color:#9a4208}
 #cz.light .copy .b{border-color:rgba(59,36,20,.4);color:#3b2414}

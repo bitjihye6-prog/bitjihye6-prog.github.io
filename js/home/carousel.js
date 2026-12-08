@@ -1,7 +1,7 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
 // Lastly and Renvo come first and play their Higgsfield scenes (one video, /media/scenes/): the scene plays, then the phone
 // in it shows the real app. Going from Lastly to Renvo plays the bridge between the two scenes.
-const SC_Q = { lastly: [[603, 122], [707, 138], [706, 444], [598, 419]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
+const SC_Q = { lastly: [[577, 105], [703, 121], [701, 435], [578, 407]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
  { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#e2a981', c3: '#d7bca0', acc: '#b4530c', light: true, dur: 8200,
    scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [['Hydro <b>$114.50</b> · due Wed', 0.30, -0.22], ['Car insurance · <b>expired</b>', -0.42, -0.05], ['<b>3</b> bills due soon', 0.28, 0.18]] } },
