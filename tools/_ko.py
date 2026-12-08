@@ -35,4 +35,4 @@ KO = {
  'random-picker': ('랜덤 뽑기', '이름 뽑기, 팀 나누기, 주사위, 동전'), 'barcode-maker': ('바코드 만들기', 'Code 128, EAN-13, UPC-A'),
  'claim-checklist': ('보험 청구 서류 체크리스트', '청구에 필요한 서류 관리'), 'moving-checklist': ('이사 체크리스트', '날짜별 할 일, PDF로 저장'),
 }
-KO_CATS = {'job': '구직', 'pdf': 'PDF', 'img': '이미지', 'vid': '동영상·오디오', 'txt': '텍스트', 'money': '돈 계산', 'fit': '운동', 'util': '생활'}
+KO_CATS = {'d3': '3D', 'job': '구직', 'pdf': 'PDF', 'img': '이미지', 'vid': '동영상·오디오', 'txt': '텍스트', 'money': '돈 계산', 'fit': '운동', 'util': '생활'}

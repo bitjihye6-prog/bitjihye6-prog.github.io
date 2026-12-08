@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Studio · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free online 3D studio, easy like Blender for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for Higgsfield. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/3d-studio/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/3d-studio/">
+<meta property="og:title" content="3D Studio · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free online 3D studio, easy like Blender for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for Higgsfield. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/3d-studio.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">3D tool</p><h1>3D Studio</h1><p class="lede">Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, and export a video and start/end frames for Higgsfield or any AI video app.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel wide"><div class="ved std" id="std"><div class="ved-top"><button class="v-ib" id="s-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="s-redo" type="button" aria-label="Redo" disabled>↷</button><span class="sp"></span><button class="v-ib" id="s-m0" type="button" aria-label="Move tool">✥</button><button class="v-ib" id="s-m1" type="button" aria-label="Turn tool">↻</button><button class="v-ib" id="s-m2" type="button" aria-label="Size tool">⤡</button><button class="v-ib" id="s-cam" type="button" aria-label="Look through the camera">🎥</button><button class="btn" id="s-export" type="button">Export</button></div><div class="std-stage" id="s-stage"><canvas id="s-cv" aria-label="3D scene. Drag to look around, pinch to zoom, tap an object to select it."></canvas></div><div class="ved-bar"><button class="v-ib play" id="s-play" type="button" aria-label="Play or pause">▶</button><span id="s-time">0:00.0 / 0:05.0</span><div class="std-tl"><input id="s-t" type="range" min="0" max="5" step="0.01" value="0" aria-label="Time"><div class="std-keys" id="s-keys"></div></div></div><div class="ved-tools" id="s-tools" role="toolbar" aria-label="3D tools"></div><div class="ved-sheet" id="s-sheet" hidden><div class="ved-sh-h"><b id="s-sh-title"></b><button class="v-ib" id="s-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="s-sh-body"></div></div><input id="s-model" type="file" hidden multiple accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg"><input id="s-photo" type="file" hidden accept="image/*"></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/3d-studio.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

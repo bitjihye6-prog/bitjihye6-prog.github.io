@@ -33,7 +33,7 @@ export function stats(parent, pairs) {
   return st;
 }
 
-export const money = (v, cur = 'CAD') => Number.isFinite(v) ? v.toLocaleString(undefined, { style: 'currency', currency: cur }) : '—';
+export const money = (v, cur = 'CAD', dp) => { if (!Number.isFinite(v)) return '—'; const o = { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }; if (dp !== undefined) { o.minimumFractionDigits = o.maximumFractionDigits = dp; } try { return v.toLocaleString(undefined, o); } catch (e) { return v.toLocaleString(undefined, { style: 'currency', currency: cur }); } };
 
 // One file from the drop box (#drop / #file). accept(file) decides if it's the right kind.
 export function pickFiles(accept, onFiles, { zone = '#drop', input = '#file', bad = 'That file type isn’t supported here.' } = {}) {

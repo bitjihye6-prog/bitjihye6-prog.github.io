@@ -74,6 +74,16 @@ TOOLS = [
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
   # fifth batch
+  ('video-editor', 'Video editor', 'Timeline, text, music, effects · like InShot', 'vid', 'EDIT', True),
+  ('3d-studio', '3D Studio', 'Easy Blender-style scenes and camera moves for Higgsfield', 'd3', '3D', True),
+  ('3d-viewer', '3D model viewer', 'Open GLB, OBJ, STL or PLY and look around', 'd3', '3D', True),
+  ('3d-converter', '3D file converter', 'GLB, OBJ, STL and PLY', 'd3', '3D', True),
+  ('3d-text', '3D text maker', '3D letters as a picture, video or file', 'd3', 'Aa', True),
+  ('svg-to-3d', 'SVG to 3D', 'A logo as a 3D model to print', 'd3', 'SVG', True),
+  ('3d-mockup', '3D phone mockup', 'Your screenshot on a 3D phone', 'd3', '📱', True),
+  ('lithophane', 'Photo to lithophane', 'A 3D-printable light panel', 'd3', 'LITH', True),
+  ('stl-checker', 'STL checker', 'Size, weight and holes before printing', 'd3', 'STL', True),
+  ('turntable', '3D turntable video', 'A spinning video of a model', 'd3', '360', True),
   ('pdf-to-text', 'PDF to text', 'Copy or save every word in a PDF', 'pdf', 'TXT', True),
   ('ocr', 'Scan to text (OCR)', 'Read the words in a scan or photo', 'pdf', 'OCR', True),
   ('crop-pdf', 'Crop PDF', 'Trim the margins off every page', 'pdf', 'CROP', True),
@@ -105,7 +115,7 @@ TOOLS = [
   ('tip-calculator', 'Tip calculator', 'The tip and each person’s share', 'money', 'TIP', True),
   ('discount-calculator', 'Discount and unit price', 'What you pay, and which size is cheaper', 'money', '%', True),
   ('savings-goal', 'Savings goal', 'How much to put away to get there', 'money', '$', True),
-  ('take-home-pay', 'Take-home pay (Canada)', 'Rough pay after tax, CPP and EI', 'money', '$', True),
+  ('take-home-pay', 'Take-home pay', 'Pay after tax in 10 countries', 'money', '$', True),
   ('fuel-cost', 'Trip fuel cost', 'What a drive costs in gas', 'money', 'GAS', True),
   ('age-calculator', 'Age calculator', 'Exact age and the next birthday', 'util', 'AGE', True),
   ('calendar-maker', 'Calendar maker', 'A month or a year to print', 'util', 'CAL', True),
@@ -119,11 +129,11 @@ TOOLS = [
 ]
 # job-hunting shortcuts open the general tool with a preset
 ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image', 'image-to-text': 'ocr', 'blur-faces': 'redact-image'}
-CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
+CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('d3', '3D'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
 E = html.escape
 
 exec(open(os.path.join(ROOT, '_ko.py')).read())
-START = ['compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'compress-video', 'remove-photo-info']   # the "Start here" row
+START = ['video-editor', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
 OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
 
 def page(path, title, desc, body, scripts, ko=False):
@@ -271,6 +281,8 @@ exec(open(os.path.join(ROOT, '_pages.py')).read())
 exec(open(os.path.join(ROOT, '_pages3.py')).read())
 exec(open(os.path.join(ROOT, '_pages4.py')).read())
 exec(open(os.path.join(ROOT, '_pages5.py')).read())
+exec(open(os.path.join(ROOT, '_pages6.py')).read())
+exec(open(os.path.join(ROOT, '_pages7.py')).read())
 # the install details, and the list of files saved for offline use once the tools are installed
 import json
 json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',

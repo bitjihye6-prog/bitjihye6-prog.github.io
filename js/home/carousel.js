@@ -8,7 +8,7 @@ const A = [
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
    chips: [['Match <b>92%</b> · Data Analyst', 0.28, -0.28], ['<b>4 lines</b> changed · all true', -0.42, -0.16], ['PDF ready <b>✓</b>', 0.28, 0.20]] },
- { id: 'pluqo', word: 'MUSIC', name: 'Pluqo', k: 'Music out of thin air', h: 'Pull a string out of the air.', c1: '#0a6b7a', c3: '#062a33', acc: '#7FE3D0', screens: ['pluqo-home', 'pluqo-play', 'pluqo-3-0', 'pluqo-6-6'], sides: ['pluqo-home', 'pluqo-3-0'],
+ { id: 'pluqo', word: 'MUSIC', name: 'Pluqo', k: 'Music out of thin air', h: 'Pull a string out of the air.', c1: '#0a6b7a', c3: '#062a33', acc: '#7FE3D0', screens: ['pluqo-home', 'pluqo-play', 'pluqo-3-0', 'pluqo-6-6'], sides: ['pluqo-play', 'pluqo-3-0'],
    chips: [['<b>C · E · G</b>', -0.36, -0.28], ['Recording <b>0:14</b>', 0.30, -0.20], ['Pinch to <b>pluck</b>', 0.26, 0.20]] },
  { id: 'quadpace', word: 'RUN', name: 'Quadpace', k: 'Run · lift · Hyrox', h: 'Run live, then race a ghost.', c1: '#0d3d5c', c3: '#061826', acc: '#5EC8FF', screens: ['quadpace-run', 'qp-00060', 'qp-00330', 'qp-00430'], sides: ['qp-00330', 'qp-shot-exercises'], clip: '/img/v2/qp/qp-run.mp4',
    chips: [['<b>5:12</b> /km', 0.30, -0.28], ['Ghost is <b>8 s</b> behind', -0.42, -0.18], ['PR · <b>10K 52:40</b>', 0.28, 0.20]] },
@@ -24,28 +24,83 @@ function build(a) {
     `<div class="phone"><div class="scr">${screen}</div></div>` + (a.clip ? `<div class="clip"><video src="${a.clip}" muted playsinline loop autoplay></video></div>` : '') +
     a.chips.map(c => `<div class="chip">${c[0]}</div>`).join('') + Array.from({ length: 7 }, () => '<i class="spark"></i>').join('');
   stage.appendChild(o); o.querySelectorAll('video').forEach(v => { v.muted = true; v.play().catch(() => {}); });
-  const reel = o.querySelector('.reel'); if (reel) playReel(reel);
-  return o;
+  const reel = o.querySelector('.reel'); if (reel) { o._a = a; playReel(reel, o); }
+  o._L = null; return o;
+}
+// the screens on the back phones never repeat the one on the front phone
+function fixSides(o, shown) {
+  const a = o._a, pool = [...new Set([...a.screens, ...a.sides])], imgs = [...o.querySelectorAll('.side img')], name = i => i.getAttribute('src').split('/').pop().replace('.webp', '');
+  imgs.forEach((im, n) => { if (name(im) !== shown) return; const used = imgs.map(name).concat(shown), alt = pool.find(s => !used.includes(s)); if (!alt) return;
+    im.style.opacity = 0; setTimeout(() => { im.src = IMG(alt); im.style.opacity = 1; }, 250); });
 }
 // tap through the app's screens like a screen recording: a finger tap, then the next screen slides in
-function playReel(reel) {
-  const imgs = [...reel.querySelectorAll('img')], tap = reel.querySelector('.tap'); let n = 0;
+function playReel(reel, o) {
+  const imgs = [...reel.querySelectorAll('img')], tap = reel.querySelector('.tap'), names = o._a.screens; let n = 0; fixSides(o, names[0]);
   const spots = [[.78, .9], [.5, .55], [.25, .9], [.7, .35]];
   if (RM) return;
   reel._t = setInterval(() => {
     const [x, y] = spots[n % spots.length]; tap.style.left = x * 100 + '%'; tap.style.top = y * 100 + '%'; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go');
-    setTimeout(() => { const a = imgs[n % imgs.length], b = imgs[(n + 1) % imgs.length]; a.className = 'out'; b.className = 'in'; n++; setTimeout(() => { a.className = ''; b.className = 'on'; }, 560); }, 330);
+    setTimeout(() => { const a = imgs[n % imgs.length], b = imgs[(n + 1) % imgs.length]; a.className = 'out'; b.className = 'in'; n++; fixSides(o, names[n % names.length]); setTimeout(() => { a.className = ''; b.className = 'on'; }, 560); }, 330);
   }, 1500);
 }
 const W = () => Math.min(innerWidth, 1400), port = () => innerHeight > innerWidth;
+/* Layout: the phone is scaled to fit between the menu and the text/arrows, and every floating card gets a free spot
+   next to the phone that never covers the text, the app list, the arrows or another card (or is left out if none fits). */
+let FIT = null;
+const off = e => { let x = 0, y = 0; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y }; };
+const box = e => { const p = off(e); return { l: p.x, t: p.y, r: p.x + e.offsetWidth, b: p.y + e.offsetHeight }; };
+const hit = (a, b, pad = 8) => a.l < b.r + pad && a.r > b.l - pad && a.t < b.b + pad && a.b > b.t - pad;
+function obstacles() {
+  const z = root.querySelector('.zin'), zs = z.getBoundingClientRect().width / (z.offsetWidth || 1) || 1, list = [];
+  root.querySelectorAll('#copy > *').forEach(c => { const p = off(c), r = document.createRange(); r.selectNodeContents(c); const rs = [...r.getClientRects()].filter(x => x.width > 2);
+    const w = c.tagName === 'A' ? c.offsetWidth : Math.min(c.offsetWidth, rs.length ? Math.max(...rs.map(x => x.right)) / zs - Math.min(...rs.map(x => x.left)) / zs : c.offsetWidth);
+    list.push({ l: p.x, t: p.y, r: p.x + w, b: p.y + c.offsetHeight }); });
+  if (port()) { const c = box($('#copy')); list.push({ ...c, block: 1 }); } // on tall screens the text runs the full width under the phone
+  const dots = $('#dots'); if (getComputedStyle(dots).display !== 'none') list.push(box(dots));
+  root.querySelectorAll('.arrow').forEach(a => list.push(box(a)));
+  return list;
+}
+function fit() {
+  const o = stage.querySelector('.obj'); if (!o) return;
+  stage.style.top = ''; stage.style.transform = '';
+  const W0 = root.offsetWidth, H0 = root.offsetHeight, st = off(stage), ph = o.querySelector('.phone'), obs = obstacles();
+  const pl = st.x + ph.offsetLeft, pr = pl + ph.offsetWidth, pt = ph.offsetTop, h = ph.offsetHeight;
+  const nav = document.querySelector('.nav, header'), topLim = Math.max(70, nav ? nav.getBoundingClientRect().bottom + 10 : 70, H0 * .07);
+  let bot = H0 - 12; obs.forEach(b => { if (b.r > pl - 10 && b.l < pr + 10 && b.t > H0 * .4) bot = Math.min(bot, b.t - 16); });
+  const k = Math.max(.45, Math.min(1, (bot - topLim) / h)); let sy = st.y;
+  if (k < 1) sy = topLim - k * pt; else { if (sy + pt < topLim) sy = topLim - pt; if (sy + pt + h > bot) sy = bot - pt - h; }
+  stage.style.top = sy + 'px'; stage.style.transform = `scale(${k})`;
+  FIT = { k, sx: st.x, sy, W: W0, H: H0, topLim, obs, P: { l: st.x + k * ph.offsetLeft, r: st.x + k * (ph.offsetLeft + ph.offsetWidth), t: sy + k * pt, b: sy + k * (pt + h) } };
+  root.querySelectorAll('.obj').forEach(x => { x._L = null; });
+}
+function spots(o, a) {
+  if (!FIT) fit(); const { P, W: W0, H: H0, topLim, obs } = FIT, ph = P.b - P.t, narrow = W0 < 600, allow = narrow ? .55 : .35, placed = [];
+  // Quadpace's running clip goes first, low beside the phone, wherever it covers no text
+  const clip = o.querySelector('.clip'); o._C = null;
+  if (clip) { const k = FIT.k, cw = clip.offsetWidth * k, chh = clip.offsetHeight * k;
+    for (const [fx, fy] of [[-.8, .55], [-.8, .3], [-.2, .62], [-.8, .75]]) { const x = fx < -.5 ? P.l - .8 * cw : P.r - .2 * cw, y = P.t + ph * fy, b = { l: x, t: y, r: x + cw, b: y + chh };
+      if (x < 10 || b.r > W0 - 10 || b.b > H0 - 10 || obs.some(q => hit(b, q))) continue; o._C = { x, y }; placed.push(b); break; } }
+  return [...o.querySelectorAll('.chip')].map((c, n) => {
+    const ch = a.chips[n], cw = c.offsetWidth, chh = c.offsetHeight, pref = ch[1] >= 0 ? 1 : -1, fy = Math.max(.04, Math.min(.85, .15 + (ch[2] + .3) * 1.1));
+    for (const side of [pref, -pref]) for (const dy of [0, .1, -.1, .2, -.2, .3, -.3, .45, -.45]) for (const f of [.25, -.05, allow]) {
+      const x = side > 0 ? P.r - f * cw : P.l - (1 - f) * cw, y = P.t + ph * Math.max(0, Math.min(.92, fy + dy)) - chh / 2, b = { l: x, t: y, r: x + cw, b: y + chh };
+      if (x < 10 || b.r > W0 - 10 || y < topLim || b.b > H0 - 10 || obs.some(q => hit(b, q)) || placed.some(q => hit(b, q, 10))) continue;
+      placed.push(b); return { x, y, cw, chh }; }
+    return null; });
+}
+addEventListener('resize', () => { requestAnimationFrame(fit); });
 function place(o, a, t, dir) {
   const e = 1 - t, w = W(), ph = o.querySelector('.phone'), sides = o.querySelectorAll('.side'), chips = o.querySelectorAll('.chip'), sp = o.querySelectorAll('.spark'), now = performance.now() / 1000, clip = o.querySelector('.clip');
   ph.style.transform = `translate3d(${dir * e * w * 0.8}px, ${e * 40}px, 0) rotateY(${dir * e * -55}deg) rotateZ(${dir * e * 18 - 3 + Math.sin(now * .8) * 1.2}deg) scale(${0.8 + 0.2 * t})`; ph.style.opacity = Math.min(1, t * 1.6);
   sides.forEach((s, n) => { const sx = (n ? 1 : -1) * (port() ? w * .25 : w * .17);
-    s.style.transform = `translate3d(${sx + dir * e * w * (0.95 + n * .2)}px, ${(port() ? -w * .22 : -w * .18) + Math.sin(now * .9 + n) * 6 + e * 60}px, 0) rotateZ(${(n ? 9 : -9) + dir * e * 30}deg) scale(${0.85 + .15 * t})`; s.style.opacity = Math.min(.9, t * 1.4); });
-  if (clip) { clip.style.transform = `translate3d(${(port() ? -w * .30 : -w * .27) + dir * e * w * 1.2}px, ${(port() ? w * .10 : w * .08) + Math.sin(now * 1.1) * 6}px, 0) rotateZ(-6deg)`; clip.style.opacity = Math.max(0, t * 2 - .8); }
-  // floating cards stay inside the screen, whatever its width
-  chips.forEach((c, n) => { const ch = a.chips[n], cw = c.offsetWidth || 160, x = Math.max(-innerWidth / 2 + 10, Math.min(innerWidth / 2 - cw - 10, ch[1] * w * (port() ? .85 : 1))); c.style.transform = `translate3d(${x + dir * e * w * (1.1 + n * .15)}px, ${ch[2] * w * (port() ? .62 : .55) + Math.sin(now * 1.1 + n * 2) * 5}px, 0) scale(${.7 + .3 * t})`; c.style.opacity = Math.max(0, t * 2 - .6 - n * .15); });
+    s.style.transform = `translate3d(${(sx + dir * e * w * (0.95 + n * .2)) * 1.13}px, ${((port() ? -w * .22 : -w * .18) + Math.sin(now * .9 + n) * 6 + e * 60) * 1.13}px, -180px) rotateZ(${(n ? 9 : -9) + dir * e * 30}deg) scale(${(0.85 + .15 * t) * 1.13})`; s.style.opacity = Math.min(.9, t * 1.4); });
+  if (!o._L) o._L = spots(o, a); const F = FIT;
+  if (clip) { const C = o._C; if (!C) clip.style.opacity = 0; else { clip.style.transform = `translate3d(${(C.x - F.sx) / F.k + dir * e * w * 1.2}px, ${(C.y - F.sy) / F.k + Math.sin(now * 1.1) * 6}px, 0) rotateZ(-6deg)`; clip.style.opacity = Math.max(0, t * 2 - .8); } }
+  // floating cards sit in their free spots (see spots); a card with no free spot stays hidden
+  chips.forEach((c, n) => { const L = o._L[n]; if (!L) { c.style.opacity = 0; return; }
+    // 140px nearer than the phones, so a card always sits on top of them; .9 undoes the perspective so it lands where spots() put it
+    const tx = ((L.x + L.cw / 2 - F.sx) / F.k + dir * e * w * (1.1 + n * .15)) * .9 - L.cw / 2, ty = ((L.y + L.chh / 2 - F.sy) / F.k + Math.sin(now * 1.1 + n * 2) * 5) * .9 - L.chh / 2;
+    c.style.transform = `translate3d(${tx}px, ${ty}px, 140px) scale(${(.7 + .3 * t) / F.k * .9})`; c.style.opacity = Math.max(0, t * 2 - .6 - n * .15); });
   sp.forEach((s, n) => { const ang = n * 0.9 + now * 0.25, rr = w * (0.2 + (n % 3) * 0.06); s.style.transform = `translate3d(${Math.cos(ang) * rr + dir * e * w}px, ${Math.sin(ang) * rr * .45 - w * .05}px, 0)`; s.style.opacity = t * (.4 + (n % 3) * .2); });
   o.querySelector('.ring').style.transform = `scale(${.6 + .4 * t}) rotate(${now * 6}deg)`; o.querySelector('.ring').style.opacity = t; o.querySelector('.plate').style.opacity = t;
 }
@@ -63,7 +118,7 @@ function go(k, dir) {
   if (busy || (k === i && cur)) return; dir = dir || (k > i ? 1 : -1); busy = true;
   if (out) { kill(out); out.remove(); } const first = !cur;
   if (cur) { out = cur; outA = A[i]; outT = 1; outDir = -dir; }
-  i = (k + A.length) % A.length; cur = build(A[i]); curT = 0; inDir = dir; theme(A[i]); text(A[i], first);
+  i = (k + A.length) % A.length; cur = build(A[i]); curT = 0; inDir = dir; theme(A[i]); text(A[i], first); fit();
   setTimeout(() => busy = false, 900); restart();
 }
 const kill = o => { const r = o.querySelector('.reel'); if (r) clearInterval(r._t); o.querySelectorAll('video').forEach(v => v.pause()); };
@@ -75,7 +130,8 @@ let last = performance.now();
   if (out) { outT = RM ? 0 : Math.max(0, outT - dt / 0.6); place(out, outA, easeIn(outT), outDir); if (outT <= 0) { kill(out); out.remove(); out = null; } }
   requestAnimationFrame(loop);
 })(last);
-function restart() { clearInterval(timer); if (!RM) timer = setInterval(() => go(i + 1, 1), 6000); }
+// moves on by itself every 6 s, but not while an app's page is open on top or the carousel is off screen
+function restart() { clearInterval(timer); if (!RM) timer = setInterval(() => { if (document.documentElement.classList.contains('av-open') || document.hidden || parseFloat(getComputedStyle(root).opacity) < .5) return; go(i + 1, 1); }, 6000); }
 $('#next').onclick = () => go(i + 1, 1); $('#prev').onclick = () => go(i - 1, -1);
 let sx = null; root.addEventListener('pointerdown', e => { sx = e.clientX; }); root.addEventListener('pointerup', e => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(i + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
 window.czStart = () => go(0, 1);
