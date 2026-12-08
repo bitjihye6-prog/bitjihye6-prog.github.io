@@ -31,23 +31,37 @@ const textEnd = el => { const r = document.createRange(); r.selectNodeContents(e
 function spot(w) {
   const vw = innerWidth, vh = innerHeight, dw = 84 * S(), dh = 92 * S(), corner = { x: vw - dw - Math.max(14, vw * .02), y: vh - dh - Math.max(14, vh * .02) };
   let p = corner;
-  if (w === 'cz') { const h = cz.querySelector('#copy h2'); if (h) { const r = textEnd(h); p = { x: r.right + 18, y: r.bottom - dh + 6 }; } }
+  if (w === 'cz') { const L = czSpot(dw, dh); if (L) p = L; }
   else if (w === 'app-index' || w === 'privacy' || w === 'tools') { const h = document.querySelector('#' + w + ' h2'); if (h) { const r = textEnd(h); p = { x: r.right + 14, y: r.bottom - dh + 4 }; } }
   else if (w === 'get') { const q = document.querySelector('#get .qr-card'); if (q) { const r = q.getBoundingClientRect(); p = { x: r.right - dw - 8, y: r.top - dh + 10 }; } }
   else if (w === 'end' || w === 'bottom') { const f = document.querySelector('.foot'); if (f) { const r = f.getBoundingClientRect(); p = { x: vw - dw - 24, y: Math.min(corner.y, r.top - dh + 8) }; } }
   return { x: Math.max(8, Math.min(vw - dw - 8, p.x)), y: Math.max(70, Math.min(vh - dh - 8, p.y)) };
 }
+// On the app carousel Drip keeps out of the way: under the text on the left (wide screens), or in the bottom corner
+// (tall screens). He only talks there when his bubble fits between him and the arrows, so it never covers the apps.
+const bubble = W.querySelector('.drip-say'), wide = () => cz && getComputedStyle(cz.querySelector('#dots')).display !== 'none';
+let czRoom = 0;
+function czSpot(dw, dh) {
+  const vh = innerHeight, arrow = cz.querySelector('.arrow.l'), ar = arrow ? arrow.getBoundingClientRect() : { left: innerWidth / 2 - 58 };
+  if (!wide()) { czRoom = 0; return null; }
+  const c = cz.querySelector('#copy').getBoundingClientRect(), y = vh - dh * .72 - 6;
+  czRoom = ar.left - (c.left + 70 * S()) - 14; return { x: c.left - 6, y: Math.max(c.bottom + 2, y) };
+}
+const czTalk = (m, t, ms) => { if (czRoom >= 150) { bubble.style.maxWidth = Math.min(280, czRoom) + 'px'; d.set(m, t, ms); } else { bubble.classList.remove('on'); d.set(m, '', 0); } };
 let raf = 0;
-function place() { raf = 0; const p = spot(last); W.style.transform = `translate3d(${p.x}px,${p.y}px,0) scale(${S()})`;
-  const side = ['cz', 'app-index', 'privacy', 'tools'].includes(last) && p.x + 84 * S() + 280 < innerWidth;
+function place() { raf = 0; const p = spot(last), sm = last === 'cz' && wide() ? .72 : 1; W.style.transform = `translate3d(${p.x}px,${p.y}px,0) scale(${S() * sm})`; W.style.transformOrigin = '0 0';
+  if (last !== 'cz') bubble.style.maxWidth = '';
+  const side = (last === 'cz' && czRoom >= 150) || (['app-index', 'privacy', 'tools'].includes(last) && p.x + 84 * S() + 280 < innerWidth);
   W.classList.toggle('say-side', side); W.classList.toggle('say-left', !side && p.x > innerWidth * .55); W.classList.toggle('say-below', !side && p.y < 200); }
 if (MODE === 'move') { W.classList.add('move'); place(); addEventListener('resize', () => raf || (raf = requestAnimationFrame(place))); }
 
-addEventListener('scroll', () => { const w = where();
+// the carousel fades in after the last scroll event, so look again now and then too
+const check = () => { const w = where();
   if (MODE === 'move' && !raf) raf = requestAnimationFrame(place);
   if (w && w !== last) { last = w; const [m, t] = LINES[w];
-    d.set(m, t, 4200); if (w === 'bottom') d.burst(); if (MODE === 'move') place(); }
-  else if (!w && last && MODE === 'move') { last = null; place(); } }, { passive: true });
+    if (MODE === 'move') place(); if (w === 'cz') czTalk(m, t, 4200); else d.set(m, t, 4200); if (w === 'bottom') d.burst(); if (MODE === 'move') place(); }
+  else if (!w && last && MODE === 'move') { last = null; place(); } };
+addEventListener('scroll', check, { passive: true }); setInterval(() => { if (!document.hidden) { check(); if (last === 'cz' && MODE === 'move' && !raf) raf = requestAnimationFrame(place); } }, 700);
 // when the carousel changes app, Drip names it
 const name = cz && cz.querySelector('#copy');
-if (name) new MutationObserver(() => { const h = name.querySelector('h2'); if (h && last === 'cz') d.say('That’s ' + h.textContent + '!', 2200); }).observe(name, { childList: true });
+if (name) new MutationObserver(() => { const h = name.querySelector('h2'); if (h && last === 'cz' && czRoom >= 150) { bubble.style.maxWidth = Math.min(280, czRoom) + 'px'; d.say('That’s ' + h.textContent + '!', 2200); } }).observe(name, { childList: true });
