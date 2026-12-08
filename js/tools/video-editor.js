@@ -421,7 +421,8 @@ async function openExport() {
     try { const r = await exportVideo(P, { ...opts, signal: ab.signal, onTick: p => { bar.style.width = Math.round(p * 100) + '%'; }, onStage: s => say(s) });
       say('Done! ' + r.w + ' × ' + r.h + ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB'); const v = el('video', 'v-out', res); v.controls = true; v.playsInline = true; v.src = URL.createObjectURL(r.blob);
       const name = 'drakiverse-video-' + new Date().toISOString().slice(0, 10) + '.' + r.ext, row = el('div', 'v-row', res), dl = el('button', 'btn', row, 'Save to device'); dl.type = 'button'; dl.addEventListener('click', () => download(r.blob, name));
-      const f = new File([r.blob], name, { type: r.blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { const sh = el('button', 'btn ghost', row, 'Share'); sh.type = 'button'; sh.addEventListener('click', () => navigator.share({ files: [f] }).catch(() => {})); } }
+      const f = new File([r.blob], name, { type: r.blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { const sh = el('button', 'btn ghost', row, 'Share'); sh.type = 'button'; sh.addEventListener('click', () => navigator.share({ files: [f] }).catch(() => {})); }
+      requestAnimationFrame(() => res.scrollIntoView({ behavior: 'smooth', block: 'nearest' })); }
     catch (e) { say(e.message === 'stopped' ? 'Stopped.' : (e.message || 'Sorry, the video couldn’t be made.'), e.message !== 'stopped'); }
     ab = null; go.textContent = 'Make my video'; prog.hidden = true; bar.style.width = '0'; });
 }

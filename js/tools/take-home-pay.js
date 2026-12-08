@@ -27,18 +27,20 @@ const CA_PROV = {
   ON: [B([0, 53891, 107785, 150000, 220000], [.0505, .0915, .1116, .1216, .1316]), 12989], PE: [B([0, 33928, 65820, 106890, 142520, 200000], [.095, .1347, .166, .1762, .19, .20]), 15000],
   SK: [B([0, 54532, 155805], [.105, .125, .145]), 20381], YT: [B([0, 58523, 117045, 181440, 500000], [.064, .09, .109, .128, .15]), null],
 };
+const QC_B = B([0, 54345, 108680, 132245], [.14, .19, .24, .2575]);
 const caBPA = inc => inc <= 181440 ? 16452 : inc >= 258482 ? 14829 : 16452 - (inc - 181440) / (258482 - 181440) * 1623;
 function canada(inc, o) {
   const p = o.reg, qc = p === 'QC', pens = clamp0(Math.min(inc, 74600) - 3500), cpp1 = pens * (qc ? .063 : .0595), cpp2 = clamp0(Math.min(inc, 85000) - 74600) * .04;
   const base = pens * (qc ? .053 : .0495), enh = cpp1 - base + cpp2, ei = Math.min(inc, 68900) * (qc ? .013 : .0163), qpip = qc ? Math.min(inc, 103000) * .0043 : 0, taxable = inc - enh;
   let fed = clamp0(tax(CA_FED, taxable) - .14 * (caBPA(taxable) + Math.min(1501, inc) + base + ei + qpip)); if (qc) fed *= 1 - .165;
   const rows = [['Federal income tax', fed]];
-  if (qc) rows.push(['Quebec income tax (not included)', 0]);
+  // Quebec 2026 (Revenu Québec): 14/19/24/25.75 %, basic personal amount 18,952 at 14 %, deduction for workers (6 %, up to 1,450); enhanced QPP is deductible
+  if (qc) rows.push(['Quebec income tax', clamp0(tax(QC_B, clamp0(taxable - Math.min(1450, inc * .06))) - .14 * 18952)]);
   else { const [b, bpa] = CA_PROV[p]; let pr = clamp0(tax(b, taxable) - b.r[0] * ((bpa ?? caBPA(taxable)) + base + ei));
     if (p === 'ON') { pr += clamp0(pr - 5818) * .2 + clamp0(pr - 7446) * .36; const t = taxable; pr += t <= 20000 ? 0 : t <= 36000 ? Math.min(300, (t - 20000) * .06) : t <= 48000 ? Math.min(450, 300 + (t - 36000) * .06) : t <= 72000 ? Math.min(600, 450 + (t - 48000) * .25) : t <= 200000 ? Math.min(750, 600 + (t - 72000) * .25) : Math.min(900, 750 + (t - 200000) * .25); }
     rows.push(['Provincial income tax' + (p === 'ON' ? ' and health premium' : ''), pr]); }
   rows.push([qc ? 'QPP' : 'CPP', cpp1 + cpp2], ['EI', ei]); if (qc) rows.push(['QPIP', qpip]);
-  return { rows, note: qc ? 'Quebec income tax is filed with Revenu Québec and isn’t included, so your real take-home pay will be lower.' : '' };
+  return { rows, note: qc ? 'Quebec income tax is worked out with the basic personal amount and the deduction for workers only; other Quebec credits can lower it.' : '' };
 }
 // ── United States (federal + FICA; state as a rough %) ──
 const US = { s: [B([0, 12400, 50400, 105700, 201775, 256225, 640600], [.10, .12, .22, .24, .32, .35, .37]), 16100, 200000], m: [B([0, 24800, 100800, 211400, 403550, 512450, 768700], [.10, .12, .22, .24, .32, .35, .37]), 32200, 250000], h: [B([0, 17700, 67450, 105700, 201750, 256200, 640600], [.10, .12, .22, .24, .32, .35, .37]), 24150, 200000] };
@@ -130,7 +132,7 @@ function setup() {
   m.hidden = !m.children.length; $('#hrs').value = c.hrs; $('#amt').value = DEF[$('#cty').value]; calc();
 }
 function calc() {
-  const k = $('#cty').value, c = C[k], amt = num($('#amt').value), per = $('#per').value, hrs = num($('#hrs').value) || c.hrs, out = $('#out'); out.textContent = '';
+  const k = $('#cty').value, c = C[k], amt = Math.min(1e10, num($('#amt').value)), per = $('#per').value, hrs = num($('#hrs').value) || c.hrs, out = $('#out'); out.textContent = '';
   const inc = { y: 1, m: 12, b: 26, w: 52, h: hrs * 52 }[per] * amt;
   if (!(inc > 0)) { el('p', 'note', out, 'Type your pay.'); return; }
   const o = { reg: $('#reg')?.value, fs: $('#fs')?.value, st: num($('#st')?.value), ks: +($('#ks')?.value || 0), cpf: $('#cpf') ? $('#cpf').value === 'y' : true, nat: $('#nat')?.value === 'y' };

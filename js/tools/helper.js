@@ -105,7 +105,7 @@ export function makeDrip(host, opts = {}) {
       if (mood === 'wow') { bob = Math.sin(t * 8) * 1.5 - 4; }
     }
     rig.setAttribute('transform', `translate(${60 + shake} ${120 + bob}) rotate(${tilt}) scale(${2 - squash} ${squash}) translate(-60 -120)`);
-    shadow.setAttribute('rx', 30 - Math.max(0, -bob) * .8);
+    shadow.setAttribute('rx', Math.max(4, 30 - Math.max(0, -bob) * .8));
     // eyes look around a little, and toward the work when busy
     if (mood === 'work') lookT = { x: Math.sin(t * 2.4) * 4, y: 2 };
     look.x += (lookT.x - look.x) * .15; look.y += (lookT.y - look.y) * .15;

@@ -226,3 +226,10 @@ html.por .ecap{left:56px;right:56px;bottom:70px;font-size:19px}
 .av-vid{margin:0}.av-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#0b0f0a;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .av-vid figcaption{margin-top:10px;font:500 13px var(--t);letter-spacing:.4px;color:rgba(238,242,246,.7)}
 @media (max-width:700px){.av-vids{grid-template-columns:1fr;gap:14px}}
+
+/* readability and small-screen fixes (Dec 8) */
+.promise p,.promise h3,.promise h4,.promise li,.promise small{text-shadow:0 0 6px #05070d,0 0 14px #05070d,0 0 22px #05070d}
+html.por .hcue{display:none}
+/* the menu is centred with left:50%, which would squeeze it into half the screen; let it be as wide as its contents */
+.nav{width:max-content;max-width:calc(100vw - 20px)}
+@media (max-width:400px){.nav .b{font-size:13px;gap:6px;margin-right:6px}.nav .cta{padding:7px 10px;font-size:13px}.nav{gap:10px}}

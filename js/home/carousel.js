@@ -130,7 +130,8 @@ let last = performance.now();
   if (out) { outT = RM ? 0 : Math.max(0, outT - dt / 0.6); place(out, outA, easeIn(outT), outDir); if (outT <= 0) { kill(out); out.remove(); out = null; } }
   requestAnimationFrame(loop);
 })(last);
-function restart() { clearInterval(timer); if (!RM) timer = setInterval(() => go(i + 1, 1), 6000); }
+// moves on by itself every 6 s, but not while an app's page is open on top or the carousel is off screen
+function restart() { clearInterval(timer); if (!RM) timer = setInterval(() => { if (document.documentElement.classList.contains('av-open') || document.hidden || parseFloat(getComputedStyle(root).opacity) < .5) return; go(i + 1, 1); }, 6000); }
 $('#next').onclick = () => go(i + 1, 1); $('#prev').onclick = () => go(i - 1, -1);
 let sx = null; root.addEventListener('pointerdown', e => { sx = e.clientX; }); root.addEventListener('pointerup', e => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(i + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
 window.czStart = () => go(0, 1);

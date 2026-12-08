@@ -286,3 +286,6 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .std-tl{position:relative;flex:1;min-width:0;padding:0 6px}.std-tl input{width:100%}
 .std-keys{position:relative;height:12px;margin:0 8px}.std-keys .kf{position:absolute;top:0;width:11px;height:11px;margin-left:-5px;padding:0;border:1px solid #04161c;background:#FFE14D;transform:rotate(45deg);cursor:pointer}.std-keys .kf.cam{background:#7FE3D0}
 .v-row.wrap{flex-wrap:wrap}.hf{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.5;color:var(--mute)}
+@media (max-width:560px){.pills{padding-right:86px}}
+@media (max-width:480px){#std #s-m0,#std #s-m1,#std #s-m2{display:none}#std .ved-top .v-ib{min-width:36px;height:38px}}
+.std-stage{height:clamp(240px,calc(100svh - 360px),640px)}

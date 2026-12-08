@@ -23,3 +23,4 @@
 .drip.home.move.say-below .drip-say{bottom:auto;top:100px}
 .drip.home.move.say-side .drip-say{left:96px;right:auto;bottom:22px;top:auto;border-radius:16px 16px 16px 4px}
 @media (prefers-reduced-motion:reduce){.drip.home.move{transition:none}}
+.drip.home.gone{opacity:0;pointer-events:none;transition:opacity .4s}
