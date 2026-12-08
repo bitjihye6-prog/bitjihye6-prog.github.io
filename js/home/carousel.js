@@ -1,9 +1,6 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
+// Experiment: Lastly and Renvo are shown by the scroll scenes after the carousel, so the carousel has the other four
 const A = [
- { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
-   chips: [['<b>Hydro</b> $84 · due Friday', -0.40, -0.30], ['Passport expires in <b>58 days</b>', 0.30, -0.22], ['Rent <b>paid</b> ✓', 0.26, 0.20]] },
- { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#123a7a', c3: '#08142e', acc: '#5EC8FF', video: '/renvo/img/scan-demo.mp4', sides: ['renvo-finder', 'renvo-saved'],
-   chips: [['Netflix renews in <b>3 days</b>', 0.30, -0.28], ['<b>$816</b> a year on subscriptions', -0.42, -0.18], ['Gym <b>cancelled</b> · saved $520', 0.26, 0.20]] },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
