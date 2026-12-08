@@ -40,7 +40,8 @@ gizmo.addEventListener('dragging-changed', e => { orbit.enabled = !e.value; if (
 gizmo.addEventListener('objectChange', () => readBack(true));
 const holders = new Map(), assets = { models: new Map(), tex: new Map(), files: new Map(),
   model: id => assets.models.get(id), tex: id => (assets.tex.get(id) || {}).t || null, aspect: id => (assets.tex.get(id) || {}).a || 1 };
-function size() { const r = stage.getBoundingClientRect(), w = Math.max(2, r.width), h = Math.max(2, r.height); renderer.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; ed.aspect = w / h; ed.updateProjectionMatrix(); }
+let exporting = false; // while true, only the exporter draws on the canvas
+function size() { if (exporting) return; const r = stage.getBoundingClientRect(), w = Math.max(2, r.width), h = Math.max(2, r.height); renderer.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; ed.aspect = w / h; ed.updateProjectionMatrix(); }
 new ResizeObserver(size).observe(stage); size();
 const RATIO = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1, '4:5': .8 };
 function world() {
@@ -63,10 +64,14 @@ function render() {
   else renderer.render(scene, ed);
 }
 let p0 = 0, t0 = 0;
-(function loop() { requestAnimationFrame(loop); if (playing) { t = t0 + (performance.now() - p0) / 1000; if (t >= S.dur) { t = S.dur; playing = false; syncPlay(); } $('#s-t').value = t; showTime(); } orbit.update(); frame(t); render(); })();
+(function loop() { requestAnimationFrame(loop); if (playing) { t = t0 + (performance.now() - p0) / 1000; if (t >= S.dur) { t = S.dur; playing = false; syncPlay(); } $('#s-t').value = t; showTime(); } orbit.update(); if (!exporting) { frame(t); render(); } })();
 
 // ── objects ──
-async function rebuild(d) { const old = holders.get(d.id); if (old) { if (gizmo.object === old) gizmo.detach(); scene.remove(old); dispose(old); } const h = await build(d, assets); holders.set(d.id, h); scene.add(h); apply(h, d, t); return h; }
+const gen = new Map(); // only the newest rebuild of an object lands, so quick typing never leaves ghost copies
+async function rebuild(d) { const g = (gen.get(d.id) || 0) + 1; gen.set(d.id, g); const h = await build(d, assets);
+  if (gen.get(d.id) !== g || !find(d.id)) { dispose(h); return holders.get(d.id) || h; }
+  const old = holders.get(d.id); if (old) { const was = gizmo.object === old; if (was) gizmo.detach(); scene.remove(old); dispose(old); if (was) { scene.add(h); gizmo.attach(h); } }
+  holders.set(d.id, h); scene.add(h); apply(h, d, t); return h; }
 async function rebuildAll() { holders.forEach(h => { scene.remove(h); dispose(h); }); holders.clear(); gizmo.detach(); for (const d of S.objs) await rebuild(d); world(); }
 function dispose(h) { h.traverse(o => { if (o.geometry && !o.userData.shared) o.geometry.dispose(); }); }
 const find = id => S.objs.find(o => o.id === id);
@@ -112,19 +117,19 @@ function setMode(m) { gizmo.setMode(m); renderTools(); }
 function dropToFloor(d) { const h = holders.get(d.id); if (!h) return; const b = new THREE.Box3().setFromObject(h); h.position.y -= b.min.y; selId = d.id; readBack(); commit(); }
 
 function openShapes() { const b = openSheet('Shapes'); const g = el('div', 'v-grid', b); Object.entries(SHAPES).forEach(([k, n]) => { const x = el('button', 'v-ch', g, n); x.type = 'button'; x.addEventListener('click', () => add(k)); }); }
-function openLook(d) { const b = openSheet('Look'); const re = () => rebuild(d).then(() => gizmo.attach(holders.get(d.id)));
+function openLook(d) { const b = openSheet('Look'); const re = () => rebuild(d);
   colors(b, 'Colour', d.mat.color, c => { d.mat.color = c; re(); }); choices(b, FINISH, d.mat.finish, k => { d.mat.finish = k; re(); });
   slider(b, 'Glow', d.mat.glow || 0, 0, 1, .05, v => { d.mat.glow = v; re(); }, v => Math.round(v * 100) + '%'); slider(b, 'See-through', 1 - (d.mat.opacity ?? 1), 0, .9, .05, v => { d.mat.opacity = 1 - v; re(); }, v => Math.round(v * 100) + '%');
   if (d.type === 'model') { const l = el('label', 'v-tg', b), i = el('input', '', l); i.type = 'checkbox'; i.checked = !!d.recolor; el('span', '', l, 'Use this colour instead of the model’s own'); i.addEventListener('change', () => { d.recolor = i.checked; re(); commit(); }); } }
-function openText(d) { const b = openSheet('3D text'); const i = el('input', '', b); i.type = 'text'; i.maxLength = 40; i.value = d.text.str; let tm = 0; i.addEventListener('input', () => { d.text.str = i.value.slice(0, 40); clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => gizmo.attach(h)), 200); }); i.addEventListener('change', commit);
-  const fg = el('div', 'v-grid', b); Object.keys(fonts3d).forEach(f => { const x = el('button', 'v-ch' + (d.text.font === f ? ' on' : ''), fg, f); x.type = 'button'; x.addEventListener('click', () => { d.text.font = f; fg.querySelectorAll('.v-ch').forEach(y => y.classList.toggle('on', y === x)); rebuild(d).then(h => gizmo.attach(h)); commit(); }); });
-  slider(b, 'Depth', d.text.depth, .02, 1.5, .02, v => { d.text.depth = v; clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => gizmo.attach(h)), 150); }); slider(b, 'Rounded edges', d.text.bevel, 0, .12, .005, v => { d.text.bevel = v; clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => gizmo.attach(h)), 150); }); }
+function openText(d) { const b = openSheet('3D text'); const i = el('input', '', b); i.type = 'text'; i.maxLength = 40; i.value = d.text.str; let tm = 0; i.addEventListener('input', () => { d.text.str = i.value.slice(0, 40); clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => { if (selId === d.id && h.parent) gizmo.attach(h); }), 200); }); i.addEventListener('change', commit);
+  const fg = el('div', 'v-grid', b); Object.keys(fonts3d).forEach(f => { const x = el('button', 'v-ch' + (d.text.font === f ? ' on' : ''), fg, f); x.type = 'button'; x.addEventListener('click', () => { d.text.font = f; fg.querySelectorAll('.v-ch').forEach(y => y.classList.toggle('on', y === x)); rebuild(d).then(h => { if (selId === d.id && h.parent) gizmo.attach(h); }); commit(); }); });
+  slider(b, 'Depth', d.text.depth, .02, 1.5, .02, v => { d.text.depth = v; clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => { if (selId === d.id && h.parent) gizmo.attach(h); }), 150); }); slider(b, 'Rounded edges', d.text.bevel, 0, .12, .005, v => { d.text.bevel = v; clearTimeout(tm); tm = setTimeout(() => rebuild(d).then(h => { if (selId === d.id && h.parent) gizmo.attach(h); }), 150); }); }
 function openPose(d) { const b = openSheet('Pose'); choices(b, Object.fromEntries(Object.keys(POSES).map(k => [k, k[0].toUpperCase() + k.slice(1).replace('tpose', 'T-pose')])), d.pose, k => { d.pose = k; d.joints = {}; openPose(d); });
   el('h4', '', b, 'Fine-tune'); d.joints = d.joints || {}; const base = POSES[d.pose] || {};
   Object.entries(JOINT_NAMES).forEach(([j, n]) => { const cur = d.joints[j] || base[j] || [0, 0, 0], axis = /Sh/.test(j) ? 2 : 0; slider(b, n + (axis === 2 ? ' (out)' : ' (forward)'), cur[axis] * (axis === 2 && j[0] === 'r' ? -1 : 1) * (axis === 0 ? -1 : 1), -180, 180, 1, v => { const c = [...cur]; c[axis] = v * (axis === 2 && j[0] === 'r' ? -1 : 1) * (axis === 0 ? -1 : 1); d.joints[j] = c; cur[axis] = c[axis]; }, v => v + '°'); }); }
 function openAction(d) { const b = openSheet('Action'); choices(b, ACTIONS, d.action || 'none', k => { d.action = k === 'none' ? null : k; if (!playing) { t0 = 0; t = 0; playing = true; p0 = performance.now(); syncPlay(); } });
   slider(b, 'Speed', d.speed || 1, .3, 2.5, .05, v => { d.speed = v; }, v => v.toFixed(2) + '×'); el('p', 'note', b, 'Walk and Run move the mannequin forward the way it faces. Turn it with the Turn tool.'); }
-function openLight(d) { const b = openSheet('Light'); const re = () => rebuild(d).then(h => gizmo.attach(h)); choices(b, { point: 'Bulb', spot: 'Spotlight', sun: 'Sun' }, d.light.kind, k => { d.light.kind = k; re(); });
+function openLight(d) { const b = openSheet('Light'); const re = () => rebuild(d).then(h => { if (selId === d.id && h.parent) gizmo.attach(h); }); choices(b, { point: 'Bulb', spot: 'Spotlight', sun: 'Sun' }, d.light.kind, k => { d.light.kind = k; re(); });
   colors(b, 'Colour', d.light.color, c => { d.light.color = c; re(); }); slider(b, 'Brightness', d.light.power, 1, 150, 1, v => { d.light.power = v; re(); }); }
 function openWorld() { const b = openSheet('World'); const W = S.world; el('h4', '', b, 'Sky'); choices(b, Object.fromEntries(Object.entries(SKIES).map(([k, v]) => [k, v[0]])), W.sky, k => { W.sky = k; world(); });
   el('h4', '', b, 'Light'); choices(b, MOODS, W.light, k => { W.light = k; world(); });
@@ -186,7 +191,7 @@ function renderKeys() { const k = $('#s-keys'); k.textContent = ''; const d = fi
 
 // ── export for Higgsfield ──
 $('#s-export').addEventListener('click', openExport);
-function renderAt(w, h, time) { frame(time, true); const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); shot.aspect = w / h; shot.updateProjectionMatrix(); renderer.render(scene, shot); return () => { renderer.setPixelRatio(pr); size(); }; }
+function renderAt(w, h, time) { exporting = true; frame(time, true); const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); shot.aspect = w / h; shot.updateProjectionMatrix(); renderer.render(scene, shot); return () => { exporting = false; renderer.setPixelRatio(pr); size(); }; }
 const pngOf = (w, h, time) => new Promise(res => { const undo = renderAt(w, h, time); cv.toBlob(b => { undo(); res(b); }, 'image/png'); });
 function openExport() { playing = false; syncPlay(); const b = openSheet('Export for Higgsfield'), o = { res: 720, fps: 24 };
   el('h4', '', b, 'Quality'); choices(b, { 720: '720p', 1080: '1080p' }, '720', k => { o.res = +k; }); choices(b, { 24: '24 fps', 30: '30 fps' }, '24', k => { o.fps = +k; });
@@ -196,11 +201,11 @@ function openExport() { playing = false; syncPlay(); const b = openSheet('Export
   const glb = el('button', 'btn ghost sm', b, 'Save the scene as a 3D file (GLB)'); glb.type = 'button'; glb.addEventListener('click', async () => { const g = new THREE.Group(); S.objs.forEach(d => { const h = holders.get(d.id); if (h && d.type !== 'light') { const c = h.clone(true); c.traverse(x => { if (x.userData.editorOnly) x.visible = false; }); g.add(c); } }); download(await exportModel(g, 'glb'), 'scene.glb'); });
   go.addEventListener('click', async () => { go.disabled = true; pr.hidden = false; out.textContent = ''; const [w, h] = dims(o.res), N = Math.round(S.dur * o.fps); say('Rendering…');
     try { const first = await pngOf(w, h, 0), lastF = await pngOf(w, h, S.dur), undo = renderAt(w, h, 0);
-      const r = await encode(cv, w, h, o.fps, N, i => { frame(i / o.fps, true); renderer.render(scene, shot); }, p => { bar.style.width = Math.round(p * 100) + '%'; }); undo(); frame(t);
+      const r = await encode(cv, w, h, o.fps, N, i => { frame(i / o.fps, true); renderer.setViewport(0, 0, w, h); renderer.render(scene, shot); }, p => { bar.style.width = Math.round(p * 100) + '%'; }); undo(); frame(t);
       say('Done! ' + w + ' × ' + h + ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB'); const v = el('video', 'v-out', out); v.src = URL.createObjectURL(r.blob); v.controls = true; v.playsInline = true; v.loop = true;
       const row = el('div', 'v-row wrap', out); [['Video', r.blob, 'scene.' + r.ext], ['Start frame', first, 'start-frame.png'], ['End frame', lastF, 'end-frame.png']].forEach(([n, bl, fn]) => { const x = el('button', 'btn' + (n === 'Video' ? '' : ' ghost'), row, 'Save ' + n.toLowerCase()); x.type = 'button'; x.addEventListener('click', () => download(bl, fn)); });
       const g = el('ol', 'hf', out); ['Open Higgsfield and choose Create → Video.', 'For a shot that starts and ends like yours: upload Start frame and End frame, and describe the style (for example “photoreal, golden light, 35mm film”).', 'To copy the movement: use a feature that takes a reference or motion video, and upload the Video.', 'Your 3D scene sets the layout and camera move; Higgsfield adds the realistic look.'].forEach(s => el('li', '', g, s));
-    } catch (e) { say(e.message || 'The video couldn’t be made.', true); }
+    } catch (e) { exporting = false; size(); say(e.message || 'The video couldn’t be made.', true); }
     go.disabled = false; pr.hidden = true; bar.style.width = '0'; });
 }
 const dims = r => { const a = RATIO[S.ratio] || 16 / 9; return a >= 1 ? [Math.round(r * a / 2) * 2, r] : [r, Math.round(r / a / 2) * 2]; };
