@@ -1,7 +1,8 @@
 /* Drip on the homepage: sits in the corner, says something short about the part of the page you're on,
    waves when tapped, and can be closed for this visit. Nothing is stored. */
 import { makeDrip } from '/js/tools/helper.js';
-const d = makeDrip(document.body, { className: 'home', hello: 'Hi! I’m Drip. Scroll down to meet the apps.' });
+// Drip waits until the apps carousel is behind you, so he never covers the first screens
+const d = makeDrip(document.body, { className: 'home' });
 const x = document.createElement('button'); x.className = 'drip-x'; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Hide Drip');
 document.body.classList.add('drip-home-pad');
 x.addEventListener('click', e => { e.stopPropagation(); d.wrap.remove(); document.body.classList.remove('drip-home-pad'); }); d.wrap.appendChild(x);
@@ -27,6 +28,7 @@ function where() {
 // Drip floats to the part of the page he is talking about.
 const MODE = 'move';
 const W = d.wrap, small = () => innerWidth < 560, S = () => (small() ? .82 : 1);
+W.classList.add('gone');
 // the right end of a heading's text (not the whole block), so Drip can stand next to the words
 const textEnd = el => { const r = document.createRange(); r.selectNodeContents(el); const rs = [...r.getClientRects()].filter(x => x.width > 2); return rs.length ? rs[rs.length - 1] : el.getBoundingClientRect(); };
 // Drip never stands on words: next to a heading when there is room, otherwise at the right end of the small label above it,
@@ -35,7 +37,7 @@ const over = (a, b) => a.x < b.right && a.x + a.w > b.left && a.y < b.bottom && 
 let gone = false, quiet = false; // quiet: no room for his bubble here, so he only smiles
 function spot(w) {
   const vw = innerWidth, vh = innerHeight, dw = 84 * S(), dh = 92 * S(), corner = { x: vw - dw - Math.max(14, vw * .02), y: vh - dh - Math.max(14, vh * .02) };
-  let p = corner; gone = false; quiet = false;
+  let p = corner; gone = !w || w === 'cz'; quiet = false;
   if (w === 'cz') { const L = czSpot(dw, dh); if (L) p = L; }
   else if (w === 'app-index' || w === 'privacy' || w === 'tools' || w === 'get') {
     const sec = document.getElementById(w), h = sec && sec.querySelector('h2');

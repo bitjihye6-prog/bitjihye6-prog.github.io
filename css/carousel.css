@@ -76,11 +76,6 @@
 #cz .scn .st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
 #cz .scn video{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cz .scn .scr{position:absolute;left:0;top:0;width:1080px;height:2340px;max-width:none;transform-origin:0 0;opacity:0;border-radius:90px}
-#cz .scn .sch{position:absolute;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(30px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
-#cz .scn .sch.on{opacity:1;transform:none}
-#cz .scn .sch span{padding:10px 16px;border-radius:999px;font:500 17px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-#cz .scn .sch.lastly{left:770px;top:180px}#cz .scn .sch.lastly span{background:#fff8f0;color:#3a2010}
-#cz .scn .sch.renvo{left:790px;top:200px}#cz .scn .sch.renvo span{background:rgba(16,21,20,.85);color:#c8fff4;border:1px solid rgba(46,230,200,.4)}
 /* light scene (Lastly): dark text */
 #cz.light .copy h2{color:#3b2414}#cz.light .copy p{color:rgba(59,36,20,.82)}#cz.light .copy .k{color:#9a4208}
 #cz.light .copy .b{border-color:rgba(59,36,20,.4);color:#3b2414}
@@ -88,3 +83,10 @@
 #cz.light .arrow{color:#3b2414;border-color:rgba(59,36,20,.35);background:rgba(255,255,255,.25)}
 #cz.light .word span{-webkit-text-stroke-color:rgba(255,255,255,.85)}
 #cz.light .grain{opacity:.25}
+#cz.scene .word{opacity:0;transition:opacity .4s} /* the film has its own picture; the big outline word would sit on its phone */
+/* tall screens: the film fades into the colour above and below it */
+#cz .scn.scn-tall .st::before,#cz .scn.scn-tall .st::after{content:"";position:absolute;left:0;right:0;height:14%;z-index:1;pointer-events:none}
+#cz .scn.scn-tall .st::before{top:-1px;background:linear-gradient(var(--t),transparent)}#cz .scn.scn-tall .st::after{bottom:-1px;background:linear-gradient(transparent,var(--b))}
+
+#cz .scn .chip{left:0;top:0;opacity:0;z-index:2;will-change:transform}
+#cz.light .scn .chip{background:rgba(255,248,240,.92);border-color:rgba(59,36,20,.15);color:#3a2010}#cz.light .scn .chip b{color:#9a4208}

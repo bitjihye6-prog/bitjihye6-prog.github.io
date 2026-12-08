@@ -30,7 +30,7 @@ body::before{content:"";position:fixed;inset:-10%;pointer-events:none;z-index:0;
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s}
 #gl.on{opacity:1}
 .pin{position:relative;z-index:1}
-.vp{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vp{position:sticky;top:0;height:100vh;height:100svh;height:100dvh;overflow:hidden}
 .st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:50% 50%}
 html.por .st{width:720px;height:1280px}
 .ln{display:block;overflow:hidden;padding:.06em 0 .2em;margin:-.06em 0 -.2em}.ln>span{display:inline-block}
@@ -214,7 +214,7 @@ html.por .ecap{left:56px;right:56px;bottom:70px;font-size:19px}
 
 /* when motion is reduced: no pinned scenes, just the content */
 @media (prefers-reduced-motion:reduce){
-  #top,#end{height:auto}#top .vp,#end .vp{position:relative;height:100svh}
+  #top,#end{height:auto}#top .vp,#end .vp{position:relative;height:100svh;height:100dvh}
   #apps{display:none}
   .av,.av-tile{transition:none}
 }

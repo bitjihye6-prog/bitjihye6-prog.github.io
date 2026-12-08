@@ -96,7 +96,7 @@ function frame(now) {
   // only touch the page when something actually moved
   if (vis(rt) && (T < 3.2 || dirty)) hero(T, RM ? 0 : ph);
   // the apps arrive smoothly as soon as the circle of dots has gone past
-  if (CZ && !RM) { const rv = clamp((ph - .66) / .24), e = rv * rv * (3 - 2 * rv); CZ.style.setProperty('--o', e.toFixed(3)); CZ.style.setProperty('--z', (1.08 - .08 * e).toFixed(4)); CZ.style.setProperty('--bl', ((1 - e) * 14).toFixed(1) + 'px'); CZ.classList.toggle('live', rv > .6); if (rv > .05 && !CZ.dataset.on) { CZ.dataset.on = 1; window.czStart && window.czStart(); } }
+  if (CZ && !RM) { const rv = clamp((ph - .66) / .24), e = rv * rv * (3 - 2 * rv); CZ.style.setProperty('--o', e.toFixed(3)); CZ.style.setProperty('--z', (1.08 - .08 * e).toFixed(4)); CZ.style.setProperty('--bl', (Math.max(0, 1 - rv / .5) * 12).toFixed(1) + 'px'); /* sharp well before it is fully in, so it never rests blurred */ CZ.classList.toggle('live', rv > .6); if (rv > .05 && !CZ.dataset.on) { CZ.dataset.on = 1; window.czStart && window.czStart(); } }
   if (inEnd && Math.abs(pe - lastEnd) > .0005) { lastEnd = pe; ending(RM ? 1 : pe); }
   const on = !!scene && (inHero || inEnd);
   if (on !== glOn) { glOn = on; gl.classList.toggle('on', on); }

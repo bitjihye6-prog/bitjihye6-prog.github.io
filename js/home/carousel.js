@@ -4,9 +4,9 @@
 const SC_Q = { lastly: [[603, 122], [707, 138], [706, 444], [598, 419]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
  { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#e2a981', c3: '#d7bca0', acc: '#b4530c', light: true, dur: 8200,
-   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: ['Bills due this week', 'Reminders before each one', 'Split a bill with friends'] } },
+   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [['Hydro <b>$114.50</b> · due Wed', 0.30, -0.22], ['Car insurance · <b>expired</b>', -0.42, -0.05], ['<b>3</b> bills due soon', 0.28, 0.18]] } },
  { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#0d1b1e', c3: '#464d50', acc: '#2EE6C8', dur: 8200,
-   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: ['All your subscriptions as cards', 'Scan a receipt to add one', 'Reminders before each renewal'] } },
+   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: [['ChatGPT Plus · <b>$28.00</b>', 0.30, -0.22], ['You pay <b>$62.97</b> a month', -0.42, -0.02], ['Scan a <b>receipt</b> to add', 0.28, 0.18]] } },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
@@ -21,32 +21,47 @@ A.forEach((a, k) => { const b = document.createElement('button'); b.innerHTML = 
 const IMG = s => '/img/v2/' + s + '.webp';
 // the scene layer sits behind the word and the text, and covers the screen like a background film
 const scn = document.createElement('div'); scn.className = 'scn'; scn.setAttribute('aria-hidden', 'true');
-scn.innerHTML = '<i class="ft"></i><i class="fb"></i><div class="st"><video muted playsinline preload="auto" poster="/media/scenes/poster.jpg"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video><img class="scr" alt=""><div class="sch"><span></span><span></span><span></span></div></div>';
+scn.innerHTML = '<i class="ft"></i><i class="fb"></i><div class="st"><video muted playsinline preload="auto" poster="/media/scenes/poster.jpg"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video><img class="scr" alt=""></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>';
 root.querySelector('.grain').after(scn);
-const sv = scn.querySelector('video'), sst = scn.querySelector('.st'), sImg = scn.querySelector('.scr'), sCh = scn.querySelector('.sch');
+const sv = scn.querySelector('video'), sst = scn.querySelector('.st'), sImg = scn.querySelector('.scr'), sChips = [...scn.querySelectorAll('.chip')]; let sFit = null, sSpots = [];
 function quad(w, h, q) {
   const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
   const den = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
   return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map(x => +x.toFixed(8)).join(',') + ')';
 }
-function scnFit() { const W0 = root.offsetWidth, H0 = root.offsetHeight, tall = H0 > W0 * 1.2, k = Math.max(W0 / 1280, H0 / 720) * (tall ? .94 : 1), dy = tall ? Math.min(0, 74 + 240 * k - H0 / 2) : 0; sst.style.transform = `translate(-50%, calc(-50% + ${dy}px)) scale(${k})`; // on tall screens the film sits a little higher, so its phone stays above the text
-  // the three labels sit right of the phone; if they would leave the screen, they stay hidden
-  const right = W0 / 2 + (1100 - 640) * k; sCh.style.display = right > W0 - 10 || W0 < 600 ? 'none' : ''; }
-addEventListener('resize', scnFit); scnFit();
+function scnFit() { const W0 = root.offsetWidth, H0 = root.offsetHeight, tall = H0 > W0 * 1.05, cTop = tall ? box($('#copy')).t : H0, k = tall ? Math.min(Math.max(W0 / 1280, H0 / 720) * .94, (cTop - 100) / 505) : Math.max(W0 / 1280, H0 / 720), dy = tall ? 80 + 265 * k - H0 / 2 : 0; scn.classList.toggle('scn-tall', tall); sst.style.transform = `translate(-50%, calc(-50% + ${dy}px)) scale(${k})`; // on tall screens the film is sized and lifted so both phones in it (frames y 95–566 of 720) sit between the menu and the text
+  sFit = { k, dy, W0, H0 }; sSpots = []; }
+addEventListener('resize', scnFit); // go() fits it for each slide
 let sA = null; // the scene being shown
 function startScene(a, prev) {
   const S = a.scene; sA = a; scn.style.setProperty('--t', S.top); scn.style.setProperty('--b', S.bot); scn.classList.add('on'); scn.classList.toggle('light', !!a.light);
-  sImg.src = S.img; sImg.style.transform = quad(1080, 2340, SC_Q[a.id]); sImg.style.opacity = 0; sCh.classList.remove('on'); sCh.className = 'sch ' + a.id;
-  S.chips.forEach((c, n) => { sCh.children[n].textContent = c; });
+  sImg.src = S.img; sImg.style.transform = quad(1080, 2340, SC_Q[a.id]); sImg.style.opacity = 0; sSpots = [];
+  S.chips.forEach((c, n) => { sChips[n].innerHTML = c[0]; sChips[n].style.opacity = 0; }); // fixed text from this file only
   const fromPrev = prev && prev.scene && prev.scene.to <= S.bridge + .01 && sv.currentTime >= S.bridge - .2;
   try { sv.currentTime = RM ? S.to : fromPrev ? Math.max(sv.currentTime, S.bridge) : S.from; } catch (e) { /* not loaded yet */ }
   if (!RM) sv.play().catch(() => {});
+}
+function sceneSpots(a) {
+  const { k, dy, W0, H0 } = sFit, q = SC_Q[a.id], X = v => W0 / 2 + (v - 640) * k, Y = v => H0 / 2 + dy + (v - 360) * k;
+  const P = { l: X(Math.min(...q.map(p => p[0]))), r: X(Math.max(...q.map(p => p[0]))), t: Y(Math.min(...q.map(p => p[1]))), b: Y(Math.max(...q.map(p => p[1]))) }, ph = P.b - P.t;
+  const obs = obstacles(), placed = [], narrow = W0 < 600, allow = narrow ? .55 : .35, topLim = 72;
+  return a.scene.chips.map((ch, n) => { const c = sChips[n], cw = c.offsetWidth, chh = c.offsetHeight, pref = ch[1] >= 0 ? 1 : -1, fy = Math.max(.04, Math.min(.85, .15 + (ch[2] + .3) * 1.1));
+    for (const side of [pref, -pref]) for (const d of [0, .1, -.1, .2, -.2, .3, -.3, .45, -.45]) for (const f of [.25, -.05, allow]) {
+      const x = side > 0 ? P.r - f * cw : P.l - (1 - f) * cw, y = P.t + ph * Math.max(0, Math.min(.92, fy + d)) - chh / 2, bx = { l: x, t: y, r: x + cw, b: y + chh };
+      if (x < 10 || bx.r > W0 - 10 || y < topLim || bx.b > H0 - 10 || obs.some(q2 => hit(bx, q2)) || placed.some(q2 => hit(bx, q2, 10))) continue;
+      placed.push(bx); return { x, y }; }
+    return null; });
 }
 function stopScene() { sA = null; scn.classList.remove('on'); setTimeout(() => { if (!sA) sv.pause(); }, 600); }
 function sceneTick() {
   if (!sA) return; const S = sA.scene, t = sv.currentTime;
   if (t >= S.to - .02 && !sv.paused) sv.pause();
-  const o = RM ? 1 : Math.min(1, Math.max(0, (t - S.show[0]) / (S.show[1] - S.show[0]))); sImg.style.opacity = o; sCh.classList.toggle('on', o > .6);
+  const o = RM ? 1 : Math.min(1, Math.max(0, (t - S.show[0]) / (S.show[1] - S.show[0]))); sImg.style.opacity = o;
+  // the information cards float around the phone in the film, like the other apps' cards, in spots that cover no text
+  if (o > .3 && sFit && !sSpots.length) sSpots = sceneSpots(sA);
+  const now = performance.now() / 1000;
+  sChips.forEach((c, n) => { const L = sSpots[n], v = Math.max(0, Math.min(1, (o - .5 - n * .12) * 2.5)); if (!L || !v) { c.style.opacity = 0; return; }
+    c.style.opacity = v; c.style.transform = `translate3d(${L.x}px, ${L.y + (1 - v) * 18 + Math.sin(now * 1.1 + n * 2) * 4}px, 0)`; });
 }
 function build(a) {
   const o = document.createElement('div'); o.className = 'obj';
@@ -153,7 +168,7 @@ function go(k, dir) {
   if (out) { kill(out); out.remove(); } const first = !cur;
   if (cur) { out = cur; outA = A[i]; outT = 1; outDir = -dir; }
   const prevA = cur ? A[i] : null; i = (k + A.length) % A.length; cur = build(A[i]); curT = 0; inDir = dir; theme(A[i]); text(A[i], first); fit();
-  root.classList.toggle('light', !!A[i].light); if (A[i].scene) startScene(A[i], dir > 0 ? prevA : null); else stopScene();
+  root.classList.toggle('light', !!A[i].light); root.classList.toggle('scene', !!A[i].scene); scnFit(); if (A[i].scene) startScene(A[i], dir > 0 ? prevA : null); else stopScene();
   setTimeout(() => busy = false, 900); restart();
 }
 const kill = o => { const r = o.querySelector('.reel'); if (r) clearInterval(r._t); o.querySelectorAll('video').forEach(v => v.pause()); };
