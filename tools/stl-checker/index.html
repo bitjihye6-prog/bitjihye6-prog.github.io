@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STL checker · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free online STL checker: model size, volume, print weight and cost, and open edges or holes, in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/stl-checker/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/stl-checker/">
+<meta property="og:title" content="STL checker · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free online STL checker: model size, volume, print weight and cost, and open edges or holes, in your browser. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/stl-checker.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">3D tool</p><h1>STL checker</h1><p class="lede">Check a 3D model before you print: size, volume, weight and holes in the mesh.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Drop a 3D model here"><input id="file" type="file" accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg,model/gltf-binary,model/stl" multiple><strong>Drop a 3D model here</strong><small>GLB, GLTF, OBJ, STL or PLY · with its texture files if it has them</small></label><ul class="files" id="files"></ul><div id="opts" hidden><div class="stage3d" id="stage"><canvas id="c3"></canvas><p class="st-tip">Drag to turn · pinch or scroll to zoom · two fingers to move</p></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Model units<select id="unit"><option value="1">Millimetres</option><option value="10">Centimetres</option><option value="25.4">Inches</option><option value="1000">Metres</option></select></label><label class="f">Material<select id="dens"><option value="1.24">PLA</option><option value="1.27">PETG</option><option value="1.04">ABS</option><option value="1.21">TPU</option><option value="1.12">Resin</option></select></label><label class="f">Price per kg<input id="kg" type="number" inputmode="decimal" value="25" placeholder="" step="any" min="0" max="1000"></label></div><div class="stats" id="info"></div><div id="verdict"></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/stl-checker.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

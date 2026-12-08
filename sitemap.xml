@@ -18,7 +18,7 @@
   <url><loc>https://drakiverse.studio/pluqo/terms.html</loc><lastmod>2026-11-20</lastmod><priority>0.3</priority></url>
   <url><loc>https://drakiverse.studio/quadpace/privacy.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
   <url><loc>https://drakiverse.studio/quadpace/terms.html</loc><lastmod>2026-12-03</lastmod><priority>0.3</priority></url>
-  <url><loc>https://drakiverse.studio/tools/</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
+  <url><loc>https://drakiverse.studio/tools/</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://drakiverse.studio/tools/compress-pdf/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/merge-pdf/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/resize-image/</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
@@ -121,4 +121,13 @@
   <url><loc>https://drakiverse.studio/tools/lorem-ipsum/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/contrast-checker/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
   <url><loc>https://drakiverse.studio/tools/qr-reader/</loc><lastmod>2026-12-07</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/video-editor/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/3d-viewer/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/3d-converter/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/3d-text/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/svg-to-3d/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/3d-mockup/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/lithophane/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/stl-checker/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://drakiverse.studio/tools/turntable/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
 </urlset>

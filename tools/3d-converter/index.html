@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D file converter · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Convert 3D models between GLB, OBJ, STL and PLY in your browser. Free, nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/3d-converter/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/3d-converter/">
+<meta property="og:title" content="3D file converter · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Convert 3D models between GLB, OBJ, STL and PLY in your browser. Free, nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/img/og/tools/3d-converter.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">3D tool</p><h1>3D file converter</h1><p class="lede">Change a 3D model between GLB, OBJ, STL and PLY, for games, AR or 3D printing.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel"><label class="drop" id="drop" tabindex="0" aria-label="Drop a 3D model here"><input id="file" type="file" accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg,model/gltf-binary,model/stl" multiple><strong>Drop a 3D model here</strong><small>GLB, GLTF, OBJ, STL or PLY · with its texture files if it has them</small></label><ul class="files" id="files"></ul><div id="opts" hidden><div class="stage3d" id="stage"><canvas id="c3"></canvas><p class="st-tip">Drag to turn · pinch or scroll to zoom · two fingers to move</p></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Save as<select id="fmt"><option value="glb">GLB (games, AR, web)</option><option value="obj">OBJ</option><option value="stl">STL (3D printing)</option><option value="ply">PLY</option></select></label><label class="f">Model units<select id="unit"><option value="1">Metres → mm (×1000)</option><option value="0.001">Millimetres (as is)</option><option value="0.01">Centimetres → mm (×10)</option><option value="0.0254">Inches → mm (×25.4)</option></select></label></div><p class="note" id="unitnote">STL and PLY are saved in millimetres with Z up, the way slicers expect. GLB and OBJ keep the model as it is; colours and textures only carry over to GLB.</p><div class="row"><button class="btn" id="go">Convert</button></div></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div><div class="result" id="result"><div class="big" id="saved"></div><p class="note" id="sizes"></p><button class="btn" id="dl">Download</button></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/3d-converter.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

@@ -75,6 +75,14 @@ TOOLS = [
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
   # fifth batch
   ('video-editor', 'Video editor', 'Timeline, text, music, effects · like InShot', 'vid', 'EDIT', True),
+  ('3d-viewer', '3D model viewer', 'Open GLB, OBJ, STL or PLY and look around', 'd3', '3D', True),
+  ('3d-converter', '3D file converter', 'GLB, OBJ, STL and PLY', 'd3', '3D', True),
+  ('3d-text', '3D text maker', '3D letters as a picture, video or file', 'd3', 'Aa', True),
+  ('svg-to-3d', 'SVG to 3D', 'A logo as a 3D model to print', 'd3', 'SVG', True),
+  ('3d-mockup', '3D phone mockup', 'Your screenshot on a 3D phone', 'd3', '📱', True),
+  ('lithophane', 'Photo to lithophane', 'A 3D-printable light panel', 'd3', 'LITH', True),
+  ('stl-checker', 'STL checker', 'Size, weight and holes before printing', 'd3', 'STL', True),
+  ('turntable', '3D turntable video', 'A spinning video of a model', 'd3', '360', True),
   ('pdf-to-text', 'PDF to text', 'Copy or save every word in a PDF', 'pdf', 'TXT', True),
   ('ocr', 'Scan to text (OCR)', 'Read the words in a scan or photo', 'pdf', 'OCR', True),
   ('crop-pdf', 'Crop PDF', 'Trim the margins off every page', 'pdf', 'CROP', True),
@@ -120,7 +128,7 @@ TOOLS = [
 ]
 # job-hunting shortcuts open the general tool with a preset
 ALIAS = {'resume-pdf-smaller': 'compress-pdf', 'combine-resume-cover-letter': 'merge-pdf', 'application-photo': 'resize-image', 'image-to-text': 'ocr', 'blur-faces': 'redact-image'}
-CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
+CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', 'Video and audio'), ('d3', '3D'), ('txt', 'Text'), ('money', 'Money'), ('fit', 'Fitness'), ('util', 'Everyday')]
 E = html.escape
 
 exec(open(os.path.join(ROOT, '_ko.py')).read())
@@ -273,6 +281,7 @@ exec(open(os.path.join(ROOT, '_pages3.py')).read())
 exec(open(os.path.join(ROOT, '_pages4.py')).read())
 exec(open(os.path.join(ROOT, '_pages5.py')).read())
 exec(open(os.path.join(ROOT, '_pages6.py')).read())
+exec(open(os.path.join(ROOT, '_pages7.py')).read())
 # the install details, and the list of files saved for offline use once the tools are installed
 import json
 json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',
