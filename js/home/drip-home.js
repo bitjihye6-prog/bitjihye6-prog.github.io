@@ -8,6 +8,7 @@ x.addEventListener('click', e => { e.stopPropagation(); d.wrap.remove(); documen
 const LINES = {
   cz: ['happy', 'These are our apps. Swipe to see them all!'],
   'app-index': ['idle', 'Tap any app to see what it does.'],
+  scenes: ['wow', ''],
   tools: ['wow', 'Free tools too! Your files never get uploaded.'],
   get: ['wow', 'Scan the tree with your phone to get an app.'],
   privacy: ['happy', 'Nothing leaves your phone. Promise.'],
@@ -20,7 +21,7 @@ const cz = document.getElementById('cz');
 function where() {
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 60) return 'bottom';
   if (cz && parseFloat(getComputedStyle(cz).opacity) > .6 && cz.getBoundingClientRect().bottom > innerHeight / 2) return 'cz';
-  for (const id of ['end', 'privacy', 'get', 'tools', 'app-index']) { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .45) return id; } }
+  for (const id of ['end', 'privacy', 'get', 'tools', 'app-index', 'scenes']) { const el = document.getElementById(id); if (el) { const r = el.getBoundingClientRect(); if (r.top < innerHeight * .55 && r.bottom > innerHeight * .45) return id; } }
   return null;
 }
 // Drip floats to the part of the page he is talking about.
@@ -59,7 +60,7 @@ if (MODE === 'move') { W.classList.add('move'); place(); addEventListener('resiz
 const check = () => { const w = where();
   if (MODE === 'move' && !raf) raf = requestAnimationFrame(place);
   if (w && w !== last) { last = w; const [m, t] = LINES[w];
-    if (MODE === 'move') place(); if (w === 'cz') czTalk(m, t, 4200); else d.set(m, t, 4200); if (w === 'bottom') d.burst(); if (MODE === 'move') place(); }
+    if (MODE === 'move') place(); if (w === 'cz') czTalk(m, t, 4200); else { if (!t) bubble.classList.remove('on'); d.set(m, t, 4200); } if (w === 'bottom') d.burst(); if (MODE === 'move') place(); }
   else if (!w && last && MODE === 'move') { last = null; place(); } };
 addEventListener('scroll', check, { passive: true }); setInterval(() => { if (!document.hidden) { check(); if (last === 'cz' && MODE === 'move' && !raf) raf = requestAnimationFrame(place); } }, 700);
 // when the carousel changes app, Drip names it

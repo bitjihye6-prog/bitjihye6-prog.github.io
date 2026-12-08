@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/css/carousel.css">
 <link rel="stylesheet" href="/css/drip.css">
 <link rel="stylesheet" href="/css/home-tools.css">
+<link rel="stylesheet" href="/css/scenes.css">
 </head>
 <body>
 <a class="skip" href="#app-index">Skip to the apps</a>
@@ -55,6 +56,19 @@
 <div class="word" id="word"></div><div class="stage" id="stage"></div><div class="copy" id="copy"></div><div class="dots" id="dots"></div>
 <button class="arrow l" id="prev" aria-label="Previous app">←</button><button class="arrow r" id="next" aria-label="Next app">→</button>
 </div></div>
+    </div>
+  </section>
+
+  <section class="scenes" id="scenes" aria-label="Lastly and Renvo, in motion">
+    <div class="sc-pin" id="scPin"><div class="sc-t"></div><div class="sc-b"></div>
+      <div class="sc-stage" id="scStage">
+        <video id="scV" muted playsinline preload="auto" poster="/media/scenes/poster.jpg" aria-hidden="true"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video>
+        <img class="sc-scr" id="scScr0" src="/media/scenes/lastly-home.webp" alt="" width="1080" height="2340"><img class="sc-scr" id="scScr1" src="/media/scenes/renvo-cards.webp" alt="" width="1080" height="2340">
+        <div class="sc-chips" id="scChips0"><span>Bills due this week</span><span>Reminders before each one</span><span>Split a bill with friends</span></div>
+        <div class="sc-chips" id="scChips1"><span>All your subscriptions as cards</span><span>Scan a receipt to add one</span><span>Reminders before each renewal</span></div>
+      </div>
+      <div class="sc-word" id="scWord" aria-hidden="true">BILLS</div>
+      <div class="sc-copy" id="scCopy"><div class="sc-nm"><img id="scIc" src="/lastly/icon.png" alt="" width="64" height="64"><h2 id="scN">Lastly</h2></div><div class="sc-k" id="scK">BILLS &amp; EXPIRIES</div><p id="scH">Never miss a due date.</p><a class="sc-cta" id="scCta" href="#app-lastly" data-app="lastly">See Lastly →</a></div>
     </div>
   </section>
 
@@ -176,6 +190,7 @@
 <script src="/js/home/carousel.js"></script>
 <script type="module" src="/js/home/main.js?v=2"></script>
 <script type="module" src="/js/home/drip-home.js"></script>
+<script src="/js/home/scenes.js"></script>
 <script type="module" src="/js/qrtree.js?v=202612031500"></script>
 </body>
 </html>
