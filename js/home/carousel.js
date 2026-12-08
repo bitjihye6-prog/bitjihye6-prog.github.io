@@ -1,9 +1,12 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
+// Lastly and Renvo come first and play their Higgsfield scenes (one video, /media/scenes/): the scene plays, then the phone
+// in it shows the real app. Going from Lastly to Renvo plays the bridge between the two scenes.
+const SC_Q = { lastly: [[603, 122], [707, 138], [706, 444], [598, 419]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
- { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
-   chips: [['<b>Hydro</b> $84 · due Friday', -0.40, -0.30], ['Passport expires in <b>58 days</b>', 0.30, -0.22], ['Rent <b>paid</b> ✓', 0.26, 0.20]] },
- { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#123a7a', c3: '#08142e', acc: '#5EC8FF', video: '/renvo/img/scan-demo.mp4', sides: ['renvo-finder', 'renvo-saved'],
-   chips: [['Netflix renews in <b>3 days</b>', 0.30, -0.28], ['<b>$816</b> a year on subscriptions', -0.42, -0.18], ['Gym <b>cancelled</b> · saved $520', 0.26, 0.20]] },
+ { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#e2a981', c3: '#d7bca0', acc: '#b4530c', light: true, dur: 8200,
+   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: ['Bills due this week', 'Reminders before each one', 'Split a bill with friends'] } },
+ { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#0d1b1e', c3: '#464d50', acc: '#2EE6C8', dur: 8200,
+   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: ['All your subscriptions as cards', 'Scan a receipt to add one', 'Reminders before each renewal'] } },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
@@ -16,8 +19,38 @@ const A = [
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.getElementById('cz'), $ = s => root.querySelector(s), stage = $('#stage'); let i = -1, busy = false, timer = null;
 A.forEach((a, k) => { const b = document.createElement('button'); b.innerHTML = '<span>' + a.name + '</span><i></i>'; b.onclick = () => go(k); $('#dots').appendChild(b); });
 const IMG = s => '/img/v2/' + s + '.webp';
+// the scene layer sits behind the word and the text, and covers the screen like a background film
+const scn = document.createElement('div'); scn.className = 'scn'; scn.setAttribute('aria-hidden', 'true');
+scn.innerHTML = '<i class="ft"></i><i class="fb"></i><div class="st"><video muted playsinline preload="auto" poster="/media/scenes/poster.jpg"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video><img class="scr" alt=""><div class="sch"><span></span><span></span><span></span></div></div>';
+root.querySelector('.grain').after(scn);
+const sv = scn.querySelector('video'), sst = scn.querySelector('.st'), sImg = scn.querySelector('.scr'), sCh = scn.querySelector('.sch');
+function quad(w, h, q) {
+  const [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = q, dx1 = x1 - x2, dx2 = x3 - x2, dy1 = y1 - y2, dy2 = y3 - y2, sx = x0 - x1 + x2 - x3, sy = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / den, hh = (dx1 * sy - sx * dy1) / den, a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
+  return 'matrix3d(' + [a / w, d / w, 0, g / w, b / h, e / h, 0, hh / h, 0, 0, 1, 0, x0, y0, 0, 1].map(x => +x.toFixed(8)).join(',') + ')';
+}
+function scnFit() { const W0 = root.offsetWidth, H0 = root.offsetHeight, tall = H0 > W0 * 1.2, k = Math.max(W0 / 1280, H0 / 720) * (tall ? .94 : 1), dy = tall ? Math.min(0, 74 + 240 * k - H0 / 2) : 0; sst.style.transform = `translate(-50%, calc(-50% + ${dy}px)) scale(${k})`; // on tall screens the film sits a little higher, so its phone stays above the text
+  // the three labels sit right of the phone; if they would leave the screen, they stay hidden
+  const right = W0 / 2 + (1100 - 640) * k; sCh.style.display = right > W0 - 10 || W0 < 600 ? 'none' : ''; }
+addEventListener('resize', scnFit); scnFit();
+let sA = null; // the scene being shown
+function startScene(a, prev) {
+  const S = a.scene; sA = a; scn.style.setProperty('--t', S.top); scn.style.setProperty('--b', S.bot); scn.classList.add('on'); scn.classList.toggle('light', !!a.light);
+  sImg.src = S.img; sImg.style.transform = quad(1080, 2340, SC_Q[a.id]); sImg.style.opacity = 0; sCh.classList.remove('on'); sCh.className = 'sch ' + a.id;
+  S.chips.forEach((c, n) => { sCh.children[n].textContent = c; });
+  const fromPrev = prev && prev.scene && prev.scene.to <= S.bridge + .01 && sv.currentTime >= S.bridge - .2;
+  try { sv.currentTime = RM ? S.to : fromPrev ? Math.max(sv.currentTime, S.bridge) : S.from; } catch (e) { /* not loaded yet */ }
+  if (!RM) sv.play().catch(() => {});
+}
+function stopScene() { sA = null; scn.classList.remove('on'); setTimeout(() => { if (!sA) sv.pause(); }, 600); }
+function sceneTick() {
+  if (!sA) return; const S = sA.scene, t = sv.currentTime;
+  if (t >= S.to - .02 && !sv.paused) sv.pause();
+  const o = RM ? 1 : Math.min(1, Math.max(0, (t - S.show[0]) / (S.show[1] - S.show[0]))); sImg.style.opacity = o; sCh.classList.toggle('on', o > .6);
+}
 function build(a) {
   const o = document.createElement('div'); o.className = 'obj';
+  if (a.scene) { o._scene = true; stage.appendChild(o); return o; }
   const screen = a.video ? `<video src="${a.video}" muted playsinline loop autoplay preload="auto"></video>`
     : `<div class="reel">${a.screens.map((s, n) => `<img src="${IMG(s)}" class="${n ? '' : 'on'}" alt="">`).join('')}<i class="tap"></i></div>`;
   o.innerHTML = '<div class="plate"></div><div class="ring"></div>' + a.sides.map(s => `<div class="side"><img src="${IMG(s)}" alt=""></div>`).join('') +
@@ -61,7 +94,7 @@ function obstacles() {
   return list;
 }
 function fit() {
-  const o = stage.querySelector('.obj'); if (!o) return;
+  const o = [...stage.querySelectorAll('.obj')].reverse().find(x => x.querySelector('.phone')); if (!o) return;
   stage.style.top = ''; stage.style.transform = '';
   const W0 = root.offsetWidth, H0 = root.offsetHeight, st = off(stage), ph = o.querySelector('.phone'), obs = obstacles();
   const pl = st.x + ph.offsetLeft, pr = pl + ph.offsetWidth, pt = ph.offsetTop, h = ph.offsetHeight;
@@ -74,7 +107,7 @@ function fit() {
   root.querySelectorAll('.obj').forEach(x => { x._L = null; });
 }
 function spots(o, a) {
-  if (!FIT) fit(); const { P, W: W0, H: H0, topLim, obs } = FIT, ph = P.b - P.t, narrow = W0 < 600, allow = narrow ? .55 : .35, placed = [];
+  if (!FIT) fit(); if (!FIT) return []; const { P, W: W0, H: H0, topLim, obs } = FIT, ph = P.b - P.t, narrow = W0 < 600, allow = narrow ? .55 : .35, placed = [];
   // Quadpace's running clip goes first, low beside the phone, wherever it covers no text
   const clip = o.querySelector('.clip'); o._C = null;
   if (clip) { const k = FIT.k, cw = clip.offsetWidth * k, chh = clip.offsetHeight * k;
@@ -90,11 +123,12 @@ function spots(o, a) {
 }
 addEventListener('resize', () => { requestAnimationFrame(fit); });
 function place(o, a, t, dir) {
+  if (o._scene) return;
   const e = 1 - t, w = W(), ph = o.querySelector('.phone'), sides = o.querySelectorAll('.side'), chips = o.querySelectorAll('.chip'), sp = o.querySelectorAll('.spark'), now = performance.now() / 1000, clip = o.querySelector('.clip');
   ph.style.transform = `translate3d(${dir * e * w * 0.8}px, ${e * 40}px, 0) rotateY(${dir * e * -55}deg) rotateZ(${dir * e * 18 - 3 + Math.sin(now * .8) * 1.2}deg) scale(${0.8 + 0.2 * t})`; ph.style.opacity = Math.min(1, t * 1.6);
   sides.forEach((s, n) => { const sx = (n ? 1 : -1) * (port() ? w * .25 : w * .17);
     s.style.transform = `translate3d(${(sx + dir * e * w * (0.95 + n * .2)) * 1.13}px, ${((port() ? -w * .22 : -w * .18) + Math.sin(now * .9 + n) * 6 + e * 60) * 1.13}px, -180px) rotateZ(${(n ? 9 : -9) + dir * e * 30}deg) scale(${(0.85 + .15 * t) * 1.13})`; s.style.opacity = Math.min(.9, t * 1.4); });
-  if (!o._L) o._L = spots(o, a); const F = FIT;
+  if (!FIT) fit(); if (!FIT) return; if (!o._L) o._L = spots(o, a); const F = FIT;
   if (clip) { const C = o._C; if (!C) clip.style.opacity = 0; else { clip.style.transform = `translate3d(${(C.x - F.sx) / F.k + dir * e * w * 1.2}px, ${(C.y - F.sy) / F.k + Math.sin(now * 1.1) * 6}px, 0) rotateZ(-6deg)`; clip.style.opacity = Math.max(0, t * 2 - .8); } }
   // floating cards sit in their free spots (see spots); a card with no free spot stays hidden
   chips.forEach((c, n) => { const L = o._L[n]; if (!L) { c.style.opacity = 0; return; }
@@ -118,7 +152,8 @@ function go(k, dir) {
   if (busy || (k === i && cur)) return; dir = dir || (k > i ? 1 : -1); busy = true;
   if (out) { kill(out); out.remove(); } const first = !cur;
   if (cur) { out = cur; outA = A[i]; outT = 1; outDir = -dir; }
-  i = (k + A.length) % A.length; cur = build(A[i]); curT = 0; inDir = dir; theme(A[i]); text(A[i], first); fit();
+  const prevA = cur ? A[i] : null; i = (k + A.length) % A.length; cur = build(A[i]); curT = 0; inDir = dir; theme(A[i]); text(A[i], first); fit();
+  root.classList.toggle('light', !!A[i].light); if (A[i].scene) startScene(A[i], dir > 0 ? prevA : null); else stopScene();
   setTimeout(() => busy = false, 900); restart();
 }
 const kill = o => { const r = o.querySelector('.reel'); if (r) clearInterval(r._t); o.querySelectorAll('video').forEach(v => v.pause()); };
@@ -127,11 +162,12 @@ let last = performance.now();
 (function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (cur) { curT = RM ? 1 : Math.min(1, curT + dt / 1.05); place(cur, A[i], ease(curT), inDir); }
+  sceneTick();
   if (out) { outT = RM ? 0 : Math.max(0, outT - dt / 0.6); place(out, outA, easeIn(outT), outDir); if (outT <= 0) { kill(out); out.remove(); out = null; } }
   requestAnimationFrame(loop);
 })(last);
-// moves on by itself every 6 s, but not while an app's page is open on top or the carousel is off screen
-function restart() { clearInterval(timer); if (!RM) timer = setInterval(() => { if (document.documentElement.classList.contains('av-open') || document.hidden || parseFloat(getComputedStyle(root).opacity) < .5) return; go(i + 1, 1); }, 6000); }
+// moves on by itself (6 s, or longer for a scene), but not while an app's page is open on top or the carousel is off screen
+function restart() { clearTimeout(timer); if (RM) return; const wait = () => { if (document.documentElement.classList.contains('av-open') || document.hidden || parseFloat(getComputedStyle(root).opacity) < .5) { timer = setTimeout(wait, 1000); return; } go(i + 1, 1); }; timer = setTimeout(wait, A[i].dur || 6000); }
 $('#next').onclick = () => go(i + 1, 1); $('#prev').onclick = () => go(i - 1, -1);
 let sx = null; root.addEventListener('pointerdown', e => { sx = e.clientX; }); root.addEventListener('pointerup', e => { if (sx == null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 50) go(i + (d < 0 ? 1 : -1), d < 0 ? 1 : -1); });
 window.czStart = () => go(0, 1);

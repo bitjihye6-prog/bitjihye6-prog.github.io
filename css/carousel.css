@@ -67,3 +67,24 @@
 @media (prefers-reduced-motion:reduce){#top #cz{position:relative;opacity:1;height:100svh}#cz .zin{transform:none;filter:none}}
 #cz{user-select:none;-webkit-user-select:none}#cz img,#cz video{-webkit-user-drag:none;user-drag:none;pointer-events:none}#cz a,#cz button{pointer-events:auto}
 @media (max-aspect-ratio:3/5){#cz .stage{top:42%}#cz .phone{width:44vw;left:-22vw;top:-48vw;border-radius:6vw;padding:1.5vw}#cz .phone .scr{border-radius:4.8vw}#cz .side{width:27vw}#cz .ring{width:92vw;height:92vw;left:-46vw;top:-46vw}#cz .plate{width:96vw;left:-48vw;top:44vw}#cz .copy{bottom:11vh}}
+
+/* Lastly and Renvo scenes: the Higgsfield film fills the carousel, then the phone in it shows the real app */
+#cz .scn{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;overflow:hidden;--t:#e2a981;--b:#d7bca0}
+#cz .scn.on{opacity:1}
+#cz .scn .ft,#cz .scn .fb{position:absolute;left:0;right:0;height:50%;transition:background .6s}
+#cz .scn .ft{top:0;background:var(--t)}#cz .scn .fb{bottom:0;background:var(--b)}
+#cz .scn .st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
+#cz .scn video{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cz .scn .scr{position:absolute;left:0;top:0;width:1080px;height:2340px;max-width:none;transform-origin:0 0;opacity:0;border-radius:90px}
+#cz .scn .sch{position:absolute;display:flex;flex-direction:column;gap:14px;opacity:0;transform:translateX(30px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+#cz .scn .sch.on{opacity:1;transform:none}
+#cz .scn .sch span{padding:10px 16px;border-radius:999px;font:500 17px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#cz .scn .sch.lastly{left:770px;top:180px}#cz .scn .sch.lastly span{background:#fff8f0;color:#3a2010}
+#cz .scn .sch.renvo{left:790px;top:200px}#cz .scn .sch.renvo span{background:rgba(16,21,20,.85);color:#c8fff4;border:1px solid rgba(46,230,200,.4)}
+/* light scene (Lastly): dark text */
+#cz.light .copy h2{color:#3b2414}#cz.light .copy p{color:rgba(59,36,20,.82)}#cz.light .copy .k{color:#9a4208}
+#cz.light .copy .b{border-color:rgba(59,36,20,.4);color:#3b2414}
+#cz.light .dots button{color:rgba(59,36,20,.55)}#cz.light .dots button.on{color:#3b2414}#cz.light .dots button.on i{background:#9a4208}
+#cz.light .arrow{color:#3b2414;border-color:rgba(59,36,20,.35);background:rgba(255,255,255,.25)}
+#cz.light .word span{-webkit-text-stroke-color:rgba(255,255,255,.85)}
+#cz.light .grain{opacity:.25}
