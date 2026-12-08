@@ -74,6 +74,7 @@ TOOLS = [
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
   # fifth batch
+  ('video-editor', 'Video editor', 'Timeline, text, music, effects · like InShot', 'vid', 'EDIT', True),
   ('pdf-to-text', 'PDF to text', 'Copy or save every word in a PDF', 'pdf', 'TXT', True),
   ('ocr', 'Scan to text (OCR)', 'Read the words in a scan or photo', 'pdf', 'OCR', True),
   ('crop-pdf', 'Crop PDF', 'Trim the margins off every page', 'pdf', 'CROP', True),
@@ -271,6 +272,7 @@ exec(open(os.path.join(ROOT, '_pages.py')).read())
 exec(open(os.path.join(ROOT, '_pages3.py')).read())
 exec(open(os.path.join(ROOT, '_pages4.py')).read())
 exec(open(os.path.join(ROOT, '_pages5.py')).read())
+exec(open(os.path.join(ROOT, '_pages6.py')).read())
 # the install details, and the list of files saved for offline use once the tools are installed
 import json
 json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',
