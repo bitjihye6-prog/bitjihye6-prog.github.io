@@ -49,7 +49,7 @@ export class Viewer {
   }
 }
 // frames to MP4 with WebCodecs (mp4-muxer), or WebM with MediaRecorder where WebCodecs can't
-async function encode(cv, w, h, fps, N, frame, onTick) {
+export async function encode(cv, w, h, fps, N, frame, onTick) {
   const cfgs = ['avc1.640033', 'avc1.640028', 'avc1.42E028'].map(codec => ({ codec, width: w, height: h, bitrate: w * h * fps * .12, framerate: fps, avc: { format: 'avc' } }));
   let cfg = null; if ('VideoEncoder' in window) for (const c of cfgs) { try { if ((await VideoEncoder.isConfigSupported(c)).supported) { cfg = c; break; } } catch (e) { /* next */ } }
   if (cfg) { const { Muxer, ArrayBufferTarget } = await import('/js/lib/mp4-muxer.mjs'), mux = new Muxer({ target: new ArrayBufferTarget(), video: { codec: 'avc', width: w, height: h, frameRate: fps }, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });

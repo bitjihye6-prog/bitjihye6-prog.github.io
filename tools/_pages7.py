@@ -44,3 +44,21 @@ pages7 = [
 ]
 for (path, kick, title, lede, panel, desc, extra) in pages7:
     tool(path, kick, title, lede, PILLS, panel, desc, '/js/tools/' + path + '.js', extra)
+
+STUDIO = (
+ '<div class="ved std" id="std">'
+ '<div class="ved-top"><button class="v-ib" id="s-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="s-redo" type="button" aria-label="Redo" disabled>↷</button>'
+ '<span class="sp"></span><button class="v-ib" id="s-m0" type="button" aria-label="Move tool">✥</button><button class="v-ib" id="s-m1" type="button" aria-label="Turn tool">↻</button><button class="v-ib" id="s-m2" type="button" aria-label="Size tool">⤡</button>'
+ '<button class="v-ib" id="s-cam" type="button" aria-label="Look through the camera">🎥</button><button class="btn" id="s-export" type="button">Export</button></div>'
+ '<div class="std-stage" id="s-stage"><canvas id="s-cv" aria-label="3D scene. Drag to look around, pinch to zoom, tap an object to select it."></canvas></div>'
+ '<div class="ved-bar"><button class="v-ib play" id="s-play" type="button" aria-label="Play or pause">▶</button><span id="s-time">0:00.0 / 0:05.0</span>'
+ '<div class="std-tl"><input id="s-t" type="range" min="0" max="5" step="0.01" value="0" aria-label="Time"><div class="std-keys" id="s-keys"></div></div></div>'
+ '<div class="ved-tools" id="s-tools" role="toolbar" aria-label="3D tools"></div>'
+ '<div class="ved-sheet" id="s-sheet" hidden><div class="ved-sh-h"><b id="s-sh-title"></b><button class="v-ib" id="s-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="s-sh-body"></div></div>'
+ '<input id="s-model" type="file" hidden multiple accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg"><input id="s-photo" type="file" hidden accept="image/*">'
+ '</div>'
+)
+tool('3d-studio', '3D tool', '3D Studio', 'Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, and export a video and start/end frames for Higgsfield or any AI video app.', PILLS,
+  '<section class="panel wide">' + STUDIO + TAIL + '</section>',
+  'Free online 3D studio, easy like Blender for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for Higgsfield. Nothing is uploaded.',
+  '/js/tools/3d-studio.js', '')
