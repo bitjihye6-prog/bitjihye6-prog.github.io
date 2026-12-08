@@ -153,11 +153,14 @@ pages5 = [
   P('<div id="calc">' + GRID(F('Goal', NUMIN('goal', '5000', '', 'any', '100000000')), F('Saved already', NUMIN('have', '500', '', 'any', '100000000')), F('By', '<input id="by" type="date">'),
     F('Interest % a year (optional)', NUMIN('rate', '', 'Like 3', 'any', '50')), F('Currency', CUR)) + '</div><div id="out" aria-live="polite"></div><p class="note">The maths only, not advice.</p>'),
   'Savings goal calculator: how much to save each week, two weeks or month to reach your goal by a date. Free.', LASTLY),
- ('take-home-pay', 'Money tool', 'Take-home pay (Canada)', 'A rough idea of your pay after income tax, CPP and EI, for any province.',
-  P('<div id="calc">' + GRID(F('Pay', NUMIN('amt', '65000', '', 'any', '100000000')), F('Per', '<select id="per"><option value="y">Year</option><option value="h">Hour</option><option value="m">Month</option><option value="b">2 weeks</option></select>'),
-    F('Hours a week', NUMIN('hrs', '37.5', '', 'any', '100')), F('Province', PROV)) + '</div><div id="out" aria-live="polite"></div>'
-    '<p class="note">An estimate using the 2026 federal and provincial rates and only the basic credits. Your real pay depends on your employer, benefits, pension and other credits. This is not tax advice.</p>'),
-  'Canadian take-home pay calculator for 2026: income tax, CPP and EI for each province, per year, month and paycheque. Free.', DRAKIO),
+ ('take-home-pay', 'Money tool', 'Take-home pay calculator', 'A rough idea of your pay after income tax and payroll deductions, in your country.',
+  P('<div id="calc">' + GRID(F('Country', '<select id="cty"><option value="CA">🇨🇦 Canada</option><option value="US">🇺🇸 United States</option><option value="GB">🇬🇧 United Kingdom</option><option value="AU">🇦🇺 Australia</option>'
+    '<option value="NZ">🇳🇿 New Zealand</option><option value="IE">🇮🇪 Ireland</option><option value="IN">🇮🇳 India</option><option value="KR">🇰🇷 South Korea</option><option value="SG">🇸🇬 Singapore</option><option value="AE">🇦🇪 United Arab Emirates</option></select>'),
+    F('Pay', NUMIN('amt', '60000', '', 'any', '10000000000')), F('Per', '<select id="per"><option value="y">Year</option><option value="m">Month</option><option value="b">2 weeks</option><option value="w">Week</option><option value="h">Hour</option></select>'),
+    F('Hours a week', NUMIN('hrs', '37.5', '', 'any', '100'))) +
+    '<div id="more" class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div></div><div id="out" aria-live="polite"></div><p class="note" id="basis"></p>'
+    '<p class="note">An estimate for one employee with only the basic allowances and credits. Your real pay depends on your employer, benefits, pension, other credits and where you live. This is not tax advice.</p>'),
+  'Take-home pay calculator for Canada, the US, UK, Australia, New Zealand, Ireland, India, South Korea, Singapore and the UAE: tax and payroll deductions per year, month and paycheque. Free.', DRAKIO),
  ('fuel-cost', 'Money tool', 'Trip fuel cost', 'What a drive costs in gas, and each person’s share.',
   P('<div id="calc">' + GRID(F('Distance (km)', NUMIN('km', '450', '', 'any', '100000')), F('Car uses (L/100 km)', NUMIN('use', '8.5', '', 'any', '50')), F('Gas price (per litre)', NUMIN('price', '1.55', '', 'any', '20')),
     F('People sharing', NUMIN('ppl', '1', '', '1', '50')), F('Currency', CUR)) + CHK('rt', 'Round trip (there and back)', True) + '</div><div id="out" aria-live="polite"></div>'),

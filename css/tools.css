@@ -206,3 +206,11 @@ p.ok{color:#7FE3D0;font-weight:500}p.bad{color:#ff9a8b;font-weight:500}
 .qrout{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:12px;border:1px solid var(--line);border-radius:10px;max-height:40vh;overflow:auto}
 @media (max-width:560px){.hashrow{grid-template-columns:1fr auto}.hashrow code{grid-column:1/-1;grid-row:2}}
 input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:8px}
+/* result tiles: always wide enough for big amounts */
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.stats b{font-size:clamp(19px,2.3vw,26px);overflow-wrap:anywhere;line-height:1.15}
+.tbl td:last-child{text-align:right;white-space:nowrap}
+.tbl tr.tot td{font-weight:600;color:#7FE3D0;border-top:1px solid rgba(127,227,208,.4)}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.tbl{width:100%}.tbl td:first-child{white-space:normal}
+@media (max-width:560px){.tbl td{padding:8px 6px;font-size:14px}}

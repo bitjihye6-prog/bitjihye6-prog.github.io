@@ -105,7 +105,7 @@ TOOLS = [
   ('tip-calculator', 'Tip calculator', 'The tip and each person’s share', 'money', 'TIP', True),
   ('discount-calculator', 'Discount and unit price', 'What you pay, and which size is cheaper', 'money', '%', True),
   ('savings-goal', 'Savings goal', 'How much to put away to get there', 'money', '$', True),
-  ('take-home-pay', 'Take-home pay (Canada)', 'Rough pay after tax, CPP and EI', 'money', '$', True),
+  ('take-home-pay', 'Take-home pay', 'Pay after tax in 10 countries', 'money', '$', True),
   ('fuel-cost', 'Trip fuel cost', 'What a drive costs in gas', 'money', 'GAS', True),
   ('age-calculator', 'Age calculator', 'Exact age and the next birthday', 'util', 'AGE', True),
   ('calendar-maker', 'Calendar maker', 'A month or a year to print', 'util', 'CAL', True),
