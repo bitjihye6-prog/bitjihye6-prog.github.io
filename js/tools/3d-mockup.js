@@ -12,7 +12,7 @@ function phone(color) {
   const sw = W - .07, sh = H - .07, sg = new THREE.ShapeGeometry(rounded(sw, sh, .1), 24), pos = sg.attributes.position, uv = [];
   for (let i = 0; i < pos.count; i++) uv.push(pos.getX(i) / sw + .5, pos.getY(i) / sh + .5); sg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   const screen = new THREE.Mesh(sg, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); screen.position.z = D / 2 + .016; g.add(screen);
-  const glass = new THREE.Mesh(sg, new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .12, roughness: .02, metalness: 0, clearcoat: 1, color: 0xffffff })); glass.position.z = D / 2 + .018; g.add(glass);
+  const glass = new THREE.Mesh(sg, new THREE.MeshPhysicalMaterial({ transparent: true, opacity: .12, roughness: .02, metalness: 0, clearcoat: 1, color: 0xffffff, depthWrite: false })); glass.position.z = D / 2 + .018; g.add(glass);
   const isl = new THREE.Mesh(new THREE.CapsuleGeometry(.035, .12, 6, 12), new THREE.MeshBasicMaterial({ color: 0x000000 })); isl.rotation.z = Math.PI / 2; isl.position.set(0, sh / 2 - .06, D / 2 + .019); g.add(isl);
   const bump = new THREE.Mesh(new THREE.ExtrudeGeometry(rounded(.38, .38, .09), { depth: .02, bevelEnabled: true, bevelThickness: .01, bevelSize: .01, bevelSegments: 3 }), body.material); bump.position.set(-W / 2 + .26, H / 2 - .26, -D / 2 - .035); g.add(bump);
   [[-.07, .07], [.07, .07], [-.07, -.07]].forEach(([x, y]) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .03, 32), new THREE.MeshPhysicalMaterial({ color: 0x0a0a0a, metalness: .5, roughness: .1, clearcoat: 1 })); l.rotation.x = Math.PI / 2; l.position.set(-W / 2 + .26 + x, H / 2 - .26 + y, -D / 2 - .05); g.add(l); });

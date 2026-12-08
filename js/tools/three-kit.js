@@ -15,7 +15,7 @@ export class Viewer {
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(35, 1, .01, 1e5); this.cam.position.set(3, 2, 5);
     const pm = new THREE.PMREMGenerator(this.r); this.scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
-    this.key = new THREE.DirectionalLight(0xffffff, 1.6); this.key.position.set(4, 8, 6); this.key.castShadow = true; this.key.shadow.mapSize.set(2048, 2048); this.scene.add(this.key);
+    this.key = new THREE.DirectionalLight(0xffffff, 1.6); this.key.position.set(4, 8, 6); this.key.castShadow = true; this.key.shadow.mapSize.set(2048, 2048); this.key.shadow.bias = -.0004; this.key.shadow.normalBias = .02; this.scene.add(this.key);
     this.fill = new THREE.HemisphereLight(0xffffff, 0x334455, .5); this.scene.add(this.fill);
     this.shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShadowMaterial({ opacity: .22 })); this.shadow.rotation.x = -Math.PI / 2; this.shadow.receiveShadow = true; this.scene.add(this.shadow);
     this.grid = new THREE.GridHelper(10, 20, 0x4fb8d8, 0x2a3a48); this.grid.visible = grid; this.scene.add(this.grid);
@@ -39,7 +39,10 @@ export class Viewer {
   // a spinning video: the camera circles the model once
   async turntable({ seconds = 6, w = 1080, h = 1080, fps = 30, onTick } = {}) {
     this.paused = true; const old = { w: this.cv.style.width, h: this.cv.style.height, pr: this.r.getPixelRatio(), asp: this.cam.aspect };
-    this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); const t0 = this.cam.position.clone().sub(this.ctl.target), r = Math.hypot(t0.x, t0.z), y = t0.y, a0 = Math.atan2(t0.z, t0.x), N = Math.round(seconds * fps);
+    this.r.setPixelRatio(1); this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); const t0 = this.cam.position.clone().sub(this.ctl.target), N = Math.round(seconds * fps);
+    // fit the whole model in the video frame from every side, keeping the current height angle
+    const rad = (this.size ? this.size.length() / 2 : 1), vf = this.cam.fov * Math.PI / 360, hf = Math.atan(Math.tan(vf) * this.cam.aspect), dist = rad / Math.sin(Math.min(vf, hf)) * 1.08, el = Math.atan2(t0.y, Math.hypot(t0.x, t0.z));
+    const r = Math.cos(el) * dist, y = Math.sin(el) * dist, a0 = Math.atan2(t0.z, t0.x);
     const frame = i => { const a = a0 + i / N * Math.PI * 2; this.cam.position.set(this.ctl.target.x + Math.cos(a) * r, this.ctl.target.y + y, this.ctl.target.z + Math.sin(a) * r); this.cam.lookAt(this.ctl.target); this.r.render(this.scene, this.cam); };
     try { return await encode(this.cv, w, h, fps, N, frame, onTick); }
     finally { this.r.setPixelRatio(old.pr); this.cam.aspect = old.asp; this.resize(); this.cam.position.copy(t0.add(this.ctl.target)); this.paused = false; this.dirty = true; }
