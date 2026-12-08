@@ -124,7 +124,7 @@ CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', '
 E = html.escape
 
 exec(open(os.path.join(ROOT, '_ko.py')).read())
-START = ['compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'compress-video', 'remove-photo-info']   # the "Start here" row
+START = ['video-editor', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
 OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
 
 def page(path, title, desc, body, scripts, ko=False):

@@ -275,3 +275,4 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .ved .status{margin:4px 2px 0;min-height:1.2em}.ved+.bar,.panel.wide .bar{margin:6px 10px}
 @media (max-width:560px){.ved-stage{height:44vh}.v-tool{min-width:58px}.ved-tl{max-height:200px}}
 .ved [hidden],.ved[hidden]{display:none!important}
+.v-end{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed rgba(255,154,139,.8);pointer-events:none;z-index:3}

@@ -44,10 +44,10 @@ function lanes(items, startOf, endOf) { const ls = []; items.slice().sort((a, b)
 const KIND = { text: ['T', 'Text'], sticker: ['☺', 'Sticker'], overlay: ['▣', 'Overlay'], effect: ['✦', 'Effect'], adjust: ['◐', 'Filter'] };
 
 function renderTimeline() {
-  const T = total(P), W = Math.max(T, 1) * pps; tracks.textContent = ''; tracks.style.width = (W + padX() * 2) + 'px'; tracks.style.paddingLeft = tracks.style.paddingRight = padX() + 'px';
+  const T = total(P), span = Math.max(T, ...P.layers.map(l => l.start + l.dur), ...P.audio.map(a => a.start + (a.loopToEnd ? 0 : aDur(a)))), W = Math.max(span, 1) * pps; tracks.textContent = ''; tracks.style.width = (W + padX() * 2) + 'px'; tracks.style.paddingLeft = tracks.style.paddingRight = padX() + 'px';
   // ruler
   const ru = el('div', 'v-ruler', tracks); ru.style.width = W + 'px'; const step = pps > 90 ? 1 : pps > 30 ? 2 : pps > 12 ? 5 : 10;
-  for (let s = 0; s <= T + step; s += step) { const k = el('span', '', ru, fmt(s, 0)); k.style.left = s * pps + 'px'; }
+  for (let s = 0; s <= span + step; s += step) { const k = el('span', '', ru, fmt(s, 0)); k.style.left = s * pps + 'px'; }
   for (const b of P.beats) { const k = el('i', 'v-beat', ru); k.style.left = b * pps + 'px'; }
   // main track
   const mt = el('div', 'v-lane v-main', tracks); mt.style.width = W + 'px';
@@ -73,6 +73,7 @@ function renderTimeline() {
     lane.forEach(a => { const d = a.loopToEnd ? T - a.start : aDur(a), b = el('div', 'v-aud k-' + a.kind + (isSel('audio', a.id) ? ' sel' : ''), ln); b.style.left = a.start * pps + 'px'; b.style.width = Math.max(10, d * pps - 2) + 'px';
       const wv = el('canvas', 'v-wave', b); paintWave(wv, media.get(a.media), a, d); el('span', 'lb', b, (a.kind === 'voice' ? '🎙 ' : a.kind === 'sfx' ? '✦ ' : '♪ ') + ((media.get(a.media) || {}).name || ''));
       b.addEventListener('click', e => { e.stopPropagation(); select({ type: 'audio', id: a.id }); }); if (isSel('audio', a.id)) { handles(b, a, 'audio'); dragMove(b, a, 'audio'); } }); }
+  if (P.main.length && span > T + .05) { const e = el('i', 'v-end', tracks); e.style.left = padX() + T * pps + 'px'; e.title = 'The video ends here'; }
   if (!P.main.length && !P.layers.length && !P.audio.length) el('p', 'v-hint', tracks, 'Your clips will line up here. Scroll the timeline to move through the video.');
   programmatic = true; tl.scrollLeft = player.t * pps; requestAnimationFrame(() => { programmatic = false; });
 }
@@ -143,7 +144,7 @@ function renderTools() {
     tool('◆', 'Keyframe', () => toggleKf(c), { on: !!kfHere() }); tool('◑', 'Fade', () => openVFade(c));
     if (img) tool('⤡', 'Motion', () => openKb(c)); else { tool('⇆', 'Reverse', () => reverseClip(c)); tool('❄', 'Freeze', () => freeze(c)); tool('🎵', 'Extract audio', () => extractAudio(c)); }
     tool('⧉', 'Duplicate', () => dupClip(c)); tool('←', 'Move left', () => moveClip(c, -1)); tool('→', 'Move right', () => moveClip(c, 1)); tool('🗑', 'Delete', () => delClip(c));
-  } else if (sel.type === 'trans') { openTrans(it);
+  } else if (sel.type === 'trans') { tool('⧓', 'Transition', () => openTrans(it)); tool('🗑', 'Remove', () => { it.trans = null; commit(true); select(null); refresh(); });
   } else if (sel.type === 'layer') { const l = it;
     if (l.kind === 'text') { tool('✎', 'Edit', () => openText(l)); tool('Aa', 'Style', () => openTextStyle(l)); tool('✨', 'Animate', () => openAnim(l)); }
     if (l.kind === 'sticker') { tool('☺', 'Change', () => openStickers(l)); tool('✨', 'Animate', () => openAnim(l)); }
@@ -166,7 +167,7 @@ function renderTools() {
 const sheet = $('#v-sheet'), body = $('#v-sh-body');
 function openSheet(title) { body.textContent = ''; $('#v-sh-title').textContent = title; sheet.hidden = false; return body; }
 function closeSheet() { sheet.hidden = true; body.textContent = ''; }
-$('#v-sh-done').addEventListener('click', () => { closeSheet(); commit(true); renderTimeline(); });
+$('#v-sh-done').addEventListener('click', () => { closeSheet(); commit(true); if (sel && sel.type === 'trans') select(null); else renderTimeline(); });
 function slider(parent, label, val, min, max, step, onIn, fmtv = v => v) {
   const w = el('label', 'v-sl', parent); const top = el('div', '', w); el('span', '', top, label); const out = el('b', '', top, fmtv(val));
   const r = el('input', '', w); Object.assign(r, { type: 'range', min, max, step, value: val }); r.addEventListener('input', () => { out.textContent = fmtv(+r.value); onIn(+r.value); player.draw(); commit(); }); return r;
@@ -206,7 +207,7 @@ const drop = $('#drop'); ['dragenter', 'dragover'].forEach(t => drop.addEventLis
 
 function addText(over = {}) {
   const l = { id: uid('l'), kind: 'text', start: player.t, dur: 3, x: 0, y: 0, scale: 1, angle: 0, opacity: 1, kf: [], animIn: 'pop', animOut: 'fade', loop: 'none', inDur: .5, outDur: .4,
-    text: { str: 'Your text', font: 'Montserrat', size: 84, color: '#ffffff', strokeW: 0, stroke: '#000000', bg: null, shadow: 'rgba(0,0,0,.5)', align: 'center', weight: 800, ...savedStyle() }, ...over };
+    text: { str: 'Your text', font: 'Montserrat', size: 110, color: '#ffffff', strokeW: 0, stroke: '#000000', bg: null, shadow: 'rgba(0,0,0,.5)', align: 'center', weight: 800, ...savedStyle() }, ...over };
   loadFont(l.text.font).then(() => player.draw()); P.layers.push(l); commit(true); sel = { type: 'layer', id: l.id }; refresh(); renderTools(); openText(l); return l;
 }
 function savedStyle() { try { const v = JSON.parse(localStorage.getItem('ve-style') || 'null'); if (!v || typeof v !== 'object') return {}; const o = {}; ['font', 'size', 'color', 'strokeW', 'stroke', 'bg', 'shadow', 'glow', 'hi', 'words', 'upper', 'italic', 'weight', 'spacing', 'align'].forEach(k => { if (k in v && (typeof v[k] === 'string' || typeof v[k] === 'number' || typeof v[k] === 'boolean' || v[k] === null)) o[k] = typeof v[k] === 'string' ? v[k].slice(0, 40) : v[k]; }); if (o.font && !FONTS[o.font]) delete o.font; return o; } catch (e) { return {}; } }

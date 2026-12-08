@@ -55,10 +55,11 @@ export function layout(P) {
   P.main.forEach((c, i) => { const d = clipDur(c); out.push({ c, start: t, dur: d, i }); const tr = c.trans && i < P.main.length - 1 ? Math.min(c.trans.dur, d / 2, clipDur(P.main[i + 1]) / 2) : 0; t += d - tr; });
   return out;
 }
+// the video ends where the last clip ends (music or text running past it is cut off there, like CapCut);
+// with no clips, it lasts as long as the text, stickers and overlays
 export function total(P) {
-  const L = layout(P); let end = L.length ? L[L.length - 1].start + L[L.length - 1].dur : 0;
-  P.layers.forEach(x => { end = Math.max(end, x.start + x.dur); }); P.audio.forEach(a => { if (!a.loopToEnd) end = Math.max(end, a.start + aDur(a)); });
-  return end;
+  const L = layout(P); if (L.length) return L[L.length - 1].start + L[L.length - 1].dur;
+  let end = 0; P.layers.forEach(x => { end = Math.max(end, x.start + x.dur); }); return end;
 }
 export const aDur = a => Math.max(0.05, (a.out - a.in) / (a.speed || 1));
 
