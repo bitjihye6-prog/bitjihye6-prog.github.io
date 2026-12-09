@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio editor · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free online audio editor: cut, join and mix tracks, record voice, noise reduction, voice and music split (karaoke), echo, reverb, EQ, fades. Save WAV or M4A. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/audio-editor/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/audio-editor/">
+<meta property="og:title" content="Audio editor · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free online audio editor: cut, join and mix tracks, record voice, noise reduction, voice and music split (karaoke), echo, reverb, EQ, fades. Save WAV or M4A. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Audio tool</p><h1>Audio editor</h1><p class="lede">Cut, join and mix sound on tracks, record your voice, reduce noise, split voice from music, add echo and reverb, and save.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel wide"><div id="ae-open"><label class="drop" id="ae-drop" tabindex="0" for="ae-file"><input id="ae-file" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus,.webm" multiple hidden><strong>Open sound files</strong><small>MP3, WAV, M4A, OGG, FLAC, or a video’s sound · several at once</small></label><div class="row" style="margin-top:12px"><button class="btn ghost sm" id="ae-blank" type="button">Start empty (to record)</button></div></div><div class="ved ed" id="ae" hidden><div class="ved-top"><button class="v-ib" id="ae-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="ae-redo" type="button" aria-label="Redo" disabled>↷</button><span class="sp"></span><button class="btn" id="ae-export" type="button">Save</button></div><div class="ed-stage ae-stage" id="ae-stage"><canvas id="ae-cv" aria-label="Timeline. Tap a clip to pick it, drag to move it, drag its ends to trim. Tap the top strip to move the playhead."></canvas></div><div class="ved-bar"><button class="v-ib play" id="ae-play" type="button" aria-label="Play or pause">▶</button><button class="v-ib" id="ae-home" type="button" aria-label="Back to the start">⏮</button><span id="ae-time">0:00.0 / 0:00.0</span><span class="sp"></span><button class="v-ib" id="ae-zo" type="button" aria-label="Zoom out">−</button><button class="v-ib" id="ae-fitall" type="button" aria-label="Show everything">⤢</button><button class="v-ib" id="ae-zi" type="button" aria-label="Zoom in">+</button></div><p class="ed-hint" id="ae-hint"></p><div class="ved-tools" id="ae-tools" role="toolbar"></div><div class="ved-sheet" id="ae-sheet" hidden><div class="ved-sh-h"><b id="ae-sh-title"></b><button class="v-ib" id="ae-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="ae-sh-body"></div></div><input id="ae-file2" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus,.webm" multiple hidden></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/audio-editor.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

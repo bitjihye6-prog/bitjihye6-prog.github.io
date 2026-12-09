@@ -40,6 +40,7 @@ TOOLS = [
   ('icon-maker', 'Icon maker', 'favicon.ico and app icons in every size', 'img', 'IMG', True),
   ('color-picker', 'Colour picker', 'Colour codes and a palette from a photo', 'img', 'IMG', True),
   ('remove-background', 'Remove background', 'Cut a person or object out of a photo', 'img', 'IMG', True),
+  ('audio-editor', 'Audio editor', 'Tracks, noise reduction, voice and music split', 'vid', 'WAV', True),
   ('compress-video', 'Compress video', 'Smaller videos for WhatsApp and email', 'vid', 'VID', True),
   ('trim-video', 'Trim video', 'Keep only the part you want', 'vid', 'VID', True),
   ('video-to-gif', 'Video to GIF', 'A short clip as an animated GIF', 'vid', 'GIF', True),
