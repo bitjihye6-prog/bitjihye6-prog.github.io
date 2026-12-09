@@ -1,12 +1,15 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
-// Lastly and Renvo come first and play their AI-made scenes (one video, /media/scenes/): the scene plays, then the phone
-// in it shows the real app. Going from Lastly to Renvo plays the bridge between the two scenes.
+// Lastly and Renvo come first and play their AI-made scenes (one video, /media/scenes/): the scene plays, the phone in it
+// shows the real app for a moment, then the slide turns into the same phones-and-cards look as the other apps.
+// Going from Lastly to Renvo plays the bridge between the two scenes.
 const SC_Q = { lastly: [[577, 105], [703, 121], [701, 435], [578, 407]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
- { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#e2a981', c3: '#d7bca0', acc: '#b4530c', light: true, dur: 8200,
-   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [['Hydro <b>$114.50</b> · due Wed', 0.30, -0.22], ['Car insurance · <b>expired</b>', -0.42, -0.05], ['<b>3</b> bills due soon', 0.28, 0.18]] } },
- { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#0d1b1e', c3: '#464d50', acc: '#2EE6C8', dur: 8200,
-   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: [['ChatGPT Plus · <b>$28.00</b>', 0.30, -0.22], ['You pay <b>$62.97</b> a month', -0.42, -0.02], ['Scan a <b>receipt</b> to add', 0.28, 0.18]] } },
+ { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', light: true, dur: 11500, screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
+   chips: [['<b>Hydro</b> $84 · due Friday', -0.40, -0.30], ['Passport expires in <b>58 days</b>', 0.30, -0.22], ['Rent <b>paid</b> ✓', 0.26, 0.20]],
+   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [] } },
+ { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#123a7a', c3: '#08142e', acc: '#5EC8FF', dur: 11500, video: '/renvo/img/scan-demo.mp4', sides: ['renvo-finder', 'renvo-saved'],
+   chips: [['Netflix renews in <b>3 days</b>', 0.30, -0.28], ['<b>$816</b> a year on subscriptions', -0.42, -0.18], ['Gym <b>cancelled</b> · saved $520', 0.26, 0.20]],
+   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: [] } },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
@@ -34,6 +37,7 @@ function scnFit() { const W0 = root.offsetWidth, H0 = root.offsetHeight, tall = 
 addEventListener('resize', scnFit); // go() fits it for each slide
 let sA = null; // the scene being shown
 function startScene(a, prev) {
+  a._end = 0;
   const S = a.scene; sA = a; scn.style.setProperty('--t', S.top); scn.style.setProperty('--b', S.bot); scn.classList.add('on'); scn.classList.toggle('light', !!a.light);
   sImg.src = S.img; sImg.style.transform = quad(1080, 2340, SC_Q[a.id]); sImg.style.opacity = 0; sSpots = [];
   S.chips.forEach((c, n) => { sChips[n].innerHTML = c[0]; sChips[n].style.opacity = 0; }); // fixed text from this file only
@@ -52,20 +56,24 @@ function sceneSpots(a) {
       placed.push(bx); return { x, y }; }
     return null; });
 }
+function toPhones(a) { if (!cur || !cur._scene || A[i] !== a) return; a._end = 0; a._phones = true; const old = cur; cur = build(a); a._phones = false; curT = 0; inDir = 1; old.remove();
+  stopScene(); root.classList.remove('light', 'scene'); fit(); }
 function stopScene() { sA = null; scn.classList.remove('on'); setTimeout(() => { if (!sA) sv.pause(); }, 600); }
 function sceneTick() {
   if (!sA) return; const S = sA.scene, t = sv.currentTime;
   if (t >= S.to - .02 && !sv.paused) sv.pause();
   const o = RM ? 1 : Math.min(1, Math.max(0, (t - S.show[0]) / (S.show[1] - S.show[0]))); sImg.style.opacity = o;
   // the information cards float around the phone in the film, like the other apps' cards, in spots that cover no text
-  if (o > .3 && sFit && !sSpots.length) sSpots = sceneSpots(sA);
+  if (o > .3 && sFit && !sSpots.length && S.chips.length) sSpots = sceneSpots(sA);
+  // a moment after the film ends, the slide becomes the phones-and-cards look
+  if (sv.paused && t >= S.to - .05 && !RM) { if (!sA._end) sA._end = performance.now(); else if (performance.now() - sA._end > 900) toPhones(sA); }
   const now = performance.now() / 1000;
   sChips.forEach((c, n) => { const L = sSpots[n], v = Math.max(0, Math.min(1, (o - .5 - n * .12) * 2.5)); if (!L || !v) { c.style.opacity = 0; return; }
     c.style.opacity = v; c.style.transform = `translate3d(${L.x}px, ${L.y + (1 - v) * 18 + Math.sin(now * 1.1 + n * 2) * 4}px, 0)`; });
 }
 function build(a) {
   const o = document.createElement('div'); o.className = 'obj';
-  if (a.scene) { o._scene = true; stage.appendChild(o); return o; }
+  if (a.scene && !a._phones) { o._scene = true; stage.appendChild(o); return o; }
   const screen = a.video ? `<video src="${a.video}" muted playsinline loop autoplay preload="auto"></video>`
     : `<div class="reel">${a.screens.map((s, n) => `<img src="${IMG(s)}" class="${n ? '' : 'on'}" alt="">`).join('')}<i class="tap"></i></div>`;
   o.innerHTML = '<div class="plate"></div><div class="ring"></div>' + a.sides.map(s => `<div class="side"><img src="${IMG(s)}" alt=""></div>`).join('') +
