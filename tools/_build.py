@@ -26,6 +26,7 @@ TOOLS = [
   ('unlock-pdf', 'Unlock PDF', 'Remove a password you know', 'pdf', 'PDF', True),
   ('flatten-pdf', 'Flatten PDF', 'Lock answers and notes into the page', 'pdf', 'PDF', True),
   ('pdf-page-numbers', 'Add page numbers', 'Number every page of a PDF', 'pdf', 'PDF', True),
+  ('design-maker', 'Design maker', 'Posters, thumbnails, posts, cards and logos', 'img', 'DESIGN', True),
   ('photo-editor', 'Photo editor', 'Layers, curves, filters, clone, spot fix, text', 'img', 'EDIT', True),
   ('resize-image', 'Resize image', 'Change the size of a photo by pixels or percent', 'img', 'IMG', True),
   ('compress-image', 'Compress image', 'Make photos smaller without changing their size', 'img', 'IMG', True),

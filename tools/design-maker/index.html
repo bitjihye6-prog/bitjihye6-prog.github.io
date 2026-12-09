@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design maker · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free design maker in your browser: posters, video thumbnails, social posts, flyers, business cards, invitations and logos. Templates, text, shapes, photos, pen tool. Save PNG, JPG, PDF or SVG. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/design-maker/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/design-maker/">
+<meta property="og:title" content="Design maker · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free design maker in your browser: posters, video thumbnails, social posts, flyers, business cards, invitations and logos. Templates, text, shapes, photos, pen tool. Save PNG, JPG, PDF or SVG. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Design tool</p><h1>Design maker</h1><p class="lede">Make posters, thumbnails, social posts, flyers, cards and logos from templates, with text, shapes, photos and a pen tool.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel wide"><div id="dm-open"><h3 class="h3">Start from a template</h3><div class="dm-temps" id="dm-temps"></div><h3 class="h3">Or start blank</h3><div class="row"><button class="btn ghost sm" type="button" data-size="post">Square post</button><button class="btn ghost sm" type="button" data-size="portrait">Portrait post</button><button class="btn ghost sm" type="button" data-size="story">Story</button><button class="btn ghost sm" type="button" data-size="thumb">Video thumbnail</button><button class="btn ghost sm" type="button" data-size="banner">Banner</button><button class="btn ghost sm" type="button" data-size="poster">Poster A4</button><button class="btn ghost sm" type="button" data-size="letter">Flyer</button><button class="btn ghost sm" type="button" data-size="card">Business card</button><button class="btn ghost sm" type="button" data-size="invite">Invitation</button><button class="btn ghost sm" type="button" data-size="logo">Logo</button><button class="btn ghost sm" type="button" data-size="pres">Slide</button></div></div><div class="ved ed" id="dm" hidden><div class="ved-top"><button class="v-ib" id="dm-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="dm-redo" type="button" aria-label="Redo" disabled>↷</button><span class="sp"></span><button class="btn" id="dm-export" type="button">Save</button></div><div class="ed-stage" id="dm-stage"><canvas id="dm-cv" aria-label="Your design. Tap something to change it, drag to move it."></canvas></div><p class="ed-hint" id="dm-hint"></p><div class="ved-tools" id="dm-tools" role="toolbar"></div><div class="ved-sheet" id="dm-sheet" hidden><div class="ved-sh-h"><b id="dm-sh-title"></b><button class="v-ib" id="dm-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="dm-sh-body"></div></div><input id="dm-img" type="file" accept="image/*" hidden></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/design-maker.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>
