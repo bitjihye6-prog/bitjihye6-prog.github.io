@@ -76,8 +76,17 @@
 #cz .scn .st{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:50% 50%}
 #cz .scn video{position:absolute;inset:0;width:100%;height:100%;display:block}
 #cz .scn .scr{position:absolute;left:0;top:0;width:1080px;height:2340px;max-width:none;transform-origin:0 0;opacity:0;border-radius:70px}
+/* light scene (Lastly): dark text */
+#cz.light .copy h2{color:#3b2414}#cz.light .copy p{color:rgba(59,36,20,.82)}#cz.light .copy .k{color:#9a4208}
+#cz.light .copy .b{border-color:rgba(59,36,20,.4);color:#3b2414}
+#cz.light .dots button{color:rgba(59,36,20,.55)}#cz.light .dots button.on{color:#3b2414}#cz.light .dots button.on i{background:#9a4208}
+#cz.light .arrow{color:#3b2414;border-color:rgba(59,36,20,.35);background:rgba(255,255,255,.25)}
+#cz.light .word span{-webkit-text-stroke-color:rgba(255,255,255,.85)}
+#cz.light .grain{opacity:.25}
+#cz.scene .word{opacity:0;transition:opacity .4s} /* the film has its own picture; the big outline word would sit on its phone */
 /* tall screens: the film fades into the colour above and below it */
 #cz .scn.scn-tall .st::before,#cz .scn.scn-tall .st::after{content:"";position:absolute;left:0;right:0;height:14%;z-index:1;pointer-events:none}
 #cz .scn.scn-tall .st::before{top:-1px;background:linear-gradient(var(--t),transparent)}#cz .scn.scn-tall .st::after{bottom:-1px;background:linear-gradient(transparent,var(--b))}
 
 #cz .scn .chip{left:0;top:0;opacity:0;z-index:2;will-change:transform}
+#cz.light .scn .chip{background:rgba(255,248,240,.92);border-color:rgba(59,36,20,.15);color:#3a2010}#cz.light .scn .chip b{color:#9a4208}
