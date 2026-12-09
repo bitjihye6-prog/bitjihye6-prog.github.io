@@ -1,15 +1,16 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
 // Lastly and Renvo come first and play their AI-made scenes (one video, /media/scenes/): the scene plays, the phone in it
-// shows the real app for a moment, then the slide turns into the same phones-and-cards look as the other apps.
+// shows the real app for a moment, then the slide turns into the same phones-and-cards look as the other apps. The film is
+// tinted to the slide's own dark colours and the same information cards float over it from the start, so it is one look.
 // Going from Lastly to Renvo plays the bridge between the two scenes.
 const SC_Q = { lastly: [[577, 105], [703, 121], [701, 435], [578, 407]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
- { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', light: true, dur: 11500, screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
+ { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', dur: 11500, screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
    chips: [['<b>Hydro</b> $84 · due Friday', -0.40, -0.30], ['Passport expires in <b>58 days</b>', 0.30, -0.22], ['Rent <b>paid</b> ✓', 0.26, 0.20]],
-   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [] } },
+   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#0a2a2a', bot: '#0a2a2a', tint: 'hue-rotate(150deg) saturate(.75) brightness(.42) contrast(1.15)' } },
  { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#123a7a', c3: '#08142e', acc: '#5EC8FF', dur: 11500, video: '/renvo/img/scan-demo.mp4', sides: ['renvo-finder', 'renvo-saved'],
    chips: [['Netflix renews in <b>3 days</b>', 0.30, -0.28], ['<b>$816</b> a year on subscriptions', -0.42, -0.18], ['Gym <b>cancelled</b> · saved $520', 0.26, 0.20]],
-   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: [] } },
+   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#08142e', bot: '#08142e', tint: 'hue-rotate(15deg) saturate(1.1) brightness(.55) contrast(1.1)' } },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
@@ -38,9 +39,10 @@ addEventListener('resize', scnFit); // go() fits it for each slide
 let sA = null; // the scene being shown
 function startScene(a, prev) {
   a._end = 0;
-  const S = a.scene; sA = a; scn.style.setProperty('--t', S.top); scn.style.setProperty('--b', S.bot); scn.classList.add('on'); scn.classList.toggle('light', !!a.light);
+  const S = a.scene; sA = a; scn.style.setProperty('--t', S.top); scn.style.setProperty('--b', S.bot); scn.classList.add('on'); sv.style.filter = S.tint || '';
   sImg.src = S.img; sImg.style.transform = quad(1080, 2340, SC_Q[a.id]); sImg.style.opacity = 0; sSpots = [];
-  S.chips.forEach((c, n) => { sChips[n].innerHTML = c[0]; sChips[n].style.opacity = 0; }); // fixed text from this file only
+  S.chips = a.chips; S.chips.forEach((c, n) => { sChips[n].innerHTML = c[0]; sChips[n].style.opacity = 0; }); // the same cards as the phones view; fixed text from this file only
+  a._t0 = -1;
   const fromPrev = prev && prev.scene && prev.scene.to <= S.bridge + .01 && sv.currentTime >= S.bridge - .2;
   try { sv.currentTime = RM ? S.to : fromPrev ? Math.max(sv.currentTime, S.bridge) : S.from; } catch (e) { /* not loaded yet */ }
   if (!RM) sv.play().catch(() => {});
@@ -64,11 +66,12 @@ function sceneTick() {
   if (t >= S.to - .02 && !sv.paused) sv.pause();
   const o = RM ? 1 : Math.min(1, Math.max(0, (t - S.show[0]) / (S.show[1] - S.show[0]))); sImg.style.opacity = o;
   // the information cards float around the phone in the film, like the other apps' cards, in spots that cover no text
-  if (o > .3 && sFit && !sSpots.length && S.chips.length) sSpots = sceneSpots(sA);
+  if (sFit && !sSpots.length && S.chips.length) sSpots = sceneSpots(sA);
+  if (sA._t0 < 0 && !sv.paused) sA._t0 = t;
   // a moment after the film ends, the slide becomes the phones-and-cards look
-  if (sv.paused && t >= S.to - .05 && !RM) { if (!sA._end) sA._end = performance.now(); else if (performance.now() - sA._end > 900) toPhones(sA); }
-  const now = performance.now() / 1000;
-  sChips.forEach((c, n) => { const L = sSpots[n], v = Math.max(0, Math.min(1, (o - .5 - n * .12) * 2.5)); if (!L || !v) { c.style.opacity = 0; return; }
+  if (sv.paused && t >= S.to - .05 && !RM) { if (!sA._end) sA._end = performance.now(); else if (performance.now() - sA._end > 900) { toPhones(sA); return; } }
+  const now = performance.now() / 1000, t0 = sA._t0;
+  sChips.forEach((c, n) => { const L = sSpots[n], v = RM ? 1 : t0 < 0 ? 0 : Math.max(0, Math.min(1, (t - t0 - .6 - n * .35) * 2.5)); if (!L || !v) { c.style.opacity = 0; return; }
     c.style.opacity = v; c.style.transform = `translate3d(${L.x}px, ${L.y + (1 - v) * 18 + Math.sin(now * 1.1 + n * 2) * 4}px, 0)`; });
 }
 function build(a) {
