@@ -8,6 +8,9 @@ CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'se
 
 # id, name, short line, category, icon letters, live?
 TOOLS = [
+  ('edit-pdf', 'PDF editor', 'Add or change text, highlight, draw, sign', 'pdf', 'EDIT', True),
+  ('word-to-pdf', 'Word to PDF', 'Turn a .docx into a PDF', 'pdf', 'DOC', True),
+  ('pdf-to-word', 'PDF to Word', 'Turn a PDF into an editable .docx', 'pdf', 'DOC', True),
   ('compress-pdf', 'Compress PDF', 'Make a PDF small enough to email or upload', 'pdf', 'PDF', True),
   ('merge-pdf', 'Merge PDF', 'Join several PDFs into one, in any order', 'pdf', 'PDF', True),
   ('split-pdf', 'Split PDF', 'Pull out the pages you need', 'pdf', 'PDF', True),
@@ -133,7 +136,7 @@ CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', '
 E = html.escape
 
 exec(open(os.path.join(ROOT, '_ko.py')).read())
-START = ['video-editor', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
+START = ['video-editor', 'edit-pdf', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
 OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
 
 def page(path, title, desc, body, scripts, ko=False):
@@ -283,6 +286,7 @@ exec(open(os.path.join(ROOT, '_pages4.py')).read())
 exec(open(os.path.join(ROOT, '_pages5.py')).read())
 exec(open(os.path.join(ROOT, '_pages6.py')).read())
 exec(open(os.path.join(ROOT, '_pages7.py')).read())
+exec(open(os.path.join(ROOT, '_pages8.py')).read())
 # the install details, and the list of files saved for offline use once the tools are installed
 import json
 json.dump({'name': 'Drakiverse Tools', 'short_name': 'Tools', 'description': 'Free PDF, image, video and everyday tools. Nothing uploaded.',

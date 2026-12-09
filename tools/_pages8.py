@@ -1,0 +1,31 @@
+# Big editors (Dec 2026): PDF editor, Word and PDF converters, photo editor, design maker, audio editor, motion maker, music maker.
+# Run through tools/_build.py (it defines tool(), PILLS, TAIL and friends). The editors share js/tools/shell.js.
+def SHELL(p, stage, top='', bar='', export='Save', extra=''):
+    return (f'<div class="ved ed" id="{p}">'
+            f'<div class="ved-top"><button class="v-ib" id="{p}-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="{p}-redo" type="button" aria-label="Redo" disabled>↷</button>'
+            f'<span class="sp"></span>{top}<button class="btn" id="{p}-export" type="button">{export}</button></div>'
+            f'{stage}{bar}<p class="ed-hint" id="{p}-hint"></p>'
+            f'<div class="ved-tools" id="{p}-tools" role="toolbar"></div>'
+            f'<div class="ved-sheet" id="{p}-sheet" hidden><div class="ved-sh-h"><b id="{p}-sh-title"></b><button class="v-ib" id="{p}-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="{p}-sh-body"></div></div>'
+            f'{extra}</div>')
+OUT = '<div class="ed-out" id="out"></div>'
+
+pages8 = [
+ ('edit-pdf', 'PDF tool', 'PDF editor', 'Add and change text, highlight, white out, draw, add pictures, shapes and signatures on any PDF, then save it.',
+  P(PDF1 + FILES + '<div id="opts" hidden>' + SHELL('pe',
+    '<div class="ed-stage" id="pe-stage"><div class="ed-page" id="pe-page"><canvas id="pe-pv" aria-label="The PDF page"></canvas><canvas class="ed-layer" id="pe-ov" aria-label="Your changes. Tap or draw on the page."></canvas></div></div>',
+    bar='<div class="ved-bar ed-pages"><button class="v-ib" id="pe-prev" type="button" aria-label="Previous page">‹</button><span id="pe-pgn">Page 1</span><button class="v-ib" id="pe-next" type="button" aria-label="Next page">›</button><span class="sp"></span><button class="v-ib" id="pe-zo" type="button" aria-label="Zoom out">−</button><button class="v-ib" id="pe-zi" type="button" aria-label="Zoom in">+</button></div>',
+    export='Save PDF', extra='<input id="pe-img" type="file" accept="image/png,image/jpeg,image/webp" hidden>') + '</div>' + TAIL + RES('Download PDF')),
+  'Free online PDF editor: add or change text, highlight, white out, draw, add images, shapes and signatures. Your file never leaves your device.', FOLD),
+ ('word-to-pdf', 'PDF tool', 'Word to PDF', 'Turn a Word document (.docx) into a PDF with real, selectable text.',
+  P(drop('.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'Drop a Word file here', '.docx · or tap to choose one') + FILES +
+    '<div id="opts" hidden><p class="note">Keeps headings, bold and italic, colours, lists, tables, pictures, page breaks, page size and margins. Fonts are matched to the closest standard PDF font.</p>'
+    '<div class="row"><button class="btn" id="go" disabled>Make PDF</button></div></div>' + TAIL + RES('Download PDF')),
+  'Convert Word to PDF free in your browser: .docx to PDF with selectable text, headings, lists, tables and pictures. Nothing is uploaded.', DRAKIO),
+ ('pdf-to-word', 'PDF tool', 'PDF to Word', 'Turn a PDF into a Word document (.docx) you can edit.',
+  P(PDF1 + FILES + '<div id="opts" hidden>' + RADIO('mode', [('text', 'Editable text', 'Paragraphs, headings, bold and italic, ready to change in Word'), ('pics', 'Exact look', 'Each page goes in as a picture, looking just like the PDF')]) +
+    '<div class="row"><button class="btn" id="go" disabled>Make Word file</button></div></div>' + TAIL + RES('Download Word file')),
+  'Convert PDF to Word free in your browser: an editable .docx with paragraphs, headings and bold, or the exact look. Nothing is uploaded.', DRAKIO),
+]
+for (path, kick, title, lede, panel, desc, extra) in pages8:
+    tool(path, kick, title, lede, PILLS, panel, desc, '/js/tools/' + path + '.js', extra)

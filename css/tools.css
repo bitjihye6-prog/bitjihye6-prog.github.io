@@ -295,3 +295,11 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .v-grid.filters{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 .v-fl{padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px}.v-fl canvas{width:100%;height:auto;max-height:110px;object-fit:cover;border-radius:7px;background:#05070d}.v-fl span{font-size:12px}
 .v-fl[hidden]{display:none}
+/* shared editor shell (shell.js) */
+.v-in{display:flex;flex-direction:column;gap:6px;margin:6px 0;font-size:13px;color:var(--mut,#9fb0bf)}.v-in input{width:100%;font-size:16px}
+.ed-stage{position:relative;overflow:auto;background:#0a1118;border-radius:12px;min-height:320px;height:clamp(320px,calc(100svh - 330px),760px);touch-action:none;display:grid;place-items:center}
+.ed-stage canvas{display:block}
+.ed-stage .ed-layer{position:absolute;left:0;top:0}
+.ed-page{position:relative;margin:auto;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ed-pages{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut,#9fb0bf)}
+.ed-hint{font-size:12.5px;color:var(--mut,#9fb0bf);min-height:18px;margin:2px 4px}
