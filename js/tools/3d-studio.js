@@ -1,5 +1,5 @@
-/* 3D Studio: an easy, Blender-style scene editor in this tab (three.js r187, self-hosted). Make a shot, then export an MP4 and its
-   first and last frames for Higgsfield. Files open as local blob: addresses; nothing is uploaded. Typed text is only drawn in 3D or set with textContent. */
+/* 3D Studio: an easy 3D scene editor in this tab (three.js r187, self-hosted). Make a shot, then export an MP4 and its
+   first and last frames for AI video apps. Files open as local blob: addresses; nothing is uploaded. Typed text is only drawn in 3D or set with textContent. */
 import { THREE, loadModel, MODEL_EXT, exportModel, encode, fonts3d } from './three-kit.js';
 import { OrbitControls } from '/js/lib/three/addons/controls/OrbitControls.js';
 import { TransformControls } from '/js/lib/three/addons/controls/TransformControls.js';
@@ -149,7 +149,7 @@ function openObjects() { const b = openSheet('Objects'); if (!S.objs.length) el(
   S.objs.forEach(d => { const r = el('div', 'v-proj', b), n = el('input', '', r); n.type = 'text'; n.value = d.name; n.maxLength = 30; n.setAttribute('aria-label', 'Name'); n.addEventListener('change', () => { d.name = n.value.slice(0, 30); commit(); });
     const s = el('button', 'btn ghost sm', r, 'Select'); s.type = 'button'; s.addEventListener('click', () => select(d.id)); const h = el('button', 'btn ghost sm', r, d.visible === false ? 'Show' : 'Hide'); h.type = 'button'; h.addEventListener('click', () => { d.visible = d.visible === false; commit(); openObjects(); }); }); }
 function openLength() { const b = openSheet('Length and shape'); choices(b, { 3: '3 s', 5: '5 s', 8: '8 s', 10: '10 s', 15: '15 s' }, String(S.dur), k => { S.dur = +k; $('#s-t').max = S.dur; showTime(); renderKeys(); });
-  el('h4', '', b, 'Video shape'); choices(b, { '16:9': '16:9 wide', '9:16': '9:16 tall', '1:1': '1:1 square', '4:5': '4:5' }, S.ratio, k => { S.ratio = k; }); el('p', 'note', b, 'Higgsfield videos are usually 5 or 10 seconds.'); }
+  el('h4', '', b, 'Video shape'); choices(b, { '16:9': '16:9 wide', '9:16': '9:16 tall', '1:1': '1:1 square', '4:5': '4:5' }, S.ratio, k => { S.ratio = k; }); el('p', 'note', b, 'AI video apps usually make 5 or 10 second videos.'); }
 
 // ── templates ──
 const TPL = {
@@ -189,11 +189,11 @@ function renderKeys() { const k = $('#s-keys'); k.textContent = ''; const d = fi
   (d ? d.kf : []).forEach(x => { const i = el('button', 'kf', k); i.type = 'button'; i.style.left = (x.t / dur * 100) + '%'; i.setAttribute('aria-label', 'Keyframe at ' + fmt(x.t)); i.addEventListener('click', () => { t = x.t; tr.value = t; showTime(); }); });
   S.cam.kf.forEach(x => { const i = el('button', 'kf cam', k); i.type = 'button'; i.style.left = (x.t / dur * 100) + '%'; i.setAttribute('aria-label', 'Camera point at ' + fmt(x.t)); i.addEventListener('click', () => { t = x.t; tr.value = t; showTime(); }); }); }
 
-// ── export for Higgsfield ──
+// ── export for AI video apps ──
 $('#s-export').addEventListener('click', openExport);
 function renderAt(w, h, time) { exporting = true; frame(time, true); const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); shot.aspect = w / h; shot.updateProjectionMatrix(); renderer.render(scene, shot); return () => { exporting = false; renderer.setPixelRatio(pr); size(); }; }
 const pngOf = (w, h, time) => new Promise(res => { const undo = renderAt(w, h, time); cv.toBlob(b => { undo(); res(b); }, 'image/png'); });
-function openExport() { playing = false; syncPlay(); const b = openSheet('Export for Higgsfield'), o = { res: 720, fps: 24 };
+function openExport() { playing = false; syncPlay(); const b = openSheet('Export for AI video'), o = { res: 720, fps: 24 };
   el('h4', '', b, 'Quality'); choices(b, { 720: '720p', 1080: '1080p' }, '720', k => { o.res = +k; }); choices(b, { 24: '24 fps', 30: '30 fps' }, '24', k => { o.fps = +k; });
   el('p', 'note', b, S.ratio + ' · ' + S.dur + ' seconds. Change these under Length.');
   const go = el('button', 'btn', b, 'Make video and start/end frames'); go.type = 'button'; const pr = el('div', 'v-prog', b), bar = el('i', '', pr); pr.hidden = true; const out = el('div', 'v-res', b);
@@ -204,7 +204,7 @@ function openExport() { playing = false; syncPlay(); const b = openSheet('Export
       const r = await encode(cv, w, h, o.fps, N, i => { frame(i / o.fps, true); renderer.setViewport(0, 0, w, h); renderer.render(scene, shot); }, p => { bar.style.width = Math.round(p * 100) + '%'; }); undo(); frame(t);
       say('Done! ' + w + ' × ' + h + ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB'); const v = el('video', 'v-out', out); v.src = URL.createObjectURL(r.blob); v.controls = true; v.playsInline = true; v.loop = true; requestAnimationFrame(() => out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       const row = el('div', 'v-row wrap', out); [['Video', r.blob, 'scene.' + r.ext], ['Start frame', first, 'start-frame.png'], ['End frame', lastF, 'end-frame.png']].forEach(([n, bl, fn]) => { const x = el('button', 'btn' + (n === 'Video' ? '' : ' ghost'), row, 'Save ' + n.toLowerCase()); x.type = 'button'; x.addEventListener('click', () => download(bl, fn)); });
-      const g = el('ol', 'hf', out); ['Open Higgsfield and choose Create → Video.', 'For a shot that starts and ends like yours: upload Start frame and End frame, and describe the style (for example “photoreal, golden light, 35mm film”).', 'To copy the movement: use a feature that takes a reference or motion video, and upload the Video.', 'Your 3D scene sets the layout and camera move; Higgsfield adds the realistic look.'].forEach(s => el('li', '', g, s));
+      const g = el('ol', 'hf', out); ['Open your AI video app and start a new video from images.', 'For a shot that starts and ends like yours: upload Start frame and End frame, and describe the style (for example “photoreal, golden light, 35mm film”).', 'To copy the movement: use a feature that takes a reference or motion video, and upload the Video.', 'Your 3D scene sets the layout and camera move; the AI video app adds the realistic look.'].forEach(s => el('li', '', g, s));
     } catch (e) { exporting = false; size(); say(e.message || 'The video couldn’t be made.', true); }
     go.disabled = false; pr.hidden = true; bar.style.width = '0'; });
 }

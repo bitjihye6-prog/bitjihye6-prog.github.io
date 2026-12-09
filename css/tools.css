@@ -289,3 +289,9 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 @media (max-width:560px){.pills{padding-right:86px}}
 @media (max-width:480px){#std #s-m0,#std #s-m1,#std #s-m2{display:none}#std .ved-top .v-ib{min-width:36px;height:38px}}
 .std-stage{height:clamp(240px,calc(100svh - 360px),640px)}
+.v-ftabs{flex:none;min-height:44px;display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}.v-ftabs::-webkit-scrollbar{display:none}
+.v-ftab{flex:none;white-space:nowrap;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg,#EEF2F6);font:500 13px Inter,system-ui;cursor:pointer}
+.v-ftab.on{border-color:#7FE3D0;background:rgba(127,227,208,.12);color:#b9fff2}
+.v-grid.filters{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.v-fl{padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px}.v-fl canvas{width:100%;height:auto;max-height:110px;object-fit:cover;border-radius:7px;background:#05070d}.v-fl span{font-size:12px}
+.v-fl[hidden]{display:none}

@@ -16,7 +16,7 @@ export function newClip(m, over = {}) {
     adj: { ...ADJ0 }, crop: { l: 0, t: 0, r: 0, b: 0 }, rot: 0, flipH: false, flipV: false, fit: 'fit', scale: 1, x: 0, y: 0, angle: 0, opacity: 1, kf: [], trans: null, kb: img ? 'in' : 'none', anim: null }, over);
 }
 
-// ── speed curves (CapCut style): rate at points across the clip's source length ──
+// ── speed curves: rate at points across the clip's source length ──
 export const CURVES = {
   montage: [[0, 1], [0.25, 2.5], [0.45, 0.6], [0.6, 0.6], [0.8, 2.5], [1, 1]],
   hero: [[0, 1.6], [0.35, 1.6], [0.45, 0.3], [0.6, 0.3], [0.7, 1.6], [1, 1.6]],
@@ -55,7 +55,7 @@ export function layout(P) {
   P.main.forEach((c, i) => { const d = clipDur(c); out.push({ c, start: t, dur: d, i }); const tr = c.trans && i < P.main.length - 1 ? Math.min(c.trans.dur, d / 2, clipDur(P.main[i + 1]) / 2) : 0; t += d - tr; });
   return out;
 }
-// the video ends where the last clip ends (music or text running past it is cut off there, like CapCut);
+// the video ends where the last clip ends (music or text running past it is cut off there);
 // with no clips, it lasts as long as the text, stickers and overlays
 export function total(P) {
   const L = layout(P); if (L.length) return L[L.length - 1].start + L[L.length - 1].dur;

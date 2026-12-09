@@ -1,5 +1,5 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
-// Lastly and Renvo come first and play their Higgsfield scenes (one video, /media/scenes/): the scene plays, then the phone
+// Lastly and Renvo come first and play their AI-made scenes (one video, /media/scenes/): the scene plays, then the phone
 // in it shows the real app. Going from Lastly to Renvo plays the bridge between the two scenes.
 const SC_Q = { lastly: [[577, 105], [703, 121], [701, 435], [578, 407]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [

@@ -68,7 +68,7 @@
 #cz{user-select:none;-webkit-user-select:none}#cz img,#cz video{-webkit-user-drag:none;user-drag:none;pointer-events:none}#cz a,#cz button{pointer-events:auto}
 @media (max-aspect-ratio:3/5){#cz .stage{top:42%}#cz .phone{width:44vw;left:-22vw;top:-48vw;border-radius:6vw;padding:1.5vw}#cz .phone .scr{border-radius:4.8vw}#cz .side{width:27vw}#cz .ring{width:92vw;height:92vw;left:-46vw;top:-46vw}#cz .plate{width:96vw;left:-48vw;top:44vw}#cz .copy{bottom:11vh}}
 
-/* Lastly and Renvo scenes: the Higgsfield film fills the carousel, then the phone in it shows the real app */
+/* Lastly and Renvo scenes: the AI-made film fills the carousel, then the phone in it shows the real app */
 #cz .scn{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;overflow:hidden;--t:#e2a981;--b:#d7bca0}
 #cz .scn.on{opacity:1}
 #cz .scn .ft,#cz .scn .fb{position:absolute;left:0;right:0;height:50%;transition:background .6s}

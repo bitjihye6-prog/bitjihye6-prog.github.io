@@ -58,7 +58,7 @@ STUDIO = (
  '<input id="s-model" type="file" hidden multiple accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg"><input id="s-photo" type="file" hidden accept="image/*">'
  '</div>'
 )
-tool('3d-studio', '3D tool', '3D Studio', 'Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, and export a video and start/end frames for Higgsfield or any AI video app.', PILLS,
+tool('3d-studio', '3D tool', '3D Studio', 'Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, and export a video and start and end frames for AI video apps.', PILLS,
   '<section class="panel wide">' + STUDIO + TAIL + '</section>',
-  'Free online 3D studio, easy like Blender for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for Higgsfield. Nothing is uploaded.',
+  'Free online 3D studio, easy for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for AI video. Nothing is uploaded.',
   '/js/tools/3d-studio.js', '')
