@@ -44,6 +44,12 @@ pages8 = [
     bar='<div class="ved-bar"><button class="v-ib play" id="ae-play" type="button" aria-label="Play or pause">▶</button><button class="v-ib" id="ae-home" type="button" aria-label="Back to the start">⏮</button><span id="ae-time">0:00.0 / 0:00.0</span><span class="sp"></span><button class="v-ib" id="ae-zo" type="button" aria-label="Zoom out">−</button><button class="v-ib" id="ae-fitall" type="button" aria-label="Show everything">⤢</button><button class="v-ib" id="ae-zi" type="button" aria-label="Zoom in">+</button></div>',
     export='Save', extra='<input id="ae-file2" type="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus,.webm" multiple hidden>').replace('<div class="ved ed" id="ae">', '<div class="ved ed" id="ae" hidden>') + TAIL + '</section>',
   'Free online audio editor: cut, join and mix tracks, record voice, noise reduction, voice and music split (karaoke), echo, reverb, EQ, fades. Save WAV or M4A. Nothing is uploaded.', ''),
+ ('motion-maker', 'Video tool', 'Motion maker', 'Make animated text videos from templates: kinetic words, title reveals, name bars, countdowns, quotes, logo reveals, slideshows and more.',
+  '<section class="panel wide"><div id="mo-open"><h3 class="h3">Pick a template</h3><div class="dm-temps" id="mo-temps"></div></div>'
+  + SHELL('mo', '<div class="ed-stage mo-stage" id="mo-stage"><canvas id="mo-cv" aria-label="Preview of your animation"></canvas></div>',
+    bar='<div class="ved-bar"><button class="v-ib play" id="mo-play" type="button" aria-label="Play or pause">❚❚</button><input id="mo-t" type="range" min="0" max="1000" value="0" aria-label="Time" style="flex:1"><span id="mo-time">0.0 / 5 s</span></div>',
+    export='Save MP4', extra='<input id="mo-photos" type="file" accept="image/*" multiple hidden><input id="mo-music" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" hidden>').replace('<div class="ved ed" id="mo">', '<div class="ved ed" id="mo" hidden>') + TAIL + '</section>',
+  'Free motion graphics maker: animated text, intros, title reveals, name bars, countdowns, quotes, logo reveals and photo slideshows. Save as MP4 with music. Nothing is uploaded.', ''),
 ]
 for (path, kick, title, lede, panel, desc, extra) in pages8:
     tool(path, kick, title, lede, PILLS, panel, desc, '/js/tools/' + path + '.js', extra)
