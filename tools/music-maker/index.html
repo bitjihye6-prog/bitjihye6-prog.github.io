@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music maker · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free music maker: original instrumental background music for videos, lo-fi, hip-hop, trap, pop, house, ambient, cinematic and more. Pick style, mood, tempo and length. Save WAV or M4A. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/music-maker/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/music-maker/">
+<meta property="og:title" content="Music maker · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free music maker: original instrumental background music for videos, lo-fi, hip-hop, trap, pop, house, ambient, cinematic and more. Pick style, mood, tempo and length. Save WAV or M4A. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Audio tool</p><h1>Music maker</h1><p class="lede">Make an original instrumental track in seconds: pick a style and a mood, set the speed and length, and save it for your videos.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel wide"><h3 class="h3">Style</h3><div class="v-grid" id="mm-style"></div><h3 class="h3" style="margin-top:18px">Mood</h3><div class="v-grid" id="mm-mood"></div><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><label class="f">Speed <span id="mm-bpmv">78 BPM</span><input id="mm-bpm" type="range" min="60" max="160" step="1" value="78"></label><label class="f">Length <span id="mm-lenv">1:00</span><input id="mm-len" type="range" min="15" max="240" step="5" value="60"></label><label class="f">Key<select id="mm-key"></select></label></div><div class="row mm-parts" style="margin:6px 0 14px"><label class="chk"><input type="checkbox" data-part="drums" checked> Drums</label><label class="chk"><input type="checkbox" data-part="bass" checked> Bass</label><label class="chk"><input type="checkbox" data-part="chords" checked> Chords</label><label class="chk"><input type="checkbox" data-part="melody" checked> Melody</label><label class="chk"><input type="checkbox" data-part="pad" checked> Pads</label></div><div class="row"><button class="btn" id="mm-go" type="button">♪ Make music</button><button class="btn ghost" id="mm-again" type="button">↻ Make another</button></div><div id="mm-out" hidden style="margin-top:18px"><canvas id="mm-wave" style="width:100%;height:90px;display:block;border-radius:12px;background:rgba(255,255,255,.03)" aria-label="Waveform of your song"></canvas><p class="now" id="mm-info"></p><div class="row"><button class="btn" id="mm-play" type="button">▶ Play</button><button class="btn ghost" id="mm-m4a" type="button">Save M4A</button><button class="btn ghost" id="mm-wav" type="button">Save WAV</button></div></div><p class="note">Every song is written and played on your device by simple rules and small synthesizers, so it is new each time and nothing is sent anywhere. The music you make is yours to use in your videos, free.</p><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/music-maker.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

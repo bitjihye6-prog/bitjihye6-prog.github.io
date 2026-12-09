@@ -320,3 +320,4 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .ae-lvl{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}.ae-lvl i{display:block;height:100%;width:0;background:#ff6a88;transition:width .08s}
 .mo-stage{display:grid;place-items:center;padding:8px}.mo-stage canvas{border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);background:#000}
 #mo-temps canvas{width:108px;height:192px}
+.mm-parts .chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--fg,#EEF2F6);padding:8px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer}.mm-parts .chk input{accent-color:#7FE3D0;width:16px;height:16px}

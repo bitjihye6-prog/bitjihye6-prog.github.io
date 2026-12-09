@@ -41,6 +41,7 @@ TOOLS = [
   ('color-picker', 'Colour picker', 'Colour codes and a palette from a photo', 'img', 'IMG', True),
   ('remove-background', 'Remove background', 'Cut a person or object out of a photo', 'img', 'IMG', True),
   ('motion-maker', 'Motion maker', 'Animated text, intros and slideshows as MP4', 'vid', 'MOTION', True),
+  ('music-maker', 'Music maker', 'Original background music by style and mood', 'vid', 'MUSIC', True),
   ('audio-editor', 'Audio editor', 'Tracks, noise reduction, voice and music split', 'vid', 'WAV', True),
   ('compress-video', 'Compress video', 'Smaller videos for WhatsApp and email', 'vid', 'VID', True),
   ('trim-video', 'Trim video', 'Keep only the part you want', 'vid', 'VID', True),
