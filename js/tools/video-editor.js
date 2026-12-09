@@ -1,8 +1,8 @@
-/* Video editor (InShot / CapCut / Edits style) that runs in this tab. Files open as local blob: addresses and are never uploaded.
+/* Video editor that runs in this tab. Files open as local blob: addresses and are never uploaded.
    Text the visitor types is only ever drawn on the canvas or set with textContent. */
 import { newProject, newClip, media, uid, layout, total, clipDur, aDur, srcAt, setKf, kfAt, editProp, History, fmt, clamp, RATIOS, CURVES, ADJ0, TRANS_MAX } from './ve/core.js';
 import { addMedia, addBitmap, addBlob, thumbs, peaks, isVid, isImg, isAud, audioBuffer } from './ve/media.js';
-import { FILTERS, TRANS, FONTS, loadFont, TEXT_IN, TEXT_OUT, TEXT_LOOP, CAPTION_STYLES, EFFECTS, SHAPES, frameSize, hitLayer } from './ve/render.js';
+import { FILTERS, FILTER_GROUPS, drawFrame, TRANS, FONTS, loadFont, TEXT_IN, TEXT_OUT, TEXT_LOOP, CAPTION_STYLES, EFFECTS, SHAPES, frameSize, hitLayer } from './ve/render.js';
 import { Player } from './ve/player.js';
 import { SFX, sfx, findBeats, recordVoice, ctx } from './ve/audio.js';
 import { exportVideo, reverseMedia, canFast } from './ve/export.js';
@@ -244,7 +244,7 @@ function toggleKf(it) { const st = sel.type === 'clip' ? clipAt(it).start : it.s
 const localT = it => player.t - (sel && sel.type === 'clip' ? (clipAt(it) || { start: 0 }).start : it.start);
 
 // ── panels ──
-function openCanvas() { const b = openSheet('Canvas'); choices(b, Object.fromEntries(Object.keys(RATIOS).map(k => [k, { n: k + ({ '9:16': ' · Reels, TikTok', '1:1': ' · Square', '4:5': ' · Instagram', '16:9': ' · YouTube' }[k] || '') }])), P.ratio, k => { P.ratio = k; sizeCanvas(); }); }
+function openCanvas() { const b = openSheet('Canvas'); choices(b, Object.fromEntries(Object.keys(RATIOS).map(k => [k, { n: k + ({ '9:16': ' · Tall, for stories and short videos', '1:1': ' · Square', '4:5': ' · Instagram', '16:9': ' · YouTube' }[k] || '') }])), P.ratio, k => { P.ratio = k; sizeCanvas(); }); }
 function openBg() { const b = openSheet('Background'); choices(b, { blur: 'Blurred video', color: 'Colour', image: 'Picture' }, P.bg.type, k => { if (k === 'image') { $('#v-bgimg').click(); return; } P.bg.type = k; openBg(); });
   if (P.bg.type === 'blur') slider(b, 'Blur', P.bg.blur || 40, 5, 100, 1, v => { P.bg.blur = v; });
   if (P.bg.type === 'color') swatches(b, 'Colour', P.bg.color, c => { P.bg.color = c; }); }
@@ -259,8 +259,24 @@ function openVolume(it, type) { const b = openSheet('Volume'); slider(b, 'Volume
 function openVFade(c) { const b = openSheet('Picture fade'); slider(b, 'Fade in from black', c.vfadeIn || 0, 0, 3, .1, v => { c.vfadeIn = v; }, v => v.toFixed(1) + 's'); slider(b, 'Fade out to black', c.vfadeOut || 0, 0, 3, .1, v => { c.vfadeOut = v; }, v => v.toFixed(1) + 's'); }
 function openKb(c) { const b = openSheet('Photo motion'); choices(b, { none: 'Still', in: 'Zoom in', out: 'Zoom out', left: 'Pan left', right: 'Pan right' }, c.kb, k => { c.kb = k; });
   slider(b, 'Shown for', c.out - c.in, .5, 30, .1, v => { c.out = c.in + v; renderTimelineSoon(); }, v => v.toFixed(1) + 's'); }
-function openFilters(it) { const b = openSheet('Filters'); choices(b, Object.fromEntries(Object.entries(FILTERS).map(([k, v]) => [k, v.n])), it.filter || 'none', k => { it.filter = k; }, 'filters');
-  slider(b, 'Strength', Math.round((it.fstr ?? 1) * 100), 0, 100, 1, v => { it.fstr = v / 100; }, v => v + '%'); }
+// Filters in groups, each shown on a small picture of this frame
+function openFilters(it) { const b = openSheet('Filters'), tabs = el('div', 'v-ftabs', b), g = el('div', 'v-grid filters', b), btns = {};
+  let group = (FILTERS[it.filter] || {}).c || 'All';
+  const keys = gname => Object.keys(FILTERS).filter(k => k === 'none' || gname === 'All' || FILTERS[k].c === gname);
+  ['All', ...FILTER_GROUPS].forEach(n => { const t = el('button', 'v-ftab' + (n === group ? ' on' : ''), tabs, n); t.type = 'button'; t.addEventListener('click', () => { group = n; tabs.querySelectorAll('.v-ftab').forEach(x => x.classList.toggle('on', x === t)); show(); }); });
+  const keep = [it.filter, it.fstr], [W0, H0] = [cv.width, cv.height], tw = 96, th = Math.max(54, Math.min(170, Math.round(tw * H0 / W0)));
+  Object.keys(FILTERS).forEach(k => { const bt = el('button', 'v-ch v-fl' + (k === (it.filter || 'none') ? ' on' : ''), g); bt.type = 'button';
+    const c = el('canvas', '', bt); c.width = tw; c.height = th; el('span', '', bt, FILTERS[k].n); btns[k] = bt;
+    bt.addEventListener('click', () => { g.querySelectorAll('.v-ch').forEach(x => x.classList.toggle('on', x === bt)); it.filter = keep[0] = k; player.draw(); commit(true); }); });
+  function show() { const ks = keys(group); Object.entries(btns).forEach(([k, bt]) => { bt.hidden = !ks.includes(k); }); }
+  show();
+  // draw the little pictures a few at a time, so the sheet opens at once
+  const P0 = P, list = Object.keys(FILTERS); let n = 0;
+  (function batch() { if (!b.isConnected || P !== P0) return; const end = Math.min(list.length, n + 8);
+    for (; n < end; n++) { const k = list[n], x = btns[k].querySelector('canvas').getContext('2d'); it.filter = k; it.fstr = 1;
+      try { x.fillStyle = '#05070d'; x.fillRect(0, 0, tw, th); drawFrame(x, P, player.t, player.srcFor, id => media.get(id), {}); } catch (e) { /* frame not ready yet */ } }
+    it.filter = keep[0]; it.fstr = keep[1]; if (n < list.length) requestAnimationFrame(batch); })();
+  slider(b, 'Strength', Math.round((it.fstr ?? 1) * 100), 0, 100, 1, v => { it.fstr = keep[1] = v / 100; }, v => v + '%'); }
 function openAdjust(it) { const b = openSheet('Adjust'); it.adj = it.adj || { ...ADJ0 };
   const auto = el('button', 'btn ghost sm', b, 'Auto adjust'); auto.type = 'button'; auto.addEventListener('click', () => autoAdjust(it));
   [['br', 'Brightness', -60, 60], ['ct', 'Contrast', -60, 60], ['sa', 'Saturation', -100, 100], ['wa', 'Warmth', -60, 60], ['ti', 'Tint', -60, 60], ['hu', 'Hue', -180, 180], ['fd', 'Fade', 0, 60], ['vi', 'Vignette', 0, 90], ['gr', 'Grain', 0, 80], ['bl', 'Blur', 0, 100]]

@@ -74,8 +74,8 @@ TOOLS = [
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
   # fifth batch
-  ('video-editor', 'Video editor', 'Timeline, text, music, effects · like InShot', 'vid', 'EDIT', True),
-  ('3d-studio', '3D Studio', 'Easy Blender-style scenes and camera moves for Higgsfield', 'd3', '3D', True),
+  ('video-editor', 'Video editor', 'Timeline, text, music, filters and effects', 'vid', 'EDIT', True),
+  ('3d-studio', '3D Studio', 'Easy 3D scenes and camera moves for AI video', 'd3', '3D', True),
   ('3d-viewer', '3D model viewer', 'Open GLB, OBJ, STL or PLY and look around', 'd3', '3D', True),
   ('3d-converter', '3D file converter', 'GLB, OBJ, STL and PLY', 'd3', '3D', True),
   ('3d-text', '3D text maker', '3D letters as a picture, video or file', 'd3', 'Aa', True),

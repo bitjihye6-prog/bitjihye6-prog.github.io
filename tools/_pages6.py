@@ -14,7 +14,7 @@ VED = (
  '<input id="v-ovl" type="file" hidden accept="video/*,image/*"><input id="v-srt" type="file" hidden accept=".srt,.vtt,text/vtt,text/plain"><input id="v-bgimg" type="file" hidden accept="image/*">'
  '</div>'
 )
-tool('video-editor', 'Video tool', 'Video editor', 'Trim, split and join clips, add text, music, stickers, filters, transitions and effects, then save an MP4. Like InShot or CapCut, in your browser.', PILLS,
+tool('video-editor', 'Video tool', 'Video editor', 'Trim, split and join clips, add text, music, stickers, filters, transitions and effects, then save an MP4. All in your browser.', PILLS,
   '<section class="panel wide">' + VED + TAIL + '</section>',
-  'Free online video editor like InShot and CapCut: timeline, split, speed, text, captions, music, stickers, filters, transitions, green screen, keyframes. Nothing is uploaded, no watermark.',
+  'Free online video editor: timeline, split, speed, text, captions, music, stickers, filters, transitions, green screen, keyframes. Nothing is uploaded, no watermark.',
   '/js/tools/video-editor.js', '')

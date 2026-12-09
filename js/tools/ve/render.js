@@ -5,14 +5,91 @@ import { RATIOS, layout, srcAt, kfAt, clamp } from './core.js';
 export function frameSize(P, short = 1080) { const [a, b] = RATIOS[P.ratio] || [9, 16]; return a < b ? [short, Math.round(short * b / a / 2) * 2] : [Math.round(short * a / b / 2) * 2, short]; }
 
 // ── looks ──
+// Filters, in groups. Every look is our own mix of the same few steps: a CSS filter (f), warmth (wa), tint (ti), fade (fd),
+// vignette (vi), grain (gr), teal-and-orange (teal), glow, a colour wash (col + ca) and a one-colour picture (mono).
+// Keys of older looks stay the same, so saved projects keep their filter.
+export const FILTER_GROUPS = ['Portrait', 'Everyday', 'Food', 'Travel', 'Film', 'Movie', 'Mood', 'Black & white', 'Night'];
 export const FILTERS = {
-  none: { n: 'None' }, vivid: { n: 'Vivid', f: 'saturate(1.35) contrast(1.08)' }, warm: { n: 'Warm', f: 'saturate(1.1)', wa: 28 }, cool: { n: 'Cool', f: 'saturate(1.05)', wa: -28 },
-  bw: { n: 'B&W', f: 'grayscale(1) contrast(1.15)' }, noir: { n: 'Noir', f: 'grayscale(1) contrast(1.5) brightness(.9)', vi: 45 },
-  vintage: { n: 'Vintage', f: 'sepia(.35) contrast(.92) saturate(.85)', fd: 18, wa: 12, vi: 30 }, film: { n: 'Film', f: 'contrast(1.06) saturate(.9)', gr: 30, fd: 10, wa: 8 },
-  cine: { n: 'Cinematic', f: 'contrast(1.15) saturate(1.05)', teal: 1, vi: 25 }, moody: { n: 'Moody', f: 'brightness(.9) contrast(1.2) saturate(.75)', wa: -12, vi: 35 },
-  pastel: { n: 'Pastel', f: 'brightness(1.08) contrast(.85) saturate(.8)', fd: 22 }, summer: { n: 'Summer', f: 'brightness(1.05) saturate(1.3)', wa: 22 },
-  retro: { n: 'Retro', f: 'sepia(.5) saturate(1.2) hue-rotate(-12deg)', gr: 20, vi: 25 }, dream: { n: 'Dreamy', f: 'brightness(1.1) saturate(1.2) contrast(.9)', glow: 1 },
-  night: { n: 'Night', f: 'brightness(.85) contrast(1.2) saturate(.9)', wa: -30, ti: 10 }, gold: { n: 'Golden', f: 'saturate(1.15) contrast(1.05)', wa: 35, ti: -8 },
+  none: { n: 'None' },
+  // Portrait
+  natural: { n: 'Natural', c: 'Portrait', f: 'brightness(1.04) saturate(1.05) contrast(1.02)', wa: 6 },
+  peach: { n: 'Peach', c: 'Portrait', f: 'brightness(1.06) saturate(1.08) contrast(.96)', wa: 14, ti: 8, fd: 6 },
+  rosy: { n: 'Rosy', c: 'Portrait', f: 'brightness(1.05) saturate(1.1)', ti: 18, wa: 6 },
+  porcelain: { n: 'Porcelain', c: 'Portrait', f: 'brightness(1.12) contrast(.92) saturate(.85)', wa: -6, fd: 10, glow: 1 },
+  honey: { n: 'Honey', c: 'Portrait', f: 'saturate(1.1) contrast(1.04)', wa: 26, fd: 6 },
+  glow: { n: 'Soft glow', c: 'Portrait', f: 'brightness(1.08) contrast(.94)', glow: 1, wa: 8 },
+  clear: { n: 'Clear', c: 'Portrait', f: 'brightness(1.06) contrast(1.08) saturate(1.04)' },
+  // Everyday
+  fresh: { n: 'Fresh', c: 'Everyday', f: 'brightness(1.08) saturate(1.15) contrast(1.02)', wa: -6 },
+  bright: { n: 'Bright', c: 'Everyday', f: 'brightness(1.15) contrast(1.02)' },
+  daily: { n: 'Daily', c: 'Everyday', f: 'saturate(1.08) contrast(1.05)', wa: 4 },
+  latte: { n: 'Latte', c: 'Everyday', f: 'saturate(.85) contrast(.95) brightness(1.04)', wa: 18, fd: 14 },
+  cream: { n: 'Cream', c: 'Everyday', f: 'brightness(1.08) saturate(.9) contrast(.9)', wa: 12, fd: 18 },
+  breeze: { n: 'Breeze', c: 'Everyday', f: 'brightness(1.08) saturate(1.05)', wa: -16, fd: 8 },
+  sunny: { n: 'Sunny', c: 'Everyday', f: 'brightness(1.08) saturate(1.2)', wa: 24 },
+  summer: { n: 'Summer', c: 'Everyday', f: 'brightness(1.05) saturate(1.3)', wa: 22 },
+  pastel: { n: 'Pastel', c: 'Everyday', f: 'brightness(1.08) contrast(.85) saturate(.8)', fd: 22 },
+  // Food
+  tasty: { n: 'Tasty', c: 'Food', f: 'saturate(1.3) contrast(1.08) brightness(1.04)', wa: 14 },
+  crisp: { n: 'Crisp', c: 'Food', f: 'contrast(1.18) saturate(1.12) brightness(1.03)' },
+  juicy: { n: 'Juicy', c: 'Food', f: 'saturate(1.45) contrast(1.05)', ti: 6 },
+  bakery: { n: 'Bakery', c: 'Food', f: 'saturate(1.05) contrast(.98) brightness(1.06)', wa: 30, fd: 8 },
+  brunch: { n: 'Brunch', c: 'Food', f: 'brightness(1.1) saturate(1.1) contrast(.96)', wa: 10, fd: 10 },
+  // Travel
+  vivid: { n: 'Vivid', c: 'Travel', f: 'saturate(1.35) contrast(1.08)' },
+  sky: { n: 'Sky', c: 'Travel', f: 'saturate(1.2) contrast(1.06)', wa: -20, col: '#2f8cff', ca: .12 },
+  forest: { n: 'Forest', c: 'Travel', f: 'saturate(1.15) contrast(1.1) brightness(.96)', ti: -18, vi: 20 },
+  ocean: { n: 'Ocean', c: 'Travel', f: 'saturate(1.2) contrast(1.05)', wa: -26, col: '#00a3b4', ca: .14 },
+  sunset: { n: 'Sunset', c: 'Travel', f: 'saturate(1.25) contrast(1.06)', wa: 34, ti: 10, vi: 20 },
+  gold: { n: 'Golden', c: 'Travel', f: 'saturate(1.15) contrast(1.05)', wa: 35, ti: -8 },
+  desert: { n: 'Desert', c: 'Travel', f: 'saturate(.95) contrast(1.08) sepia(.15)', wa: 28, fd: 8 },
+  alpine: { n: 'Alpine', c: 'Travel', f: 'brightness(1.06) contrast(1.12) saturate(.95)', wa: -22 },
+  // Film
+  film: { n: 'Film', c: 'Film', f: 'contrast(1.06) saturate(.9)', gr: 30, fd: 10, wa: 8 },
+  vintage: { n: 'Vintage', c: 'Film', f: 'sepia(.35) contrast(.92) saturate(.85)', fd: 18, wa: 12, vi: 30 },
+  retro: { n: 'Retro', c: 'Film', f: 'sepia(.5) saturate(1.2) hue-rotate(-12deg)', gr: 20, vi: 25 },
+  s70: { n: '70s', c: 'Film', f: 'sepia(.3) saturate(1.25) contrast(.95) hue-rotate(-8deg)', wa: 20, fd: 14, gr: 18 },
+  s90: { n: '90s', c: 'Film', f: 'saturate(1.15) contrast(1.1)', ti: 8, fd: 12, gr: 26, vi: 15 },
+  instant: { n: 'Instant', c: 'Film', f: 'contrast(.9) saturate(.9) brightness(1.08)', wa: 10, ti: -6, fd: 24, vi: 20 },
+  faded: { n: 'Faded', c: 'Film', f: 'contrast(.82) saturate(.8)', fd: 30 },
+  chrome: { n: 'Chrome', c: 'Film', f: 'contrast(1.2) saturate(1.2)', wa: 6, vi: 20, gr: 10 },
+  mm8: { n: '8mm', c: 'Film', f: 'sepia(.25) contrast(1.1) saturate(.9)', wa: 14, gr: 45, vi: 45, fd: 8 },
+  vhs: { n: 'Tape', c: 'Film', f: 'saturate(1.3) contrast(.95) blur(.4px)', ti: 10, gr: 35, fd: 10 },
+  sepia: { n: 'Sepia', c: 'Film', f: 'sepia(.85) contrast(1.05)', vi: 20 },
+  // Movie
+  cine: { n: 'Cinematic', c: 'Movie', f: 'contrast(1.15) saturate(1.05)', teal: 1, vi: 25 },
+  blockbuster: { n: 'Blockbuster', c: 'Movie', f: 'contrast(1.25) saturate(1.15)', teal: 1, vi: 30 },
+  moody: { n: 'Moody', c: 'Movie', f: 'brightness(.9) contrast(1.2) saturate(.75)', wa: -12, vi: 35 },
+  thriller: { n: 'Thriller', c: 'Movie', f: 'brightness(.88) contrast(1.25) saturate(.6)', ti: -14, vi: 40 },
+  matte: { n: 'Matte', c: 'Movie', f: 'contrast(.9) saturate(.85)', fd: 20, vi: 15 },
+  epic: { n: 'Epic', c: 'Movie', f: 'contrast(1.2) saturate(.9) sepia(.15)', wa: 22, vi: 35 },
+  bleach: { n: 'Bleach', c: 'Movie', f: 'contrast(1.35) saturate(.45) brightness(1.02)', vi: 20 },
+  cyber: { n: 'Cyber', c: 'Movie', f: 'contrast(1.2) saturate(1.3) hue-rotate(-10deg)', ti: 26, wa: -24, vi: 25 },
+  // Mood
+  dream: { n: 'Dreamy', c: 'Mood', f: 'brightness(1.1) saturate(1.2) contrast(.9)', glow: 1 },
+  lavender: { n: 'Lavender', c: 'Mood', f: 'brightness(1.05) saturate(.9) contrast(.95)', col: '#9a7bff', ca: .18, fd: 8 },
+  mint: { n: 'Mint', c: 'Mood', f: 'brightness(1.05) saturate(.95)', col: '#3cffc8', ca: .14, fd: 10 },
+  candy: { n: 'Candy', c: 'Mood', f: 'saturate(1.4) brightness(1.06) contrast(.95)', ti: 16, fd: 6 },
+  toy: { n: 'Toy camera', c: 'Mood', f: 'saturate(1.4) contrast(1.25)', vi: 70, wa: 10 },
+  cross: { n: 'Cross', c: 'Mood', f: 'contrast(1.2) saturate(1.3) hue-rotate(8deg)', ti: -16, wa: 16 },
+  infra: { n: 'Infrared', c: 'Mood', f: 'hue-rotate(160deg) saturate(1.3) contrast(1.1)', ti: 10 },
+  warm: { n: 'Warm', c: 'Mood', f: 'saturate(1.1)', wa: 28 },
+  cool: { n: 'Cool', c: 'Mood', f: 'saturate(1.05)', wa: -28 },
+  // Black & white
+  bw: { n: 'B&W', c: 'Black & white', f: 'grayscale(1) contrast(1.15)' },
+  noir: { n: 'Noir', c: 'Black & white', f: 'grayscale(1) contrast(1.5) brightness(.9)', vi: 45 },
+  silver: { n: 'Silver', c: 'Black & white', f: 'grayscale(1) contrast(1.05) brightness(1.08)', fd: 10 },
+  punch: { n: 'Hard mono', c: 'Black & white', f: 'grayscale(1) contrast(1.8)' },
+  softmono: { n: 'Soft mono', c: 'Black & white', f: 'grayscale(1) contrast(.85) brightness(1.06)', fd: 16 },
+  grainy: { n: 'Grainy mono', c: 'Black & white', f: 'grayscale(1) contrast(1.2)', gr: 45, vi: 25 },
+  blueprint: { n: 'Blue tone', c: 'Black & white', f: 'grayscale(1) contrast(1.1)', mono: '#2a7fff' },
+  rosemono: { n: 'Rose tone', c: 'Black & white', f: 'grayscale(1) contrast(1.05)', mono: '#ff6a9a' },
+  tealmono: { n: 'Teal tone', c: 'Black & white', f: 'grayscale(1) contrast(1.1)', mono: '#2ec4b6' },
+  // Night
+  night: { n: 'Night', c: 'Night', f: 'brightness(.85) contrast(1.2) saturate(.9)', wa: -30, ti: 10 },
+  neon: { n: 'Neon', c: 'Night', f: 'saturate(1.6) contrast(1.2)', ti: 22, wa: -18, glow: 1 },
+  midnight: { n: 'Midnight', c: 'Night', f: 'brightness(.8) contrast(1.15) saturate(.8)', col: '#1d3cff', ca: .16, vi: 35 },
+  city: { n: 'City lights', c: 'Night', f: 'contrast(1.15) saturate(1.2)', wa: 18, glow: 1, vi: 25 },
 };
 function cssFilter(c) {
   const f = FILTERS[c.filter] || FILTERS.none, a = c.adj || {}, k = c.fstr ?? 1, parts = [];
@@ -21,7 +98,7 @@ function cssFilter(c) {
   if (a.bl) parts.push(`blur(${a.bl / 10}px)`);
   return parts.join(' ') || 'none';
 }
-const extras = c => { const f = FILTERS[c.filter] || {}, a = c.adj || {}, k = c.fstr ?? 1; return { wa: (f.wa || 0) * k + (a.wa || 0), ti: (f.ti || 0) * k + (a.ti || 0), vi: (f.vi || 0) * k + (a.vi || 0), gr: (f.gr || 0) * k + (a.gr || 0), fd: (f.fd || 0) * k + (a.fd || 0), teal: f.teal ? k : 0, glow: f.glow ? k : 0 }; };
+const extras = c => { const f = FILTERS[c.filter] || {}, a = c.adj || {}, k = c.fstr ?? 1; return { wa: (f.wa || 0) * k + (a.wa || 0), ti: (f.ti || 0) * k + (a.ti || 0), vi: (f.vi || 0) * k + (a.vi || 0), gr: (f.gr || 0) * k + (a.gr || 0), fd: (f.fd || 0) * k + (a.fd || 0), teal: f.teal ? k : 0, glow: f.glow ? k : 0, col: f.col, ca: (f.ca || 0) * k, mono: f.mono, mk: f.mono ? k : 0 }; };
 let grainC = null; function grain() { if (grainC) return grainC; grainC = document.createElement('canvas'); grainC.width = grainC.height = 256; const x = grainC.getContext('2d'), d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return grainC; }
 // warmth, tint, fade, vignette, grain: painted only over the pixels just drawn (source-atop)
 function finish(x, W, H, e, t) {
@@ -29,6 +106,8 @@ function finish(x, W, H, e, t) {
   if (e.wa) { x.globalAlpha = Math.min(.45, Math.abs(e.wa) / 140); x.fillStyle = e.wa > 0 ? '#ff9a3c' : '#3c9aff'; x.globalCompositeOperation = 'soft-light'; x.fillRect(0, 0, W, H); }
   if (e.ti) { x.globalAlpha = Math.min(.35, Math.abs(e.ti) / 160); x.fillStyle = e.ti > 0 ? '#ff3cd2' : '#3cff6e'; x.globalCompositeOperation = 'soft-light'; x.fillRect(0, 0, W, H); }
   if (e.teal) { x.globalCompositeOperation = 'soft-light'; x.globalAlpha = .35 * e.teal; const g = x.createLinearGradient(0, H, 0, 0); g.addColorStop(0, '#008c8c'); g.addColorStop(1, '#ff9a4a'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  if (e.mono && e.mk) { x.globalCompositeOperation = 'color'; x.globalAlpha = .85 * e.mk; x.fillStyle = e.mono; x.fillRect(0, 0, W, H); }
+  if (e.col && e.ca) { x.globalCompositeOperation = 'soft-light'; x.globalAlpha = Math.min(.6, e.ca * 2); x.fillStyle = e.col; x.fillRect(0, 0, W, H); }
   if (e.fd) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = Math.min(.5, e.fd / 120); x.fillStyle = '#d8d2c8'; x.fillRect(0, 0, W, H); }
   if (e.glow) { x.globalCompositeOperation = 'screen'; x.globalAlpha = .25 * e.glow; x.filter = 'blur(' + Math.round(W / 60) + 'px)'; x.drawImage(x.canvas, 0, 0); x.filter = 'none'; }
   if (e.gr) { x.globalCompositeOperation = 'overlay'; x.globalAlpha = Math.min(.6, e.gr / 100); const p = x.createPattern(grain(), 'repeat'); x.translate(((t * 997) % 256) | 0, ((t * 571) % 256) | 0); x.fillStyle = p; x.fillRect(-256, -256, W + 512, H + 512); x.setTransform(1, 0, 0, 1, 0, 0); }
@@ -219,7 +298,7 @@ export function drawFrame(x, P, t, srcFor, mediaOf, opts = {}) {
   act.forEach((o, i) => {
     const c = o.c, m = mediaOf(c.media), s = m && srcFor(c.id, m); if (!s) return; const lt = t - o.start, fx = tr ? (i === 0 ? tr.A : tr.B) : {};
     if (tr && i === 0 && fx.alpha === 0) return;
-    const fstr = cssFilter(c), ex = extras(c), needs = ex.wa || ex.ti || ex.vi || ex.gr || ex.fd || ex.teal || ex.glow || fx.blur;
+    const fstr = cssFilter(c), ex = extras(c), needs = ex.wa || ex.ti || ex.vi || ex.gr || ex.fd || ex.teal || ex.glow || ex.ca || ex.mk || fx.blur;
     // audio-only fade is separate; this is the picture's own fade in/out
     let fa = 1; if (c.vfadeIn && lt < c.vfadeIn) fa = lt / c.vfadeIn; if (c.vfadeOut && o.dur - lt < c.vfadeOut) fa = Math.min(fa, (o.dur - lt) / c.vfadeOut);
     if (needs) { const [lc, lx] = sc('clip', W, H); lx.clearRect(0, 0, W, H); lx.filter = fstr + (fx.blur ? ` blur(${fx.blur * W / 1080}px)` : ''); place(lx, W, H, c, s, m.w, m.h, lt, o.dur, { ...fx, alpha: 1 }); lx.filter = 'none'; finish(lx, W, H, ex, t);
@@ -234,7 +313,7 @@ export function drawFrame(x, P, t, srcFor, mediaOf, opts = {}) {
     if (l.kind === 'overlay') { const m = mediaOf(l.media), s = m && srcFor(l.id, m); if (!s) continue; let src = s, w = m.w, h = m.h; if (l.chroma && l.chroma.on) [src, w, h] = chroma(s, m.w, m.h, l.chroma);
       const an = textAnim(l, lt); x.save(); x.globalCompositeOperation = l.blend || 'source-over'; x.filter = cssFilter(l); place(x, W, H, l, src, w, h, lt, l.dur, { alpha: an.alpha, s: an.s, dx: an.dx, dy: an.dy, a: an.a }); x.restore(); }
     else if (l.kind === 'effect') effect(x, W, H, l, lt, t, P);
-    else if (l.kind === 'adjust') { const [c, cx] = sc('adj', W, H); cx.drawImage(x.canvas, 0, 0); x.save(); x.clearRect(0, 0, W, H); x.filter = cssFilter(l); x.drawImage(c, 0, 0); x.restore(); const ex = extras(l); if (ex.wa || ex.ti || ex.vi || ex.gr || ex.fd || ex.teal || ex.glow) finish(x, W, H, ex, t); }
+    else if (l.kind === 'adjust') { const [c, cx] = sc('adj', W, H); cx.drawImage(x.canvas, 0, 0); x.save(); x.clearRect(0, 0, W, H); x.filter = cssFilter(l); x.drawImage(c, 0, 0); x.restore(); const ex = extras(l); if (ex.wa || ex.ti || ex.vi || ex.gr || ex.fd || ex.teal || ex.glow || ex.ca || ex.mk) finish(x, W, H, ex, t); }
     else if (l.kind === 'text') drawText(x, W, H, l, lt);
     else if (l.kind === 'sticker') drawSticker(x, W, H, l, lt);
   }
