@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo editor · free, nothing uploaded · Drakiverse Tools</title>
+<meta name="description" content="Free online photo editor: layers, curves, 70 filters, crop, brush, clone stamp, spot fix, object eraser, selections, magic wand and text. Nothing is uploaded.">
+<link rel="canonical" href="https://drakiverse.studio/tools/photo-editor/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/tools/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/tools-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://drakiverse.studio/tools/photo-editor/">
+<meta property="og:title" content="Photo editor · free, nothing uploaded · Drakiverse Tools">
+<meta property="og:description" content="Free online photo editor: layers, curves, 70 filters, crop, brush, clone stamp, spot fix, object eraser, selections, magic wand and text. Nothing is uploaded.">
+<meta property="og:image" content="https://drakiverse.studio/og-v2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="stylesheet" href="/css/tools.css">
+<link rel="stylesheet" href="/css/drip.css">
+</head>
+<body>
+<header class="tnav"><div class="wrap"><a class="b" href="/"><img src="/img/mark-small.svg" alt="" width="24" height="24">drakiverse.studio</a>
+<nav aria-label="Main"><a href="/tools/">Tools</a><a class="opt2" href="/#apps">Apps</a><a href="/#privacy">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="head"><p class="kick">Image tool</p><h1>Photo editor</h1><p class="lede">Layers, curves, filters, crop, brush, clone, spot fix, object eraser, selections and text, all in your browser.</p>
+<div class="pills"><span>Runs on your device</span><span>No sign-up</span><span>Free</span></div></section>
+<section class="panel wide"><div id="ph-open"><label class="drop" id="ph-drop" tabindex="0" for="ph-file"><input id="ph-file" type="file" accept="image/*" hidden><strong>Open a photo</strong><small>JPG, PNG, WebP, HEIC (on phones that support it) · or tap to choose</small></label><p class="note" style="margin-top:12px">Or start blank:</p><div class="row"><button class="btn ghost sm" type="button" data-blank="1080x1080">Square 1080</button><button class="btn ghost sm" type="button" data-blank="1080x1350">Portrait 1080 × 1350</button><button class="btn ghost sm" type="button" data-blank="1080x1920">Tall 1080 × 1920</button><button class="btn ghost sm" type="button" data-blank="1920x1080">Wide 1920 × 1080</button><button class="btn ghost sm" type="button" data-blank="2480x3508">A4 print</button></div></div><div class="ved ed" id="ph" hidden><div class="ved-top"><button class="v-ib" id="ph-undo" type="button" aria-label="Undo" disabled>↶</button><button class="v-ib" id="ph-redo" type="button" aria-label="Redo" disabled>↷</button><span class="sp"></span><button class="btn" id="ph-export" type="button">Save</button></div><div class="ed-stage" id="ph-stage"><canvas id="ph-cv" aria-label="Your picture. Drag to move a layer, two fingers to zoom."></canvas></div><div class="ved-bar ed-pages"><span class="sp"></span><button class="v-ib" id="ph-zo" type="button" aria-label="Zoom out">−</button><button class="v-ib" id="ph-fit" type="button" aria-label="Fit to screen">⤢</button><button class="v-ib" id="ph-zi" type="button" aria-label="Zoom in">+</button></div><p class="ed-hint" id="ph-hint"></p><div class="ved-tools" id="ph-tools" role="toolbar"></div><div class="ved-sheet" id="ph-sheet" hidden><div class="ved-sh-h"><b id="ph-sh-title"></b><button class="v-ib" id="ph-sh-done" type="button" aria-label="Done">✓</button></div><div class="ved-sh-b" id="ph-sh-body"></div></div><input id="ph-add" type="file" accept="image/*" hidden></div><p class="status" id="status" aria-live="polite"></p><div class="bar" id="bar"><i></i></div></section>
+<section class="panel safe"><i class="dot"></i><div><b>Your files stay on this device.</b><br><span class="note">This tool runs inside your browser tab. Nothing is uploaded, nothing you open is stored, and it keeps working without internet once the page has loaded.</span></div></section>
+
+<p><a class="btn ghost" href="/tools/">← All tools</a></p>
+</main>
+<footer class="tfoot"><div class="wrap">Drakiverse Tools run in your browser. Your files are never uploaded, stored or seen by us. Made in Canada · <a href="/">drakiverse.studio</a> · <a href="mailto:hello@drakiverse.studio">hello@drakiverse.studio</a></div></footer>
+<script type="module" src="/js/tools/photo-editor.js"></script><script type="module" src="/js/tools/pwa.js"></script><script type="module" src="/js/tools/helper.js"></script>
+</body>
+</html>

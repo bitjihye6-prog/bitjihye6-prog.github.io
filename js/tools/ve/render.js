@@ -91,17 +91,17 @@ export const FILTERS = {
   midnight: { n: 'Midnight', c: 'Night', f: 'brightness(.8) contrast(1.15) saturate(.8)', col: '#1d3cff', ca: .16, vi: 35 },
   city: { n: 'City lights', c: 'Night', f: 'contrast(1.15) saturate(1.2)', wa: 18, glow: 1, vi: 25 },
 };
-function cssFilter(c) {
+export function cssFilter(c) {
   const f = FILTERS[c.filter] || FILTERS.none, a = c.adj || {}, k = c.fstr ?? 1, parts = [];
   if (f.f && k > 0) parts.push(k >= 1 ? f.f : f.f.replace(/\(([\d.-]+)(deg)?\)/g, (m, v, d) => { const base = /hue/.test(m) ? 0 : /sepia|grayscale/.test(m) ? 0 : 1; return '(' + (base + (v - base) * k).toFixed(3) + (d || '') + ')'; }));
   if (a.br) parts.push(`brightness(${1 + a.br / 100})`); if (a.ct) parts.push(`contrast(${1 + a.ct / 100})`); if (a.sa) parts.push(`saturate(${1 + a.sa / 100})`); if (a.hu) parts.push(`hue-rotate(${a.hu}deg)`);
   if (a.bl) parts.push(`blur(${a.bl / 10}px)`);
   return parts.join(' ') || 'none';
 }
-const extras = c => { const f = FILTERS[c.filter] || {}, a = c.adj || {}, k = c.fstr ?? 1; return { wa: (f.wa || 0) * k + (a.wa || 0), ti: (f.ti || 0) * k + (a.ti || 0), vi: (f.vi || 0) * k + (a.vi || 0), gr: (f.gr || 0) * k + (a.gr || 0), fd: (f.fd || 0) * k + (a.fd || 0), teal: f.teal ? k : 0, glow: f.glow ? k : 0, col: f.col, ca: (f.ca || 0) * k, mono: f.mono, mk: f.mono ? k : 0 }; };
+export const extras = c => { const f = FILTERS[c.filter] || {}, a = c.adj || {}, k = c.fstr ?? 1; return { wa: (f.wa || 0) * k + (a.wa || 0), ti: (f.ti || 0) * k + (a.ti || 0), vi: (f.vi || 0) * k + (a.vi || 0), gr: (f.gr || 0) * k + (a.gr || 0), fd: (f.fd || 0) * k + (a.fd || 0), teal: f.teal ? k : 0, glow: f.glow ? k : 0, col: f.col, ca: (f.ca || 0) * k, mono: f.mono, mk: f.mono ? k : 0 }; };
 let grainC = null; function grain() { if (grainC) return grainC; grainC = document.createElement('canvas'); grainC.width = grainC.height = 256; const x = grainC.getContext('2d'), d = x.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return grainC; }
 // warmth, tint, fade, vignette, grain: painted only over the pixels just drawn (source-atop)
-function finish(x, W, H, e, t) {
+export function finish(x, W, H, e, t) {
   x.save(); x.globalCompositeOperation = 'source-atop';
   if (e.wa) { x.globalAlpha = Math.min(.45, Math.abs(e.wa) / 140); x.fillStyle = e.wa > 0 ? '#ff9a3c' : '#3c9aff'; x.globalCompositeOperation = 'soft-light'; x.fillRect(0, 0, W, H); }
   if (e.ti) { x.globalAlpha = Math.min(.35, Math.abs(e.ti) / 160); x.fillStyle = e.ti > 0 ? '#ff3cd2' : '#3cff6e'; x.globalCompositeOperation = 'soft-light'; x.fillRect(0, 0, W, H); }

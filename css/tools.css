@@ -303,3 +303,10 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .ed-page{position:relative;margin:auto;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .ed-pages{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut,#9fb0bf)}
 .ed-hint{font-size:12.5px;color:var(--mut,#9fb0bf);min-height:18px;margin:2px 4px}
+.ed[hidden]{display:none!important}
+.ph-layers{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ph-ly{display:flex;align-items:center;gap:8px;padding:6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.ph-ly.on{border-color:#7FE3D0;background:rgba(127,227,208,.1)}
+.ph-ly canvas{width:44px;height:44px;border-radius:6px;background:repeating-conic-gradient(#c9ced6 0 25%,#e6e9ee 0 50%) 0 0/12px 12px;flex:none}
+.ph-ly .nm{flex:1;text-align:left;background:none;border:0;color:var(--fg,#EEF2F6);font:500 14px Inter,system-ui;cursor:pointer;padding:8px 4px}
+#ph-stage{display:block;padding:0}#ph-stage canvas{width:100%;height:100%;touch-action:none}

@@ -26,6 +26,13 @@ pages8 = [
   P(PDF1 + FILES + '<div id="opts" hidden>' + RADIO('mode', [('text', 'Editable text', 'Paragraphs, headings, bold and italic, ready to change in Word'), ('pics', 'Exact look', 'Each page goes in as a picture, looking just like the PDF')]) +
     '<div class="row"><button class="btn" id="go" disabled>Make Word file</button></div></div>' + TAIL + RES('Download Word file')),
   'Convert PDF to Word free in your browser: an editable .docx with paragraphs, headings and bold, or the exact look. Nothing is uploaded.', DRAKIO),
+ ('photo-editor', 'Image tool', 'Photo editor', 'Layers, curves, filters, crop, brush, clone, spot fix, object eraser, selections and text, all in your browser.',
+  '<section class="panel wide"><div id="ph-open"><label class="drop" id="ph-drop" tabindex="0" for="ph-file"><input id="ph-file" type="file" accept="image/*" hidden><strong>Open a photo</strong><small>JPG, PNG, WebP, HEIC (on phones that support it) · or tap to choose</small></label>'
+  '<p class="note" style="margin-top:12px">Or start blank:</p><div class="row"><button class="btn ghost sm" type="button" data-blank="1080x1080">Square 1080</button><button class="btn ghost sm" type="button" data-blank="1080x1350">Portrait 1080 × 1350</button><button class="btn ghost sm" type="button" data-blank="1080x1920">Tall 1080 × 1920</button><button class="btn ghost sm" type="button" data-blank="1920x1080">Wide 1920 × 1080</button><button class="btn ghost sm" type="button" data-blank="2480x3508">A4 print</button></div></div>'
+  + SHELL('ph', '<div class="ed-stage" id="ph-stage"><canvas id="ph-cv" aria-label="Your picture. Drag to move a layer, two fingers to zoom."></canvas></div>',
+    bar='<div class="ved-bar ed-pages"><span class="sp"></span><button class="v-ib" id="ph-zo" type="button" aria-label="Zoom out">−</button><button class="v-ib" id="ph-fit" type="button" aria-label="Fit to screen">⤢</button><button class="v-ib" id="ph-zi" type="button" aria-label="Zoom in">+</button></div>',
+    export='Save', extra='<input id="ph-add" type="file" accept="image/*" hidden>').replace('<div class="ved ed" id="ph">', '<div class="ved ed" id="ph" hidden>') + TAIL + '</section>',
+  'Free online photo editor: layers, curves, 70 filters, crop, brush, clone stamp, spot fix, object eraser, selections, magic wand and text. Nothing is uploaded.', ''),
 ]
 for (path, kick, title, lede, panel, desc, extra) in pages8:
     tool(path, kick, title, lede, PILLS, panel, desc, '/js/tools/' + path + '.js', extra)

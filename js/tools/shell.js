@@ -6,7 +6,7 @@ import { $, el } from './common.js';
 
 export const SW = ['#ffffff', '#000000', '#7FE3D0', '#4fb8d8', '#FFE14D', '#ff6a88', '#ff9a3c', '#8fff8a', '#b388ff', '#0b2a3a', '#d0021b', '#1a4fd8'];
 
-export function makeShell(p, { onChange = () => {}, getState, setState, limit = 60 } = {}) {
+export function makeShell(p, { onChange = () => {}, getState, setState, limit = 60, history = true } = {}) {
   const tools = $('#' + p + '-tools'), sheet = $('#' + p + '-sheet'), body = $('#' + p + '-sh-body'), title = $('#' + p + '-sh-title');
   const undoB = $('#' + p + '-undo'), redoB = $('#' + p + '-redo'), U = [], R = [];
   let last = getState ? getState() : null;
@@ -15,8 +15,8 @@ export function makeShell(p, { onChange = () => {}, getState, setState, limit = 
   function commit() { if (!getState) return; const s = getState(); if (s === last) return; U.push(last); if (U.length > limit) U.shift(); R.length = 0; last = s; upd(); }
   function reset() { if (getState) last = getState(); U.length = R.length = 0; upd(); }
   async function step(from, to) { if (!from.length) return; to.push(last); last = from.pop(); await setState(last); upd(); onChange(); }
-  if (undoB) undoB.addEventListener('click', () => step(U, R)); if (redoB) redoB.addEventListener('click', () => step(R, U));
-  document.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (history && undoB) undoB.addEventListener('click', () => step(U, R)); if (history && redoB) redoB.addEventListener('click', () => step(R, U));
+  if (history) document.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
     if (e.key === 'z' && !e.shiftKey) { e.preventDefault(); step(U, R); } else if (e.key === 'y' || (e.key === 'z' && e.shiftKey)) { e.preventDefault(); step(R, U); } });
 
   function clear() { tools.textContent = ''; }
