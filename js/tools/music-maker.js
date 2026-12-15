@@ -3,9 +3,8 @@
    played by small synthesizers with Web Audio. Save WAV or M4A. Nothing is uploaded and no outside service is used. */
 import { $, el, download, fmtSize } from './common.js';
 import * as K from './audiokit.js';
-import { sayer } from './shell.js';
 
-const say = sayer(), cv = $('#mm-wave'), wx = cv.getContext('2d');
+const say = (() => { let tm = 0; return (msg, err) => { const s = document.getElementById('status'); if (!s) return; s.textContent = msg || ''; s.classList.toggle('err', !!err); clearTimeout(tm); if (msg && !err) tm = setTimeout(() => { if (s.textContent === msg) s.textContent = ''; }, 6000); }; })(), cv = $('#mm-wave'), wx = cv.getContext('2d');
 const STYLES = {
   lofi: { n: 'Lo-fi chill', bpm: 78, swing: .18, kit: 'soft', bass: 'sub', chords: 'keys', lead: 'keys', pad: true, vinyl: true, arp: false },
   hiphop: { n: 'Hip-hop beat', bpm: 90, swing: .1, kit: 'boom', bass: 'sub', chords: 'keys', lead: 'pluck', pad: false, vinyl: false, arp: false },

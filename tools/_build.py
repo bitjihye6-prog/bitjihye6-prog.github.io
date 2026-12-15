@@ -8,9 +8,6 @@ CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'se
 
 # id, name, short line, category, icon letters, live?
 TOOLS = [
-  ('edit-pdf', 'PDF editor', 'Add or change text, highlight, draw, sign', 'pdf', 'EDIT', True),
-  ('word-to-pdf', 'Word to PDF', 'Turn a .docx into a PDF', 'pdf', 'DOC', True),
-  ('pdf-to-word', 'PDF to Word', 'Turn a PDF into an editable .docx', 'pdf', 'DOC', True),
   ('compress-pdf', 'Compress PDF', 'Make a PDF small enough to email or upload', 'pdf', 'PDF', True),
   ('merge-pdf', 'Merge PDF', 'Join several PDFs into one, in any order', 'pdf', 'PDF', True),
   ('split-pdf', 'Split PDF', 'Pull out the pages you need', 'pdf', 'PDF', True),
@@ -26,8 +23,6 @@ TOOLS = [
   ('unlock-pdf', 'Unlock PDF', 'Remove a password you know', 'pdf', 'PDF', True),
   ('flatten-pdf', 'Flatten PDF', 'Lock answers and notes into the page', 'pdf', 'PDF', True),
   ('pdf-page-numbers', 'Add page numbers', 'Number every page of a PDF', 'pdf', 'PDF', True),
-  ('design-maker', 'Design maker', 'Posters, thumbnails, posts, cards and logos', 'img', 'ART', True),
-  ('photo-editor', 'Photo editor', 'Layers, curves, filters, clone, spot fix, text', 'img', 'EDIT', True),
   ('resize-image', 'Resize image', 'Change the size of a photo by pixels or percent', 'img', 'IMG', True),
   ('compress-image', 'Compress image', 'Make photos smaller without changing their size', 'img', 'IMG', True),
   ('convert-image', 'Convert image', 'JPG, PNG and WebP, any way round', 'img', 'IMG', True),
@@ -40,9 +35,6 @@ TOOLS = [
   ('icon-maker', 'Icon maker', 'favicon.ico and app icons in every size', 'img', 'IMG', True),
   ('color-picker', 'Colour picker', 'Colour codes and a palette from a photo', 'img', 'IMG', True),
   ('remove-background', 'Remove background', 'Cut a person or object out of a photo', 'img', 'IMG', True),
-  ('motion-maker', 'Motion maker', 'Animated text, intros and slideshows as MP4', 'vid', 'ANIM', True),
-  ('music-maker', 'Music maker', 'Original background music by style and mood', 'vid', '♪', True),
-  ('audio-editor', 'Audio editor', 'Tracks, noise reduction, voice and music split', 'vid', 'WAV', True),
   ('compress-video', 'Compress video', 'Smaller videos for WhatsApp and email', 'vid', 'VID', True),
   ('trim-video', 'Trim video', 'Keep only the part you want', 'vid', 'VID', True),
   ('video-to-gif', 'Video to GIF', 'A short clip as an animated GIF', 'vid', 'GIF', True),
@@ -82,6 +74,7 @@ TOOLS = [
   ('one-rep-max', 'One-rep max and plates', 'Estimate a 1RM, load the bar', 'fit', 'KG', True),
   ('json-formatter', 'JSON formatter', 'Tidy and check JSON', 'util', '{ }', True),
   # fifth batch
+  ('music-maker', 'Music maker', 'Original background music by style and mood', 'vid', '♪', True),
   ('video-editor', 'Video editor', 'Timeline, text, music, filters and effects', 'vid', 'EDIT', True),
   ('3d-studio', '3D Studio', 'Easy 3D scenes and camera moves for AI video', 'd3', '3D', True),
   ('3d-viewer', '3D model viewer', 'Open GLB, OBJ, STL or PLY and look around', 'd3', '3D', True),
@@ -141,7 +134,7 @@ CATS = [('job', 'For job hunting'), ('pdf', 'PDF'), ('img', 'Images'), ('vid', '
 E = html.escape
 
 exec(open(os.path.join(ROOT, '_ko.py')).read())
-START = ['video-editor', 'edit-pdf', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
+START = ['video-editor', 'compress-pdf', 'merge-pdf', 'sign-pdf', 'passport-photo', 'remove-photo-info']   # the "Start here" row
 OGDIR = os.path.join(os.path.dirname(ROOT), 'img', 'og', 'tools')
 
 def page(path, title, desc, body, scripts, ko=False):
