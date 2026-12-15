@@ -113,7 +113,9 @@ function fit() {
   stage.style.top = ''; stage.style.transform = '';
   const W0 = root.offsetWidth, H0 = root.offsetHeight, st = off(stage), ph = o.querySelector('.phone'), obs = obstacles();
   const pl = st.x + ph.offsetLeft, pr = pl + ph.offsetWidth, pt = ph.offsetTop, h = ph.offsetHeight;
-  const nav = document.querySelector('.nav, header'), topLim = Math.max(70, nav ? nav.getBoundingClientRect().bottom + 10 : 70, H0 * .07);
+  const nav = document.querySelector('.nav, header'); let topLim = Math.max(70, nav ? nav.getBoundingClientRect().bottom + 10 : 70, H0 * .07);
+  // the big outline word (BILLS, RENEWALS…) stays readable: the phone starts just under it
+  const wd = $('#word'), wr = wd && wd.textContent ? wd.getBoundingClientRect() : null, rr = root.getBoundingClientRect(); if (wr && wr.height) topLim = Math.max(topLim, wr.bottom - rr.top - wr.height * .12);
   let bot = H0 - 12; obs.forEach(b => { if (b.r > pl - 10 && b.l < pr + 10 && b.t > H0 * .4) bot = Math.min(bot, b.t - 16); });
   const k = Math.max(.45, Math.min(1, (bot - topLim) / h)); let sy = st.y;
   if (k < 1) sy = topLim - k * pt; else { if (sy + pt < topLim) sy = topLim - pt; if (sy + pt + h > bot) sy = bot - pt - h; }
@@ -157,9 +159,9 @@ let outA = null, cur = null, curT = 1, out = null, outT = 1, outDir = -1, inDir 
 function theme(a) { root.style.setProperty('--c1', a.c1); root.style.setProperty('--c3', a.c3); root.style.setProperty('--acc', a.acc); const bg = $('#bg'); bg.classList.remove('fade'); void bg.offsetWidth; bg.classList.add('fade'); }
 function text(a, first) {
   const w = $('#word'), up = a.word;
-  w.style.fontSize = 'min(' + (port() ? 26 : 21) + 'vw, ' + (88 / (up.length * 0.8)).toFixed(1) + 'vw)';
+  w.style.fontSize = 'min(' + (port() ? 26 : 21) + 'vw, ' + (88 / (up.length * 0.8)).toFixed(1) + 'vw, ' + (port() ? 40 : 24) + 'vh)';
   w.className = 'word out';
-  setTimeout(() => { w.innerHTML = [...up].map((ch, n) => `<span style="animation-delay:${n * 0.05}s">${ch}</span>`).join(''); w.className = 'word in'; }, first ? 0 : 380);
+  setTimeout(() => { w.innerHTML = [...up].map((ch, n) => `<span style="animation-delay:${n * 0.05}s">${ch}</span>`).join(''); w.className = 'word in'; requestAnimationFrame(fit); }, first ? 0 : 380);
   const c = $('#copy'); c.className = 'copy'; c.innerHTML = `<div class="k">${a.k}</div><h2>${a.name}</h2><p>${a.h}</p><a class="b" href="#app-${a.id}" data-app="${a.id}">See ${a.name} →</a>`; void c.offsetWidth; setTimeout(() => c.className = 'copy in', first ? 100 : 250);
   root.querySelectorAll('.dots button').forEach((b, k) => b.classList.toggle('on', k === i));
 }
