@@ -20,3 +20,4 @@ credentials*.json
 # Signing keys never belong on the website
 *.jks
 *.keystore
+_preview/
