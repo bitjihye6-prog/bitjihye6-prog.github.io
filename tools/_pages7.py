@@ -58,7 +58,7 @@ STUDIO = (
  '<input id="s-model" type="file" hidden multiple accept=".glb,.gltf,.obj,.stl,.ply,.bin,.png,.jpg,.jpeg"><input id="s-photo" type="file" hidden accept="image/*">'
  '</div>'
 )
-tool('3d-studio', '3D tool', '3D Studio', 'Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, and export a video and start and end frames for AI video apps.', PILLS,
+tool('3d-studio', '3D tool', '3D Studio', 'Build a 3D scene with shapes, text, your models and a posable mannequin, move the camera, give it a film look with glow, light beams and focus blur, and export a video and 4K start and end frames for AI video apps.', PILLS,
   '<section class="panel wide">' + STUDIO + TAIL + '</section>',
-  'Free online 3D studio, easy for beginners: shapes, 3D text, models, posable mannequin, lights, camera moves and keyframes. Export MP4 plus start and end frames for AI video. Nothing is uploaded.',
+  'Free online 3D studio, easy for beginners: shapes, 3D text, models, posable mannequin, lights, fog, camera moves (spiral, dolly zoom, fly over) and keyframes, plus film looks with bloom, light beams, depth of field and colour grades. Export MP4 plus 4K start and end frames for AI video. Nothing is uploaded.',
   '/js/tools/3d-studio.js', '')

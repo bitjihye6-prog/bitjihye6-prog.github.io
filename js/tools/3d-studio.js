@@ -6,6 +6,7 @@ import { TransformControls } from '/js/lib/three/addons/controls/TransformContro
 import { RoomEnvironment } from '/js/lib/three/addons/environments/RoomEnvironment.js';
 import { newScene, newObj, build, apply, setKey, trs, camAt, mood, skyTexture, makeMat, SHAPES, FINISH, POSES, ACTIONS, MOVES, SKIES, MOODS, JOINT_NAMES, D2R, sid } from './studio/scene.js';
 import { download } from './common.js';
+import { createPost, LOOKS, GRADES, isOn } from './studio/post.js';
 
 document.body.dataset.noDrip = '1';
 const $ = s => document.querySelector(s);
@@ -28,7 +29,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.A
 const scene = new THREE.Scene(); scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .6;
 const key = new THREE.DirectionalLight(0xffffff, 2); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0004; key.shadow.normalBias = .02; Object.assign(key.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, far: 60 }); scene.add(key); scene.add(key.target);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x445566, .6); scene.add(hemi);
-const rig = { renderer, scene, key, hemi, extra: [] };
+const rig = { renderer, scene, key, hemi, extra: [] }; const post = createPost(renderer);
 const ground = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshStandardMaterial({ color: '#1a2630', roughness: .95 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 const grid = new THREE.GridHelper(20, 40, 0x4fb8d8, 0x2a3a48); grid.material.transparent = true; grid.material.opacity = .35; grid.position.y = .002; grid.userData.editorOnly = true; scene.add(grid);
 const ed = new THREE.PerspectiveCamera(40, 1, .02, 500); ed.position.set(8, 5, 10);
@@ -43,12 +44,13 @@ const holders = new Map(), assets = { models: new Map(), tex: new Map(), files: 
 let exporting = false; // while true, only the exporter draws on the canvas
 function size() { if (exporting) return; const r = stage.getBoundingClientRect(), w = Math.max(2, r.width), h = Math.max(2, r.height); renderer.setSize(w, h, false); cv.style.width = w + 'px'; cv.style.height = h + 'px'; ed.aspect = w / h; ed.updateProjectionMatrix(); }
 new ResizeObserver(size).observe(stage); size();
-const RATIO = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1, '4:5': .8 };
+const RATIO = { '16:9': 16 / 9, '9:16': 9 / 16, '1:1': 1, '4:5': .8, '2.39:1': 2.39 };
 function world() {
   const W = S.world; scene.background = skyTexture(W.sky); ground.visible = !!W.ground; ground.material.color.set(W.groundColor || '#1a2630'); if (W.sky === 'green') { ground.material.color.set('#00b140'); }
   scene.fog = W.fog ? new THREE.Fog(new THREE.Color((SKIES[W.sky] || SKIES.teal)[2]), 4, 4 + (100 - W.fog) * .8) : null; mood(rig, W.light || 'studio');
 }
-function setShot(time) { const { p, tg } = camAt(S, time); shot.position.copy(p); shot.lookAt(tg); shot.fov = S.cam.fov; shot.aspect = RATIO[S.ratio] || 16 / 9; shot.updateProjectionMatrix(); camHelper.update(); }
+let shotTg = new THREE.Vector3();
+function setShot(time) { const { p, tg, fov } = camAt(S, time); shot.position.copy(p); shot.lookAt(tg); shotTg.copy(tg); shot.fov = fov || S.cam.fov; shot.aspect = RATIO[S.ratio] || 16 / 9; shot.updateProjectionMatrix(); camHelper.update(); }
 function frame(time, forExport) {
   S.objs.forEach(d => { const h = holders.get(d.id); if (h) apply(h, d, time); });
   if (selId && !gizmo.dragging) { const h = holders.get(selId); if (h && gizmo.object !== h) gizmo.attach(h); }
@@ -56,11 +58,23 @@ function frame(time, forExport) {
   const showEd = !forExport && !camView; scene.traverse(o => { if (o.userData.editorOnly) o.visible = showEd && (o !== camHelper || true); });
   if (!showEd) gh.visible = false;
 }
+// the film look (post.js): focus distance, and where the light beams come from (the first lamp you placed, else the sun)
+const look = () => S.look || (S.look = { ...LOOKS.clean[1] });
+function lookOpts(time) { const L = look(); let focus = shot.position.distanceTo(shotTg);
+  if (L.focus) { const h = holders.get(L.focus); if (h) { const b = new THREE.Box3().setFromObject(h); if (!b.isEmpty()) focus = shot.position.distanceTo(b.getCenter(new THREE.Vector3())); } }
+  let light = null; const lamp = S.objs.find(d => d.type === 'light' && d.visible !== false && holders.get(d.id));
+  if (lamp) { light = { pos: holders.get(lamp.id).getWorldPosition(new THREE.Vector3()), color: new THREE.Color(lamp.light.color) }; }
+  else light = { pos: shot.position.clone().add(key.position.clone().normalize().multiplyScalar(300)), color: key.color.clone() };
+  return { focus, light, time }; }
+// draws the shot (with its film look when one is on) at w × h pixels into view { x, y, w, h } of the drawing buffer
+function drawShot(w, h, view, time) { if (isOn(S.look)) post.render(scene, shot, look(), w, h, view, lookOpts(time)); else { renderer.setRenderTarget(null); if (view) { const pr = renderer.getPixelRatio(); renderer.setViewport(view.x / pr, view.y / pr, view.w / pr, view.h / pr); } renderer.render(scene, shot); } }
 // letterbox the shot camera inside the preview when looking through it
 function render() {
   if (camView || playing) { const r = stage.getBoundingClientRect(), a = RATIO[S.ratio] || 16 / 9; let w = r.width, h = r.width / a; if (h > r.height) { h = r.height; w = h * a; }
     renderer.setScissorTest(true); renderer.setClearColor(0x000000, 1); renderer.setViewport(0, 0, r.width, r.height); renderer.setScissor(0, 0, r.width, r.height); renderer.clear();
-    renderer.setViewport((r.width - w) / 2, (r.height - h) / 2, w, h); renderer.setScissor((r.width - w) / 2, (r.height - h) / 2, w, h); renderer.render(scene, shot); renderer.setScissorTest(false); renderer.setViewport(0, 0, r.width, r.height); }
+    renderer.setViewport((r.width - w) / 2, (r.height - h) / 2, w, h); renderer.setScissor((r.width - w) / 2, (r.height - h) / 2, w, h);
+    if (isOn(S.look)) { const pr = renderer.getPixelRatio(), k = Math.min(1, 1600 / (w * pr)); post.render(scene, shot, look(), w * pr * k, h * pr * k, { x: (r.width - w) / 2 * pr, y: (r.height - h) / 2 * pr, w: w * pr, h: h * pr }, lookOpts(t)); } else renderer.render(scene, shot);
+    renderer.setScissorTest(false); renderer.setViewport(0, 0, r.width, r.height); }
   else renderer.render(scene, ed);
 }
 let p0 = 0, t0 = 0;
@@ -101,7 +115,7 @@ function colors(p, label, cur, fn) { const w = el('div', 'v-sw', p); el('span', 
 function renderTools() {
   tools.textContent = ''; const d = find(selId);
   if (!d) { tool('✦', 'Templates', openTemplates); tool('■', 'Shapes', openShapes); tool('A', '3D text', () => add('text')); tool('🧍', 'Mannequin', () => add('mannequin', { p: [0, 0, 0] }));
-    tool('⬚', 'Model', null, { for: 's-model' }); tool('🖼', 'Photo card', null, { for: 's-photo' }); tool('💡', 'Light', () => add('light')); tool('🌍', 'World', openWorld); tool('🎥', 'Camera', openCamera);
+    tool('⬚', 'Model', null, { for: 's-model' }); tool('🖼', 'Photo card', null, { for: 's-photo' }); tool('💡', 'Light', () => add('light')); tool('🌍', 'World', openWorld); tool('🎥', 'Camera', openCamera); tool('🎬', 'Film look', openFilm);
     tool('☰', 'Objects', openObjects); tool('⏱', 'Length', openLength); tool('💾', 'Scenes', openScenes); return; }
   tool('‹', 'Back', () => select(null), { back: true });
   if (d.type === 'text') tool('✎', 'Text', () => openText(d)); if (d.type === 'mannequin') { tool('🧍', 'Pose', () => openPose(d)); tool('🏃', 'Action', () => openAction(d)); }
@@ -136,12 +150,24 @@ function openWorld() { const b = openSheet('World'); const W = S.world; el('h4',
   const l = el('label', 'v-tg', b), i = el('input', '', l); i.type = 'checkbox'; i.checked = W.ground; el('span', '', l, 'Floor'); i.addEventListener('change', () => { W.ground = i.checked; world(); commit(); });
   colors(b, 'Floor colour', W.groundColor, c => { W.groundColor = c; world(); }); slider(b, 'Fog', W.fog || 0, 0, 95, 1, v => { W.fog = v; world(); }, v => v + '%');
   el('p', 'note', b, 'Tip: the Green screen sky makes a plain green background you can key out later.'); }
+function openFilm() { const b = openSheet('Film look'); const L = look(); if (!camView) { camView = true; $('#s-cam').classList.add('on'); }
+  el('p', 'note', b, 'How the camera sees your scene. You see it when you look through the camera, and in the video and pictures.');
+  el('h4', '', b, 'Ready-made looks'); choices(b, Object.fromEntries(Object.entries(LOOKS).map(([k, v]) => [k, v[0]])), null, k => { Object.assign(L, LOOKS[k][1]); openFilm(); });
+  slider(b, 'Glow (bloom)', L.bloom, 0, 100, 1, v => { L.bloom = v; }, v => v + '%');
+  slider(b, 'Light beams', L.rays, 0, 100, 1, v => { L.rays = v; }, v => v + '%');
+  el('p', 'note', b, 'Beams come from the first Light you placed, or from the sun of the World light. Fog under World and objects in front of the light make them stronger.');
+  slider(b, 'Background blur (depth of field)', L.dof, 0, 100, 1, v => { L.dof = v; }, v => v + '%');
+  el('h4', '', b, 'Keep in focus'); choices(b, Object.fromEntries([['', 'What the camera looks at'], ...S.objs.filter(d => d.type !== 'light').map(d => [d.id, d.name])]), L.focus || '', k => { L.focus = k || null; });
+  el('h4', '', b, 'Colour'); choices(b, GRADES, L.grade || 'natural', k => { L.grade = k; });
+  slider(b, 'Dark corners (vignette)', L.vignette, 0, 100, 1, v => { L.vignette = v; }, v => v + '%');
+  slider(b, 'Film grain', L.grain, 0, 100, 1, v => { L.grain = v; }, v => v + '%');
+  slider(b, 'Lens colour edges', L.fringe, 0, 100, 1, v => { L.fringe = v; }, v => v + '%'); }
 function openCamera() { const b = openSheet('Camera'); const C = S.cam;
   const v = el('button', 'btn' + (camView ? '' : ' ghost'), b, camView ? 'Back to the editing view' : 'Look through the camera'); v.type = 'button'; v.addEventListener('click', () => { camView = !camView; $('#s-cam').classList.toggle('on', camView); openCamera(); });
   const set = el('button', 'btn ghost', b, 'Put the camera where I’m looking'); set.type = 'button'; set.addEventListener('click', () => { C.p = ed.position.toArray(); C.target = orbit.target.toArray(); if (C.kf.length) { const k = C.kf.find(k => Math.abs(k.t - t) < .04); if (k) { k.p = C.p; k.target = C.target; } } commit(); say('Camera placed.'); });
   el('h4', '', b, 'Camera move'); choices(b, MOVES, C.kf.length ? null : (C.move || 'none'), k => { C.move = k; C.kf = []; if (!camView) { camView = true; $('#s-cam').classList.add('on'); } play(true); });
   slider(b, 'Move amount', C.amount ?? 1, .2, 2.5, .05, x => { C.amount = x; }, x => x.toFixed(2) + '×'); slider(b, 'Handheld shake', C.shake || 0, 0, 1, .05, x => { C.shake = x; }, x => Math.round(x * 100) + '%');
-  el('h4', '', b, 'Lens'); choices(b, { 60: 'Wide 18mm', 45: '24mm', 35: '35mm', 25: '50mm', 15: 'Close-up 85mm' }, String(C.fov), k => { C.fov = +k; });
+  el('h4', '', b, 'Lens'); choices(b, { 75: 'Ultra-wide 14mm', 60: 'Wide 18mm', 45: '24mm', 35: '35mm', 25: '50mm', 15: 'Close-up 85mm', 10: 'Tele 135mm' }, String(C.fov), k => { C.fov = +k; });
   el('h4', '', b, 'Your own path'); el('p', 'note', b, 'Move the time, frame the view, then add a point. The camera glides between your points.');
   const kk = el('button', 'btn ghost sm', b, '◆ Add a camera point here (' + fmt(t) + ')'); kk.type = 'button'; kk.addEventListener('click', () => { const K = C.kf, k = { t, p: ed.position.toArray(), target: orbit.target.toArray() }; const n = K.findIndex(x => Math.abs(x.t - t) < .04); if (n >= 0) K[n] = k; else { K.push(k); K.sort((a, c) => a.t - c.t); } C.move = null; commit(); renderKeys(); openCamera(); });
   if (C.kf.length) { const c = el('button', 'btn ghost sm', b, 'Remove my camera points (' + C.kf.length + ')'); c.type = 'button'; c.addEventListener('click', () => { C.kf = []; commit(); renderKeys(); openCamera(); }); } }
@@ -149,7 +175,7 @@ function openObjects() { const b = openSheet('Objects'); if (!S.objs.length) el(
   S.objs.forEach(d => { const r = el('div', 'v-proj', b), n = el('input', '', r); n.type = 'text'; n.value = d.name; n.maxLength = 30; n.setAttribute('aria-label', 'Name'); n.addEventListener('change', () => { d.name = n.value.slice(0, 30); commit(); });
     const s = el('button', 'btn ghost sm', r, 'Select'); s.type = 'button'; s.addEventListener('click', () => select(d.id)); const h = el('button', 'btn ghost sm', r, d.visible === false ? 'Show' : 'Hide'); h.type = 'button'; h.addEventListener('click', () => { d.visible = d.visible === false; commit(); openObjects(); }); }); }
 function openLength() { const b = openSheet('Length and shape'); choices(b, { 3: '3 s', 5: '5 s', 8: '8 s', 10: '10 s', 15: '15 s' }, String(S.dur), k => { S.dur = +k; $('#s-t').max = S.dur; showTime(); renderKeys(); });
-  el('h4', '', b, 'Video shape'); choices(b, { '16:9': '16:9 wide', '9:16': '9:16 tall', '1:1': '1:1 square', '4:5': '4:5' }, S.ratio, k => { S.ratio = k; }); el('p', 'note', b, 'AI video apps usually make 5 or 10 second videos.'); }
+  el('h4', '', b, 'Video shape'); choices(b, { '16:9': '16:9 wide', '9:16': '9:16 tall', '1:1': '1:1 square', '4:5': '4:5', '2.39:1': '2.39:1 cinema' }, S.ratio, k => { S.ratio = k; }); el('p', 'note', b, 'AI video apps usually make 5 or 10 second videos.'); }
 
 // ── templates ──
 const TPL = {
@@ -164,10 +190,20 @@ const TPL = {
       newObj('box', { name: 'Table', p: [0, 0, -.5], s: [2, .75, 1], mat: { color: '#8a5a3c', finish: 'gloss', glow: 0, opacity: 1 } }), newObj('sphere', { name: 'Lamp', p: [-.6, .75, -.5], s: [.35, .35, .35], mat: { color: '#ffd9a8', finish: 'glow', glow: 1, opacity: 1 } }),
       newObj('cylinder', { name: 'Vase', p: [.5, .75, -.4], s: [.25, .6, .25], mat: { color: '#7FE3D0', finish: 'glass', glow: 0, opacity: 1 } }), newObj('box', { name: 'Sofa', p: [-2.6, 0, -1.8], s: [1.2, .8, 2.4], mat: { color: '#3c5a6b', finish: 'matte', glow: 0, opacity: 1 } }),
       newObj('light', { name: 'Window light', p: [3, 2.6, 1], light: { kind: 'spot', color: '#ffd9a8', power: 60 } })] })],
+  beams: ['Light beams in fog', () => { const o = [newObj('light', { name: 'Sun', p: [1.3, 4.6, -10], light: { kind: 'point', color: '#ffe2b0', power: 120 } })];
+    for (let i = 0; i < 9; i++) o.push(newObj('cylinder', { name: 'Pillar ' + (i + 1), p: [(i % 3 - 1) * 2.4, 0, -2 - Math.floor(i / 3) * 2.4], s: [.35, 4.5, .35], mat: { color: '#2a2f33', finish: 'matte', glow: 0, opacity: 1 } }));
+    o.push(newObj('mannequin', { name: 'Figure', p: [0, 0, 1.2], r: [0, 180, 0], pose: 'stand' }));
+    return { world: { sky: 'night', ground: true, groundColor: '#14181b', fog: 55, light: 'dramatic' }, cam: { fov: 35, p: [0, 1.4, 7], target: [0, 1.8, -3], kf: [], move: 'push', amount: 1.2, shake: .1 }, look: { ...LOOKS.beams[1] }, objs: o }; }],
+  city: ['City at night', () => { const o = []; let q = 5; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+    for (let x = -3; x <= 3; x++) for (let z = -3; z <= 3; z++) { if (!x && z > -2) continue; const h = 1 + r() * 5.5, glow = r() < .18;
+      o.push(newObj('box', { name: 'Building', p: [x * 1.6, 0, z * 1.6], s: [1.1, h, 1.1], mat: { color: glow ? (r() < .5 ? '#7FE3D0' : '#4fb8d8') : '#1b232b', finish: glow ? 'glow' : 'gloss', glow: glow ? .6 : 0, opacity: 1 } })); }
+    return { world: { sky: 'night', ground: true, groundColor: '#0b1014', fog: 40, light: 'neon' }, cam: { fov: 45, p: [0, 9, 12], target: [0, 1.5, 0], kf: [], move: 'spiral', amount: 1, shake: 0 }, look: { ...LOOKS.night[1] }, objs: o }; }],
+  vertigo: ['Dolly zoom', () => ({ world: { sky: 'sunset', ground: true, groundColor: '#3a2f2a', fog: 25, light: 'golden' }, cam: { fov: 25, p: [0, 1.5, 9], target: [0, 1.4, 0], kf: [], move: 'vertigo', amount: 1.3, shake: 0 }, look: { ...LOOKS.golden[1] },
+    objs: [newObj('mannequin', { name: 'Hero', p: [0, 0, 0], r: [0, 0, 0], pose: 'stand' }), ...[-1, 1].flatMap(sd => [0, 1, 2, 3].map(i => newObj('box', { name: 'Wall', p: [sd * 2.2, 0, -2 - i * 3], s: [.4, 3.5 + i, 2.6], mat: { color: '#8a6a55', finish: 'matte', glow: 0, opacity: 1 } })))] })],
   empty: ['Empty scene', () => ({ world: { sky: 'teal', ground: true, groundColor: '#1a2630', fog: 0, light: 'studio' }, cam: { fov: 35, p: [6, 3.2, 8], target: [0, 1, 0], kf: [], move: null, amount: 1, shake: 0 }, objs: [] })],
 };
 function openTemplates() { const b = openSheet('Start from a template'); const g = el('div', 'v-grid', b); Object.entries(TPL).forEach(([k, [n, f]]) => { const x = el('button', 'v-ch', g, n); x.type = 'button'; x.addEventListener('click', () => useTemplate(f)); }); el('p', 'note', b, 'A template replaces the current scene. You can undo it.'); }
-async function useTemplate(f) { const tpl = f(); Object.assign(S, tpl); t = 0; selId = null; await rebuildAll(); ed.position.set(...tpl.cam.p).add(new THREE.Vector3(2, 1.5, 2)); orbit.target.set(...tpl.cam.target); commit(); refresh(); camView = true; $('#s-cam').classList.add('on'); closeSheet(); play(true); }
+async function useTemplate(f) { const tpl = f(); if (!tpl.look) tpl.look = { ...LOOKS.clean[1] }; Object.assign(S, tpl); t = 0; selId = null; await rebuildAll(); ed.position.set(...tpl.cam.p).add(new THREE.Vector3(2, 1.5, 2)); orbit.target.set(...tpl.cam.target); commit(); refresh(); camView = true; $('#s-cam').classList.add('on'); closeSheet(); play(true); }
 
 // ── files: models and photos ──
 $('#s-model').addEventListener('change', async e => { const list = [...e.target.files]; e.target.value = ''; if (!list.length) return; say('Opening the model…');
@@ -191,23 +227,25 @@ function renderKeys() { const k = $('#s-keys'); k.textContent = ''; const d = fi
 
 // ── export for AI video apps ──
 $('#s-export').addEventListener('click', openExport);
-function renderAt(w, h, time) { exporting = true; frame(time, true); const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); shot.aspect = w / h; shot.updateProjectionMatrix(); renderer.render(scene, shot); return () => { exporting = false; renderer.setPixelRatio(pr); size(); }; }
+function renderAt(w, h, time) { exporting = true; frame(time, true); const pr = renderer.getPixelRatio(); renderer.setPixelRatio(1); renderer.setSize(w, h, false); renderer.setScissorTest(false); renderer.setViewport(0, 0, w, h); shot.aspect = w / h; shot.updateProjectionMatrix(); drawShot(w, h, null, time); return () => { exporting = false; renderer.setPixelRatio(pr); size(); }; }
 const pngOf = (w, h, time) => new Promise(res => { const undo = renderAt(w, h, time); cv.toBlob(b => { undo(); res(b); }, 'image/png'); });
-function openExport() { playing = false; syncPlay(); const b = openSheet('Export for AI video'), o = { res: 720, fps: 24 };
+function openExport() { playing = false; syncPlay(); const b = openSheet('Export for AI video'), o = { res: 720, fps: 24, pic: 0 };
   el('h4', '', b, 'Quality'); choices(b, { 720: '720p', 1080: '1080p' }, '720', k => { o.res = +k; }); choices(b, { 24: '24 fps', 30: '30 fps' }, '24', k => { o.fps = +k; });
+  el('h4', '', b, 'Start, end and single pictures'); choices(b, { 0: 'Same as video', 1440: '1440p sharp', 2160: '4K' }, '0', k => { o.pic = +k; });
   el('p', 'note', b, S.ratio + ' · ' + S.dur + ' seconds. Change these under Length.');
   const go = el('button', 'btn', b, 'Make video and start/end frames'); go.type = 'button'; const pr = el('div', 'v-prog', b), bar = el('i', '', pr); pr.hidden = true; const out = el('div', 'v-res', b);
-  const one = el('button', 'btn ghost sm', b, 'Just this frame as a picture'); one.type = 'button'; one.addEventListener('click', async () => { const [w, h] = dims(o.res); download(await pngOf(w, h, t), 'frame.png'); });
+  const one = el('button', 'btn ghost sm', b, 'Just this frame as a picture'); one.type = 'button'; one.addEventListener('click', async () => { const [w, h] = dims(o.res); download(await pngOf(...picDims(o), t), 'frame.png'); });
   const glb = el('button', 'btn ghost sm', b, 'Save the scene as a 3D file (GLB)'); glb.type = 'button'; glb.addEventListener('click', async () => { const g = new THREE.Group(); S.objs.forEach(d => { const h = holders.get(d.id); if (h && d.type !== 'light') { const c = h.clone(true); c.traverse(x => { if (x.userData.editorOnly) x.visible = false; }); g.add(c); } }); download(await exportModel(g, 'glb'), 'scene.glb'); });
   go.addEventListener('click', async () => { go.disabled = true; pr.hidden = false; out.textContent = ''; const [w, h] = dims(o.res), N = Math.round(S.dur * o.fps); say('Rendering…');
-    try { const first = await pngOf(w, h, 0), lastF = await pngOf(w, h, S.dur), undo = renderAt(w, h, 0);
-      const r = await encode(cv, w, h, o.fps, N, i => { frame(i / o.fps, true); renderer.setViewport(0, 0, w, h); renderer.render(scene, shot); }, p => { bar.style.width = Math.round(p * 100) + '%'; }); undo(); frame(t);
+    try { const first = await pngOf(...picDims(o), 0), lastF = await pngOf(...picDims(o), S.dur), undo = renderAt(w, h, 0);
+      const r = await encode(cv, w, h, o.fps, N, i => { frame(i / o.fps, true); shot.aspect = w / h; shot.updateProjectionMatrix(); renderer.setViewport(0, 0, w, h); drawShot(w, h, null, i / o.fps); }, p => { bar.style.width = Math.round(p * 100) + '%'; }); undo(); frame(t);
       say('Done! ' + w + ' × ' + h + ' · ' + (r.blob.size / 1048576).toFixed(1) + ' MB'); const v = el('video', 'v-out', out); v.src = URL.createObjectURL(r.blob); v.controls = true; v.playsInline = true; v.loop = true; requestAnimationFrame(() => out.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
       const row = el('div', 'v-row wrap', out); [['Video', r.blob, 'scene.' + r.ext], ['Start frame', first, 'start-frame.png'], ['End frame', lastF, 'end-frame.png']].forEach(([n, bl, fn]) => { const x = el('button', 'btn' + (n === 'Video' ? '' : ' ghost'), row, 'Save ' + n.toLowerCase()); x.type = 'button'; x.addEventListener('click', () => download(bl, fn)); });
       const g = el('ol', 'hf', out); ['Open your AI video app and start a new video from images.', 'For a shot that starts and ends like yours: upload Start frame and End frame, and describe the style (for example “photoreal, golden light, 35mm film”).', 'To copy the movement: use a feature that takes a reference or motion video, and upload the Video.', 'Your 3D scene sets the layout and camera move; the AI video app adds the realistic look.'].forEach(s => el('li', '', g, s));
     } catch (e) { exporting = false; size(); say(e.message || 'The video couldn’t be made.', true); }
     go.disabled = false; pr.hidden = true; bar.style.width = '0'; });
 }
+const picDims = o => { if (!o.pic) return dims(o.res); let [w, h] = dims(o.pic); const k = Math.min(1, 4096 / Math.max(w, h), (renderer.capabilities.maxTextureSize || 4096) / Math.max(w, h)); return [Math.round(w * k / 2) * 2, Math.round(h * k / 2) * 2]; };
 const dims = r => { const a = RATIO[S.ratio] || 16 / 9; return a >= 1 ? [Math.round(r * a / 2) * 2, r] : [r, Math.round(r / a / 2) * 2]; };
 
 // ── scenes saved on this device (only when asked) ──

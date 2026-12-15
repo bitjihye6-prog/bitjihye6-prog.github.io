@@ -128,10 +128,10 @@ export function apply(holder, d, t) {
 }
 
 // ── camera ──
-export const MOVES = { none: 'Still', orbit: 'Orbit around', dolly: 'Dolly in', pull: 'Pull back', crane: 'Crane up', pan: 'Pan sideways', push: 'Slow push-in', reveal: 'Rise and reveal', spiral: 'Spiral in', topdown: 'Top-down drop' };
+export const MOVES = { none: 'Still', orbit: 'Orbit around', dolly: 'Dolly in', pull: 'Pull back', crane: 'Crane up', pan: 'Pan sideways', push: 'Slow push-in', reveal: 'Rise and reveal', spiral: 'Spiral in', topdown: 'Top-down drop', vertigo: 'Dolly zoom (vertigo)', flyover: 'Fly over' };
 export function camAt(S, t) {
   const C = S.cam, k = S.dur ? Math.min(1, Math.max(0, t / S.dur)) : 0, e = ez(k), A = C.amount ?? 1;
-  let p = new THREE.Vector3(...C.p), tg = new THREE.Vector3(...C.target);
+  let p = new THREE.Vector3(...C.p), tg = new THREE.Vector3(...C.target), fov = C.fov || 35;
   if (C.kf && C.kf.length) { const K = C.kf; if (t <= K[0].t) { p.set(...K[0].p); tg.set(...K[0].target); } else if (t >= K[K.length - 1].t) { p.set(...K[K.length - 1].p); tg.set(...K[K.length - 1].target); } else for (let i = 1; i < K.length; i++) if (t <= K[i].t) { const a = K[i - 1], b = K[i], q = ez((t - a.t) / (b.t - a.t || 1)); p.set(...a.p.map((v, j) => lerp(v, b.p[j], q))); tg.set(...a.target.map((v, j) => lerp(v, b.target[j], q))); break; } }
   else if (C.move && C.move !== 'none') {
     const off = p.clone().sub(tg), r = Math.hypot(off.x, off.z), a0 = Math.atan2(off.z, off.x), side = new THREE.Vector3(-off.z, 0, off.x).normalize();
@@ -144,11 +144,13 @@ export function camAt(S, t) {
       case 'push': p.lerp(tg, e * .25 * A); break;
       case 'reveal': p.y = lerp(tg.y + .3, p.y + 1.5 * A, e); break;
       case 'spiral': { const a = a0 + e * Math.PI * 1.2 * A, rr = r * (1 - .45 * e); p.set(tg.x + Math.cos(a) * rr, p.y - e * 1 * A, tg.z + Math.sin(a) * rr); break; }
+      case 'vertigo': { const d0 = p.distanceTo(tg); p.lerp(tg, e * .55 * Math.min(A, 1.6)); fov = Math.min(110, 2 * Math.atan(Math.tan((C.fov || 35) * D2R / 2) * d0 / Math.max(.05, p.distanceTo(tg))) / D2R); break; }
+      case 'flyover': p.addScaledVector(off.clone().setY(0).normalize(), -(e - .5) * r * 1.6 * A); p.y += 1.2 * A; tg.addScaledVector(off.clone().setY(0).normalize(), -(e - .5) * r * 1.2 * A); break;
       case 'topdown': p.set(tg.x + .01, lerp(p.y + 6 * A, p.y, e), tg.z + lerp(.01, off.z, e)); break;
     }
   }
   if (C.shake) { const s = C.shake * .03, n = i => Math.sin(t * (7.1 + i) + i * 13) * .6 + Math.sin(t * (13.3 + i * 2) + i * 7) * .4; p.add(new THREE.Vector3(n(1), n(2), n(3)).multiplyScalar(s * 2)); tg.add(new THREE.Vector3(n(4), n(5), n(6)).multiplyScalar(s * 3)); }
-  return { p, tg };
+  return { p, tg, fov };
 }
 
 // ── world: sky, floor, fog and a light mood ──
