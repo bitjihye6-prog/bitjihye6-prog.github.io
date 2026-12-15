@@ -295,3 +295,4 @@ input[type=color]{min-height:44px;padding:3px;cursor:pointer}input[type=color]::
 .v-grid.filters{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 .v-fl{padding:6px;display:flex;flex-direction:column;align-items:center;gap:5px}.v-fl canvas{width:100%;height:auto;max-height:110px;object-fit:cover;border-radius:7px;background:#05070d}.v-fl span{font-size:12px}
 .v-fl[hidden]{display:none}
+.mm-parts .chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--fg,#EEF2F6);padding:8px 12px;border:1px solid var(--line);border-radius:999px;cursor:pointer}.mm-parts .chk input{accent-color:#7FE3D0;width:16px;height:16px}
