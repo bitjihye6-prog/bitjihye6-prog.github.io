@@ -1,12 +1,12 @@
 /* App carousel: one slide per app, opening as the visitor flies through the circle of dots. The phone plays the app: Renvo's real screen video, and the others tap through their real screens. */
-// Lastly and Renvo come first and play their AI-made scenes (one video, /media/scenes/): the scene plays, then the phone
-// in it shows the real app. Going from Lastly to Renvo plays the bridge between the two scenes.
+// The scene layer (one video, /media/scenes/) is kept for later: no slide uses a scene for now, so Lastly and Renvo show
+// their phones and cards like the other apps.
 const SC_Q = { lastly: [[577, 105], [703, 121], [701, 435], [578, 407]], renvo: [[528, 141], [731, 141], [731, 566], [528, 566]] };
 const A = [
- { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#e2a981', c3: '#d7bca0', acc: '#b4530c', light: true, dur: 8200,
-   scene: { from: 0, bridge: 0, to: 4.45, show: [4.15, 4.45], img: '/media/scenes/lastly-home.webp', top: '#e2a981', bot: '#d7bca0', chips: [['Hydro <b>$114.50</b> · due Wed', 0.30, -0.22], ['Car insurance · <b>expired</b>', -0.42, -0.05], ['<b>3</b> bills due soon', 0.28, 0.18]] } },
- { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#0d1b1e', c3: '#464d50', acc: '#2EE6C8', dur: 8200,
-   scene: { from: 5.05, bridge: 4.45, to: 9.45, show: [9.0, 9.4], img: '/media/scenes/renvo-cards.webp', top: '#0d1b1e', bot: '#464d50', chips: [['ChatGPT Plus · <b>$28.00</b>', 0.30, -0.22], ['You pay <b>$62.97</b> a month', -0.42, -0.02], ['Scan a <b>receipt</b> to add', 0.28, 0.18]] } },
+ { id: 'lastly', word: 'BILLS', name: 'Lastly', k: 'Bills & expiries', h: 'Never miss a due date.', c1: '#0f5a55', c3: '#0a2a2a', acc: '#7FE3D0', screens: ['lastly-home', 'lastly-bills', 'lastly-forecast', 'lastly-family'], sides: ['lastly-bills', 'lastly-forecast'],
+   chips: [['<b>Hydro</b> $84 · due Friday', -0.40, -0.30], ['Passport expires in <b>58 days</b>', 0.30, -0.22], ['Rent <b>paid</b> ✓', 0.26, 0.20]] },
+ { id: 'renvo', word: 'RENEWALS', name: 'Renvo', k: 'Subscriptions', h: 'Know what renews, before it does.', c1: '#123a7a', c3: '#08142e', acc: '#5EC8FF', video: '/renvo/img/scan-demo.mp4', sides: ['renvo-finder', 'renvo-saved'],
+   chips: [['Netflix renews in <b>3 days</b>', 0.30, -0.28], ['<b>$816</b> a year on subscriptions', -0.42, -0.18], ['Gym <b>cancelled</b> · saved $520', 0.26, 0.20]] },
  { id: 'folderoo', word: 'CLAIMS', name: 'Folderoo', k: 'Insurance claims', h: 'Every claim in one folder.', c1: '#0b4a5e', c3: '#06202b', acc: '#7FE3D0', screens: ['folderoo-home', 'folderoo-deadlines', 'folderoo-diary', 'folderoo-pdf'], sides: ['folderoo-deadlines', 'folderoo-diary'],
    chips: [['Claim #4821 · <b>3 papers left</b>', -0.42, -0.26], ['Reply due <b>Dec 12</b>', 0.30, -0.18], ['Call logged · <b>Dec 4</b>', 0.26, 0.20]] },
  { id: 'drakio', word: 'RESUMES', name: 'Drakio', k: 'Resumes', h: 'Your resume, fitted to every job.', c1: '#1a4e8a', c3: '#0a1a33', acc: '#5EC8FF', screens: ['drakio-home', 'drakio-jobs', 'drakio-match', 'drakio-changes'], sides: ['drakio-match', 'drakio-changes'],
@@ -21,7 +21,7 @@ A.forEach((a, k) => { const b = document.createElement('button'); b.innerHTML = 
 const IMG = s => '/img/v2/' + s + '.webp';
 // the scene layer sits behind the word and the text, and covers the screen like a background film
 const scn = document.createElement('div'); scn.className = 'scn'; scn.setAttribute('aria-hidden', 'true');
-scn.innerHTML = '<i class="ft"></i><i class="fb"></i><div class="st"><video muted playsinline preload="auto" poster="/media/scenes/poster.jpg"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video><img class="scr" alt=""></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>';
+scn.innerHTML = '<i class="ft"></i><i class="fb"></i><div class="st"><video muted playsinline preload="none"><source src="/media/scenes/scenes.webm" type="video/webm"><source src="/media/scenes/scenes.mp4" type="video/mp4"></video><img class="scr" alt=""></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>';
 root.querySelector('.grain').after(scn);
 const sv = scn.querySelector('video'), sst = scn.querySelector('.st'), sImg = scn.querySelector('.scr'), sChips = [...scn.querySelectorAll('.chip')]; let sFit = null, sSpots = [];
 function quad(w, h, q) {
